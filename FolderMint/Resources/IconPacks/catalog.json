@@ -5,2240 +5,2560 @@
       "id": "minimal-slate",
       "imagePath": "IconPacks/Minimal/minimal-slate.webp",
       "name": "Slate",
-      "packID": "pack-minimal"
+      "packID": "pack-minimal",
+      "previewImagePath": "IconPacks/Minimal/minimal-slate.webp"
     },
     {
       "category": "Minimal",
       "id": "minimal-paper",
       "imagePath": "IconPacks/Minimal/minimal-paper.webp",
       "name": "Paper",
-      "packID": "pack-minimal"
+      "packID": "pack-minimal",
+      "previewImagePath": "IconPacks/Minimal/minimal-paper.webp"
     },
     {
       "category": "Minimal",
       "id": "minimal-sandstone",
       "imagePath": "IconPacks/Minimal/minimal-sandstone.webp",
       "name": "Sandstone",
-      "packID": "pack-minimal"
+      "packID": "pack-minimal",
+      "previewImagePath": "IconPacks/Minimal/minimal-sandstone.webp"
     },
     {
       "category": "Minimal",
       "id": "minimal-sage",
       "imagePath": "IconPacks/Minimal/minimal-sage.webp",
       "name": "Sage",
-      "packID": "pack-minimal"
+      "packID": "pack-minimal",
+      "previewImagePath": "IconPacks/Minimal/minimal-sage.webp"
     },
     {
       "category": "Minimal",
       "id": "minimal-code",
       "imagePath": "IconPacks/Minimal/minimal-code.webp",
       "name": "Code",
-      "packID": "pack-minimal"
+      "packID": "pack-minimal",
+      "previewImagePath": "IconPacks/Minimal/minimal-code.webp"
     },
     {
       "category": "Minimal",
       "id": "minimal-terminal",
       "imagePath": "IconPacks/Minimal/minimal-terminal.webp",
       "name": "Terminal",
-      "packID": "pack-minimal"
+      "packID": "pack-minimal",
+      "previewImagePath": "IconPacks/Minimal/minimal-terminal.webp"
     },
     {
       "category": "Minimal",
       "id": "minimal-design",
       "imagePath": "IconPacks/Minimal/minimal-design.webp",
       "name": "Design",
-      "packID": "pack-minimal"
+      "packID": "pack-minimal",
+      "previewImagePath": "IconPacks/Minimal/minimal-design.webp"
     },
     {
       "category": "Minimal",
       "id": "minimal-documents",
       "imagePath": "IconPacks/Minimal/minimal-documents.webp",
       "name": "Documents",
-      "packID": "pack-minimal"
+      "packID": "pack-minimal",
+      "previewImagePath": "IconPacks/Minimal/minimal-documents.webp"
     },
     {
       "category": "Minimal",
       "id": "minimal-archive",
       "imagePath": "IconPacks/Minimal/minimal-archive.webp",
       "name": "Archive",
-      "packID": "pack-minimal"
+      "packID": "pack-minimal",
+      "previewImagePath": "IconPacks/Minimal/minimal-archive.webp"
     },
     {
       "category": "Minimal",
       "id": "minimal-notes",
       "imagePath": "IconPacks/Minimal/minimal-notes.webp",
       "name": "Notes",
-      "packID": "pack-minimal"
+      "packID": "pack-minimal",
+      "previewImagePath": "IconPacks/Minimal/minimal-notes.webp"
     },
     {
       "category": "Gradient",
       "id": "gradient-aurora",
-      "imagePath": "IconPacks/Gradient/gradient-aurora.webp",
+      "imagePath": "gradient/gradient-aurora.webp",
       "name": "Aurora",
-      "packID": "pack-gradient"
+      "packID": "pack-gradient",
+      "previewImagePath": "IconPacks/Previews/gradient-aurora.webp"
     },
     {
       "category": "Gradient",
       "id": "gradient-sunset",
-      "imagePath": "IconPacks/Gradient/gradient-sunset.webp",
+      "imagePath": "gradient/gradient-sunset.webp",
       "name": "Sunset",
-      "packID": "pack-gradient"
+      "packID": "pack-gradient",
+      "previewImagePath": "IconPacks/Previews/gradient-sunset.webp"
     },
     {
       "category": "Gradient",
       "id": "gradient-ocean",
-      "imagePath": "IconPacks/Gradient/gradient-ocean.webp",
+      "imagePath": "gradient/gradient-ocean.webp",
       "name": "Ocean",
-      "packID": "pack-gradient"
+      "packID": "pack-gradient",
+      "previewImagePath": "IconPacks/Previews/gradient-ocean.webp"
     },
     {
       "category": "Gradient",
       "id": "gradient-berry",
-      "imagePath": "IconPacks/Gradient/gradient-berry.webp",
+      "imagePath": "gradient/gradient-berry.webp",
       "name": "Berry",
-      "packID": "pack-gradient"
+      "packID": "pack-gradient",
+      "previewImagePath": "IconPacks/Previews/gradient-berry.webp"
     },
     {
       "category": "Gradient",
       "id": "gradient-citrus",
-      "imagePath": "IconPacks/Gradient/gradient-citrus.webp",
+      "imagePath": "gradient/gradient-citrus.webp",
       "name": "Citrus",
-      "packID": "pack-gradient"
+      "packID": "pack-gradient",
+      "previewImagePath": "IconPacks/Previews/gradient-citrus.webp"
     },
     {
       "category": "Gradient",
       "id": "gradient-lavender",
-      "imagePath": "IconPacks/Gradient/gradient-lavender.webp",
+      "imagePath": "gradient/gradient-lavender.webp",
       "name": "Lavender",
-      "packID": "pack-gradient"
+      "packID": "pack-gradient",
+      "previewImagePath": "IconPacks/Previews/gradient-lavender.webp"
     },
     {
       "category": "Gradient",
       "id": "gradient-emerald",
-      "imagePath": "IconPacks/Gradient/gradient-emerald.webp",
+      "imagePath": "gradient/gradient-emerald.webp",
       "name": "Emerald",
-      "packID": "pack-gradient"
+      "packID": "pack-gradient",
+      "previewImagePath": "IconPacks/Previews/gradient-emerald.webp"
     },
     {
       "category": "Gradient",
       "id": "gradient-midnight",
-      "imagePath": "IconPacks/Gradient/gradient-midnight.webp",
+      "imagePath": "gradient/gradient-midnight.webp",
       "name": "Midnight",
-      "packID": "pack-gradient"
+      "packID": "pack-gradient",
+      "previewImagePath": "IconPacks/Previews/gradient-midnight.webp"
     },
     {
       "category": "Gradient",
       "id": "gradient-peach",
-      "imagePath": "IconPacks/Gradient/gradient-peach.webp",
+      "imagePath": "gradient/gradient-peach.webp",
       "name": "Peach",
-      "packID": "pack-gradient"
+      "packID": "pack-gradient",
+      "previewImagePath": "IconPacks/Previews/gradient-peach.webp"
     },
     {
       "category": "Gradient",
       "id": "gradient-prism",
-      "imagePath": "IconPacks/Gradient/gradient-prism.webp",
+      "imagePath": "gradient/gradient-prism.webp",
       "name": "Prism",
-      "packID": "pack-gradient"
+      "packID": "pack-gradient",
+      "previewImagePath": "IconPacks/Previews/gradient-prism.webp"
     },
     {
       "category": "Aesthetic",
       "id": "aesthetic-frosted",
-      "imagePath": "IconPacks/Aesthetic/aesthetic-frosted.webp",
+      "imagePath": "aesthetic/aesthetic-frosted.webp",
       "name": "Frosted Glass",
-      "packID": "pack-aesthetic"
+      "packID": "pack-aesthetic",
+      "previewImagePath": "IconPacks/Previews/aesthetic-frosted.webp"
     },
     {
       "category": "Aesthetic",
       "id": "aesthetic-matcha",
-      "imagePath": "IconPacks/Aesthetic/aesthetic-matcha.webp",
+      "imagePath": "aesthetic/aesthetic-matcha.webp",
       "name": "Matcha Latte",
-      "packID": "pack-aesthetic"
+      "packID": "pack-aesthetic",
+      "previewImagePath": "IconPacks/Previews/aesthetic-matcha.webp"
     },
     {
       "category": "Aesthetic",
       "id": "aesthetic-film",
-      "imagePath": "IconPacks/Aesthetic/aesthetic-film.webp",
+      "imagePath": "aesthetic/aesthetic-film.webp",
       "name": "Film Grain",
-      "packID": "pack-aesthetic"
+      "packID": "pack-aesthetic",
+      "previewImagePath": "IconPacks/Previews/aesthetic-film.webp"
     },
     {
       "category": "Aesthetic",
       "id": "aesthetic-vinyl",
-      "imagePath": "IconPacks/Aesthetic/aesthetic-vinyl.webp",
+      "imagePath": "aesthetic/aesthetic-vinyl.webp",
       "name": "Vinyl",
-      "packID": "pack-aesthetic"
+      "packID": "pack-aesthetic",
+      "previewImagePath": "IconPacks/Previews/aesthetic-vinyl.webp"
     },
     {
       "category": "Aesthetic",
       "id": "aesthetic-ceramic",
-      "imagePath": "IconPacks/Aesthetic/aesthetic-ceramic.webp",
+      "imagePath": "aesthetic/aesthetic-ceramic.webp",
       "name": "Ceramic",
-      "packID": "pack-aesthetic"
+      "packID": "pack-aesthetic",
+      "previewImagePath": "IconPacks/Previews/aesthetic-ceramic.webp"
     },
     {
       "category": "Aesthetic",
       "id": "aesthetic-twilight",
-      "imagePath": "IconPacks/Aesthetic/aesthetic-twilight.webp",
+      "imagePath": "aesthetic/aesthetic-twilight.webp",
       "name": "Twilight",
-      "packID": "pack-aesthetic"
+      "packID": "pack-aesthetic",
+      "previewImagePath": "IconPacks/Previews/aesthetic-twilight.webp"
     },
     {
       "category": "Aesthetic",
       "id": "aesthetic-blueprint",
-      "imagePath": "IconPacks/Aesthetic/aesthetic-blueprint.webp",
+      "imagePath": "aesthetic/aesthetic-blueprint.webp",
       "name": "Blueprint",
-      "packID": "pack-aesthetic"
+      "packID": "pack-aesthetic",
+      "previewImagePath": "IconPacks/Previews/aesthetic-blueprint.webp"
     },
     {
       "category": "Aesthetic",
       "id": "aesthetic-horizon",
-      "imagePath": "IconPacks/Aesthetic/aesthetic-horizon.webp",
+      "imagePath": "aesthetic/aesthetic-horizon.webp",
       "name": "Dusk Horizon",
-      "packID": "pack-aesthetic"
+      "packID": "pack-aesthetic",
+      "previewImagePath": "IconPacks/Previews/aesthetic-horizon.webp"
     },
     {
       "category": "Aesthetic",
       "id": "aesthetic-bauhaus",
-      "imagePath": "IconPacks/Aesthetic/aesthetic-bauhaus.webp",
+      "imagePath": "aesthetic/aesthetic-bauhaus.webp",
       "name": "Bauhaus",
-      "packID": "pack-aesthetic"
+      "packID": "pack-aesthetic",
+      "previewImagePath": "IconPacks/Previews/aesthetic-bauhaus.webp"
     },
     {
       "category": "Aesthetic",
       "id": "aesthetic-botanical",
-      "imagePath": "IconPacks/Aesthetic/aesthetic-botanical.webp",
+      "imagePath": "aesthetic/aesthetic-botanical.webp",
       "name": "Botanical",
-      "packID": "pack-aesthetic"
+      "packID": "pack-aesthetic",
+      "previewImagePath": "IconPacks/Previews/aesthetic-botanical.webp"
     },
     {
       "category": "Leather",
       "id": "leather-saddle",
-      "imagePath": "IconPacks/Leather/leather-saddle.webp",
+      "imagePath": "leather/leather-saddle.webp",
       "name": "Saddle",
-      "packID": "pack-leather"
+      "packID": "pack-leather",
+      "previewImagePath": "IconPacks/Previews/leather-saddle.webp"
     },
     {
       "category": "Leather",
       "id": "leather-espresso",
-      "imagePath": "IconPacks/Leather/leather-espresso.webp",
+      "imagePath": "leather/leather-espresso.webp",
       "name": "Espresso",
-      "packID": "pack-leather"
+      "packID": "pack-leather",
+      "previewImagePath": "IconPacks/Previews/leather-espresso.webp"
     },
     {
       "category": "Leather",
       "id": "leather-oxblood",
-      "imagePath": "IconPacks/Leather/leather-oxblood.webp",
+      "imagePath": "leather/leather-oxblood.webp",
       "name": "Oxblood",
-      "packID": "pack-leather"
+      "packID": "pack-leather",
+      "previewImagePath": "IconPacks/Previews/leather-oxblood.webp"
     },
     {
       "category": "Leather",
       "id": "leather-cognac",
-      "imagePath": "IconPacks/Leather/leather-cognac.webp",
+      "imagePath": "leather/leather-cognac.webp",
       "name": "Cognac",
-      "packID": "pack-leather"
+      "packID": "pack-leather",
+      "previewImagePath": "IconPacks/Previews/leather-cognac.webp"
     },
     {
       "category": "Leather",
       "id": "leather-pebble",
-      "imagePath": "IconPacks/Leather/leather-pebble.webp",
+      "imagePath": "leather/leather-pebble.webp",
       "name": "Black Pebble",
-      "packID": "pack-leather"
+      "packID": "pack-leather",
+      "previewImagePath": "IconPacks/Previews/leather-pebble.webp"
     },
     {
       "category": "Leather",
       "id": "leather-olive",
-      "imagePath": "IconPacks/Leather/leather-olive.webp",
+      "imagePath": "leather/leather-olive.webp",
       "name": "Olive Hide",
-      "packID": "pack-leather"
+      "packID": "pack-leather",
+      "previewImagePath": "IconPacks/Previews/leather-olive.webp"
     },
     {
       "category": "Leather",
       "id": "leather-navy",
-      "imagePath": "IconPacks/Leather/leather-navy.webp",
+      "imagePath": "leather/leather-navy.webp",
       "name": "Navy Grain",
-      "packID": "pack-leather"
+      "packID": "pack-leather",
+      "previewImagePath": "IconPacks/Previews/leather-navy.webp"
     },
     {
       "category": "Leather",
       "id": "leather-suede",
-      "imagePath": "IconPacks/Leather/leather-suede.webp",
+      "imagePath": "leather/leather-suede.webp",
       "name": "Caramel Suede",
-      "packID": "pack-leather"
+      "packID": "pack-leather",
+      "previewImagePath": "IconPacks/Previews/leather-suede.webp"
     },
     {
       "category": "Leather",
       "id": "leather-charcoal",
-      "imagePath": "IconPacks/Leather/leather-charcoal.webp",
+      "imagePath": "leather/leather-charcoal.webp",
       "name": "Charcoal Folio",
-      "packID": "pack-leather"
+      "packID": "pack-leather",
+      "previewImagePath": "IconPacks/Previews/leather-charcoal.webp"
     },
     {
       "category": "Leather",
       "id": "leather-parchment",
-      "imagePath": "IconPacks/Leather/leather-parchment.webp",
+      "imagePath": "leather/leather-parchment.webp",
       "name": "Cream Hide",
-      "packID": "pack-leather"
+      "packID": "pack-leather",
+      "previewImagePath": "IconPacks/Previews/leather-parchment.webp"
     },
     {
       "category": "Denim",
       "id": "denim-raw",
-      "imagePath": "IconPacks/Denim/denim-raw.webp",
+      "imagePath": "denim/denim-raw.webp",
       "name": "Raw Indigo",
-      "packID": "pack-denim"
+      "packID": "pack-denim",
+      "previewImagePath": "IconPacks/Previews/denim-raw.webp"
     },
     {
       "category": "Denim",
       "id": "denim-vintage",
-      "imagePath": "IconPacks/Denim/denim-vintage.webp",
+      "imagePath": "denim/denim-vintage.webp",
       "name": "Vintage Wash",
-      "packID": "pack-denim"
+      "packID": "pack-denim",
+      "previewImagePath": "IconPacks/Previews/denim-vintage.webp"
     },
     {
       "category": "Denim",
       "id": "denim-black",
-      "imagePath": "IconPacks/Denim/denim-black.webp",
+      "imagePath": "denim/denim-black.webp",
       "name": "Black Selvedge",
-      "packID": "pack-denim"
+      "packID": "pack-denim",
+      "previewImagePath": "IconPacks/Previews/denim-black.webp"
     },
     {
       "category": "Denim",
       "id": "denim-sky",
-      "imagePath": "IconPacks/Denim/denim-sky.webp",
+      "imagePath": "denim/denim-sky.webp",
       "name": "Acid Sky",
-      "packID": "pack-denim"
+      "packID": "pack-denim",
+      "previewImagePath": "IconPacks/Previews/denim-sky.webp"
     },
     {
       "category": "Denim",
       "id": "denim-chambray",
-      "imagePath": "IconPacks/Denim/denim-chambray.webp",
+      "imagePath": "denim/denim-chambray.webp",
       "name": "Chambray",
-      "packID": "pack-denim"
+      "packID": "pack-denim",
+      "previewImagePath": "IconPacks/Previews/denim-chambray.webp"
     },
     {
       "category": "Denim",
       "id": "denim-midnight",
-      "imagePath": "IconPacks/Denim/denim-midnight.webp",
+      "imagePath": "denim/denim-midnight.webp",
       "name": "Midnight Rinse",
-      "packID": "pack-denim"
+      "packID": "pack-denim",
+      "previewImagePath": "IconPacks/Previews/denim-midnight.webp"
     },
     {
       "category": "Denim",
       "id": "denim-forest",
-      "imagePath": "IconPacks/Denim/denim-forest.webp",
+      "imagePath": "denim/denim-forest.webp",
       "name": "Forest Twill",
-      "packID": "pack-denim"
+      "packID": "pack-denim",
+      "previewImagePath": "IconPacks/Previews/denim-forest.webp"
     },
     {
       "category": "Denim",
       "id": "denim-sand",
-      "imagePath": "IconPacks/Denim/denim-sand.webp",
+      "imagePath": "denim/denim-sand.webp",
       "name": "Sand Canvas",
-      "packID": "pack-denim"
+      "packID": "pack-denim",
+      "previewImagePath": "IconPacks/Previews/denim-sand.webp"
     },
     {
       "category": "Denim",
       "id": "denim-rose",
-      "imagePath": "IconPacks/Denim/denim-rose.webp",
+      "imagePath": "denim/denim-rose.webp",
       "name": "Rose Wash",
-      "packID": "pack-denim"
+      "packID": "pack-denim",
+      "previewImagePath": "IconPacks/Previews/denim-rose.webp"
     },
     {
       "category": "Denim",
       "id": "denim-patch",
-      "imagePath": "IconPacks/Denim/denim-patch.webp",
+      "imagePath": "denim/denim-patch.webp",
       "name": "Heritage Patch",
-      "packID": "pack-denim"
+      "packID": "pack-denim",
+      "previewImagePath": "IconPacks/Previews/denim-patch.webp"
     },
     {
       "category": "Developer",
       "id": "dev-frontend",
-      "imagePath": "IconPacks/Developer/dev-frontend.webp",
+      "imagePath": "developer/dev-frontend.webp",
       "name": "Frontend",
-      "packID": "pack-developer"
+      "packID": "pack-developer",
+      "previewImagePath": "IconPacks/Previews/dev-frontend.webp"
     },
     {
       "category": "Developer",
       "id": "dev-backend",
-      "imagePath": "IconPacks/Developer/dev-backend.webp",
+      "imagePath": "developer/dev-backend.webp",
       "name": "Backend",
-      "packID": "pack-developer"
+      "packID": "pack-developer",
+      "previewImagePath": "IconPacks/Previews/dev-backend.webp"
     },
     {
       "category": "Developer",
       "id": "dev-api",
-      "imagePath": "IconPacks/Developer/dev-api.webp",
+      "imagePath": "developer/dev-api.webp",
       "name": "API",
-      "packID": "pack-developer"
+      "packID": "pack-developer",
+      "previewImagePath": "IconPacks/Previews/dev-api.webp"
     },
     {
       "category": "Developer",
       "id": "dev-database",
-      "imagePath": "IconPacks/Developer/dev-database.webp",
+      "imagePath": "developer/dev-database.webp",
       "name": "Database",
-      "packID": "pack-developer"
+      "packID": "pack-developer",
+      "previewImagePath": "IconPacks/Previews/dev-database.webp"
     },
     {
       "category": "Developer",
       "id": "dev-mobile",
-      "imagePath": "IconPacks/Developer/dev-mobile.webp",
+      "imagePath": "developer/dev-mobile.webp",
       "name": "Mobile",
-      "packID": "pack-developer"
+      "packID": "pack-developer",
+      "previewImagePath": "IconPacks/Previews/dev-mobile.webp"
     },
     {
       "category": "Developer",
       "id": "dev-cloud",
-      "imagePath": "IconPacks/Developer/dev-cloud.webp",
+      "imagePath": "developer/dev-cloud.webp",
       "name": "Cloud",
-      "packID": "pack-developer"
+      "packID": "pack-developer",
+      "previewImagePath": "IconPacks/Previews/dev-cloud.webp"
     },
     {
       "category": "Developer",
       "id": "dev-ai",
-      "imagePath": "IconPacks/Developer/dev-ai.webp",
+      "imagePath": "developer/dev-ai.webp",
       "name": "AI & ML",
-      "packID": "pack-developer"
+      "packID": "pack-developer",
+      "previewImagePath": "IconPacks/Previews/dev-ai.webp"
     },
     {
       "category": "Developer",
       "id": "dev-git",
-      "imagePath": "IconPacks/Developer/dev-git.webp",
+      "imagePath": "developer/dev-git.webp",
       "name": "Git Repos",
-      "packID": "pack-developer"
+      "packID": "pack-developer",
+      "previewImagePath": "IconPacks/Previews/dev-git.webp"
     },
     {
       "category": "Developer",
       "id": "dev-testing",
-      "imagePath": "IconPacks/Developer/dev-testing.webp",
+      "imagePath": "developer/dev-testing.webp",
       "name": "Testing",
-      "packID": "pack-developer"
+      "packID": "pack-developer",
+      "previewImagePath": "IconPacks/Previews/dev-testing.webp"
     },
     {
       "category": "Developer",
       "id": "dev-security",
-      "imagePath": "IconPacks/Developer/dev-security.webp",
+      "imagePath": "developer/dev-security.webp",
       "name": "Security",
-      "packID": "pack-developer"
+      "packID": "pack-developer",
+      "previewImagePath": "IconPacks/Previews/dev-security.webp"
     },
     {
       "category": "Iron Man Suits",
       "id": "armor-stealth",
-      "imagePath": "IconPacks/ArmoredTech/armor-stealth.webp",
+      "imagePath": "iron-man-suits/armor-stealth.webp",
       "name": "Stealth Carbon",
-      "packID": "pack-iron-man-suits"
+      "packID": "pack-iron-man-suits",
+      "previewImagePath": "IconPacks/Previews/armor-stealth.webp"
     },
     {
       "category": "Iron Man Suits",
       "id": "armor-cobalt",
-      "imagePath": "IconPacks/ArmoredTech/armor-cobalt.webp",
+      "imagePath": "iron-man-suits/armor-cobalt.webp",
       "name": "Cobalt Armor",
-      "packID": "pack-iron-man-suits"
+      "packID": "pack-iron-man-suits",
+      "previewImagePath": "IconPacks/Previews/armor-cobalt.webp"
     },
     {
       "category": "Iron Man Suits",
       "id": "armor-copper",
-      "imagePath": "IconPacks/ArmoredTech/armor-copper.webp",
+      "imagePath": "iron-man-suits/armor-copper.webp",
       "name": "Prototype Copper",
-      "packID": "pack-iron-man-suits"
+      "packID": "pack-iron-man-suits",
+      "previewImagePath": "IconPacks/Previews/armor-copper.webp"
     },
     {
       "category": "Iron Man Suits",
       "id": "armor-hud",
-      "imagePath": "IconPacks/ArmoredTech/armor-hud.webp",
+      "imagePath": "iron-man-suits/armor-hud.webp",
       "name": "Tactical HUD",
-      "packID": "pack-iron-man-suits"
+      "packID": "pack-iron-man-suits",
+      "previewImagePath": "IconPacks/Previews/armor-hud.webp"
     },
     {
       "category": "Iron Man Suits",
       "id": "armor-plasma",
-      "imagePath": "IconPacks/ArmoredTech/armor-plasma.webp",
+      "imagePath": "iron-man-suits/armor-plasma.webp",
       "name": "Plasma Core",
-      "packID": "pack-iron-man-suits"
+      "packID": "pack-iron-man-suits",
+      "previewImagePath": "IconPacks/Previews/armor-plasma.webp"
     },
     {
       "category": "Marvel",
       "id": "heroic-thunder",
-      "imagePath": "IconPacks/Heroic/heroic-thunder.webp",
+      "imagePath": "legends-one/heroic-thunder.webp",
       "name": "Storm Surge",
-      "packID": "pack-legends-one"
+      "packID": "pack-legends-one",
+      "previewImagePath": "IconPacks/Previews/heroic-thunder.webp"
     },
     {
       "category": "Marvel",
       "id": "heroic-obsidian",
-      "imagePath": "IconPacks/Heroic/heroic-obsidian.webp",
+      "imagePath": "legends-one/heroic-obsidian.webp",
       "name": "Night Sentinel",
-      "packID": "pack-legends-one"
+      "packID": "pack-legends-one",
+      "previewImagePath": "IconPacks/Previews/heroic-obsidian.webp"
     },
     {
       "category": "Marvel",
       "id": "heroic-prism",
-      "imagePath": "IconPacks/Heroic/heroic-prism.webp",
+      "imagePath": "legends-one/heroic-prism.webp",
       "name": "Bifrost",
-      "packID": "pack-legends-one"
+      "packID": "pack-legends-one",
+      "previewImagePath": "IconPacks/Previews/heroic-prism.webp"
     },
     {
       "category": "Marvel",
       "id": "heroic-emerald",
-      "imagePath": "IconPacks/Heroic/heroic-emerald.webp",
+      "imagePath": "legends-one/heroic-emerald.webp",
       "name": "Ranger Crest",
-      "packID": "pack-legends-one"
+      "packID": "pack-legends-one",
+      "previewImagePath": "IconPacks/Previews/heroic-emerald.webp"
     },
     {
       "category": "Marvel",
       "id": "heroic-solar",
-      "imagePath": "IconPacks/Heroic/heroic-solar.webp",
+      "imagePath": "legends-one/heroic-solar.webp",
       "name": "Solar Crest",
-      "packID": "pack-legends-one"
+      "packID": "pack-legends-one",
+      "previewImagePath": "IconPacks/Previews/heroic-solar.webp"
     },
     {
       "category": "Festivals",
       "id": "fest-christmas",
-      "imagePath": "IconPacks/Festivals/fest-christmas.webp",
+      "imagePath": "festivals/fest-christmas.webp",
       "name": "Christmas",
-      "packID": "pack-festivals"
+      "packID": "pack-festivals",
+      "previewImagePath": "IconPacks/Previews/fest-christmas.webp"
     },
     {
       "category": "Festivals",
       "id": "fest-diwali",
-      "imagePath": "IconPacks/Festivals/fest-diwali.webp",
+      "imagePath": "festivals/fest-diwali.webp",
       "name": "Diwali",
-      "packID": "pack-festivals"
+      "packID": "pack-festivals",
+      "previewImagePath": "IconPacks/Previews/fest-diwali.webp"
     },
     {
       "category": "Festivals",
       "id": "fest-holi",
-      "imagePath": "IconPacks/Festivals/fest-holi.webp",
+      "imagePath": "festivals/fest-holi.webp",
       "name": "Holi",
-      "packID": "pack-festivals"
+      "packID": "pack-festivals",
+      "previewImagePath": "IconPacks/Previews/fest-holi.webp"
     },
     {
       "category": "Festivals",
       "id": "fest-eid",
-      "imagePath": "IconPacks/Festivals/fest-eid.webp",
+      "imagePath": "festivals/fest-eid.webp",
       "name": "Eid",
-      "packID": "pack-festivals"
+      "packID": "pack-festivals",
+      "previewImagePath": "IconPacks/Previews/fest-eid.webp"
     },
     {
       "category": "Festivals",
       "id": "fest-lunar",
-      "imagePath": "IconPacks/Festivals/fest-lunar.webp",
+      "imagePath": "festivals/fest-lunar.webp",
       "name": "Lunar New Year",
-      "packID": "pack-festivals"
+      "packID": "pack-festivals",
+      "previewImagePath": "IconPacks/Previews/fest-lunar.webp"
     },
     {
       "category": "Festivals",
       "id": "fest-halloween",
-      "imagePath": "IconPacks/Festivals/fest-halloween.webp",
+      "imagePath": "festivals/fest-halloween.webp",
       "name": "Halloween",
-      "packID": "pack-festivals"
+      "packID": "pack-festivals",
+      "previewImagePath": "IconPacks/Previews/fest-halloween.webp"
     },
     {
       "category": "Festivals",
       "id": "fest-harvest",
-      "imagePath": "IconPacks/Festivals/fest-harvest.webp",
+      "imagePath": "festivals/fest-harvest.webp",
       "name": "Harvest",
-      "packID": "pack-festivals"
+      "packID": "pack-festivals",
+      "previewImagePath": "IconPacks/Previews/fest-harvest.webp"
     },
     {
       "category": "Festivals",
       "id": "fest-hanami",
-      "imagePath": "IconPacks/Festivals/fest-hanami.webp",
+      "imagePath": "festivals/fest-hanami.webp",
       "name": "Hanami",
-      "packID": "pack-festivals"
+      "packID": "pack-festivals",
+      "previewImagePath": "IconPacks/Previews/fest-hanami.webp"
     },
     {
       "category": "Festivals",
       "id": "fest-newyear",
-      "imagePath": "IconPacks/Festivals/fest-newyear.webp",
+      "imagePath": "festivals/fest-newyear.webp",
       "name": "New Year",
-      "packID": "pack-festivals"
+      "packID": "pack-festivals",
+      "previewImagePath": "IconPacks/Previews/fest-newyear.webp"
     },
     {
       "category": "Festivals",
       "id": "fest-celebrate",
-      "imagePath": "IconPacks/Festivals/fest-celebrate.webp",
+      "imagePath": "festivals/fest-celebrate.webp",
       "name": "Celebration",
-      "packID": "pack-festivals"
+      "packID": "pack-festivals",
+      "previewImagePath": "IconPacks/Previews/fest-celebrate.webp"
     },
     {
       "category": "Work & Office",
       "id": "work-briefcase",
-      "imagePath": "IconPacks/WorkOffice/work-briefcase.webp",
+      "imagePath": "work-office/work-briefcase.webp",
       "name": "Briefcase",
-      "packID": "pack-work-office"
+      "packID": "pack-work-office",
+      "previewImagePath": "IconPacks/Previews/work-briefcase.webp"
     },
     {
       "category": "Work & Office",
       "id": "work-finance",
-      "imagePath": "IconPacks/WorkOffice/work-finance.webp",
+      "imagePath": "work-office/work-finance.webp",
       "name": "Finance",
-      "packID": "pack-work-office"
+      "packID": "pack-work-office",
+      "previewImagePath": "IconPacks/Previews/work-finance.webp"
     },
     {
       "category": "Work & Office",
       "id": "work-invoices",
-      "imagePath": "IconPacks/WorkOffice/work-invoices.webp",
+      "imagePath": "work-office/work-invoices.webp",
       "name": "Invoices",
-      "packID": "pack-work-office"
+      "packID": "pack-work-office",
+      "previewImagePath": "IconPacks/Previews/work-invoices.webp"
     },
     {
       "category": "Work & Office",
       "id": "work-contracts",
-      "imagePath": "IconPacks/WorkOffice/work-contracts.webp",
+      "imagePath": "work-office/work-contracts.webp",
       "name": "Contracts",
-      "packID": "pack-work-office"
+      "packID": "pack-work-office",
+      "previewImagePath": "IconPacks/Previews/work-contracts.webp"
     },
     {
       "category": "Work & Office",
       "id": "work-meetings",
-      "imagePath": "IconPacks/WorkOffice/work-meetings.webp",
+      "imagePath": "work-office/work-meetings.webp",
       "name": "Meetings",
-      "packID": "pack-work-office"
+      "packID": "pack-work-office",
+      "previewImagePath": "IconPacks/Previews/work-meetings.webp"
     },
     {
       "category": "Work & Office",
       "id": "work-clients",
-      "imagePath": "IconPacks/WorkOffice/work-clients.webp",
+      "imagePath": "work-office/work-clients.webp",
       "name": "Clients",
-      "packID": "pack-work-office"
+      "packID": "pack-work-office",
+      "previewImagePath": "IconPacks/Previews/work-clients.webp"
     },
     {
       "category": "Work & Office",
       "id": "work-hr",
-      "imagePath": "IconPacks/WorkOffice/work-hr.webp",
+      "imagePath": "work-office/work-hr.webp",
       "name": "People",
-      "packID": "pack-work-office"
+      "packID": "pack-work-office",
+      "previewImagePath": "IconPacks/Previews/work-hr.webp"
     },
     {
       "category": "Work & Office",
       "id": "work-reports",
-      "imagePath": "IconPacks/WorkOffice/work-reports.webp",
+      "imagePath": "work-office/work-reports.webp",
       "name": "Reports",
-      "packID": "pack-work-office"
+      "packID": "pack-work-office",
+      "previewImagePath": "IconPacks/Previews/work-reports.webp"
     },
     {
       "category": "Work & Office",
       "id": "work-strategy",
-      "imagePath": "IconPacks/WorkOffice/work-strategy.webp",
+      "imagePath": "work-office/work-strategy.webp",
       "name": "Strategy",
-      "packID": "pack-work-office"
+      "packID": "pack-work-office",
+      "previewImagePath": "IconPacks/Previews/work-strategy.webp"
     },
     {
       "category": "Work & Office",
       "id": "work-expenses",
-      "imagePath": "IconPacks/WorkOffice/work-expenses.webp",
+      "imagePath": "work-office/work-expenses.webp",
       "name": "Expenses",
-      "packID": "pack-work-office"
+      "packID": "pack-work-office",
+      "previewImagePath": "IconPacks/Previews/work-expenses.webp"
     },
     {
       "category": "Student",
       "id": "study-lectures",
-      "imagePath": "IconPacks/Student/study-lectures.webp",
+      "imagePath": "student/study-lectures.webp",
       "name": "Lectures",
-      "packID": "pack-student"
+      "packID": "pack-student",
+      "previewImagePath": "IconPacks/Previews/study-lectures.webp"
     },
     {
       "category": "Student",
       "id": "study-exams",
-      "imagePath": "IconPacks/Student/study-exams.webp",
+      "imagePath": "student/study-exams.webp",
       "name": "Exams",
-      "packID": "pack-student"
+      "packID": "pack-student",
+      "previewImagePath": "IconPacks/Previews/study-exams.webp"
     },
     {
       "category": "Student",
       "id": "study-notes",
-      "imagePath": "IconPacks/Student/study-notes.webp",
+      "imagePath": "student/study-notes.webp",
       "name": "Class Notes",
-      "packID": "pack-student"
+      "packID": "pack-student",
+      "previewImagePath": "IconPacks/Previews/study-notes.webp"
     },
     {
       "category": "Student",
       "id": "study-math",
-      "imagePath": "IconPacks/Student/study-math.webp",
+      "imagePath": "student/study-math.webp",
       "name": "Math",
-      "packID": "pack-student"
+      "packID": "pack-student",
+      "previewImagePath": "IconPacks/Previews/study-math.webp"
     },
     {
       "category": "Student",
       "id": "study-science",
-      "imagePath": "IconPacks/Student/study-science.webp",
+      "imagePath": "student/study-science.webp",
       "name": "Science",
-      "packID": "pack-student"
+      "packID": "pack-student",
+      "previewImagePath": "IconPacks/Previews/study-science.webp"
     },
     {
       "category": "Student",
       "id": "study-history",
-      "imagePath": "IconPacks/Student/study-history.webp",
+      "imagePath": "student/study-history.webp",
       "name": "History",
-      "packID": "pack-student"
+      "packID": "pack-student",
+      "previewImagePath": "IconPacks/Previews/study-history.webp"
     },
     {
       "category": "Student",
       "id": "study-literature",
-      "imagePath": "IconPacks/Student/study-literature.webp",
+      "imagePath": "student/study-literature.webp",
       "name": "Reading",
-      "packID": "pack-student"
+      "packID": "pack-student",
+      "previewImagePath": "IconPacks/Previews/study-literature.webp"
     },
     {
       "category": "Student",
       "id": "study-assignments",
-      "imagePath": "IconPacks/Student/study-assignments.webp",
+      "imagePath": "student/study-assignments.webp",
       "name": "Homework",
-      "packID": "pack-student"
+      "packID": "pack-student",
+      "previewImagePath": "IconPacks/Previews/study-assignments.webp"
     },
     {
       "category": "Student",
       "id": "study-graduation",
-      "imagePath": "IconPacks/Student/study-graduation.webp",
+      "imagePath": "student/study-graduation.webp",
       "name": "Thesis",
-      "packID": "pack-student"
+      "packID": "pack-student",
+      "previewImagePath": "IconPacks/Previews/study-graduation.webp"
     },
     {
       "category": "Student",
       "id": "study-planner",
-      "imagePath": "IconPacks/Student/study-planner.webp",
+      "imagePath": "student/study-planner.webp",
       "name": "Planner",
-      "packID": "pack-student"
+      "packID": "pack-student",
+      "previewImagePath": "IconPacks/Previews/study-planner.webp"
     },
     {
       "category": "Creator",
       "id": "creator-video",
-      "imagePath": "IconPacks/Creator/creator-video.webp",
+      "imagePath": "creator/creator-video.webp",
       "name": "Video Edit",
-      "packID": "pack-creator"
+      "packID": "pack-creator",
+      "previewImagePath": "IconPacks/Previews/creator-video.webp"
     },
     {
       "category": "Creator",
       "id": "creator-audio",
-      "imagePath": "IconPacks/Creator/creator-audio.webp",
+      "imagePath": "creator/creator-audio.webp",
       "name": "Podcast",
-      "packID": "pack-creator"
+      "packID": "pack-creator",
+      "previewImagePath": "IconPacks/Previews/creator-audio.webp"
     },
     {
       "category": "Creator",
       "id": "creator-photo",
-      "imagePath": "IconPacks/Creator/creator-photo.webp",
+      "imagePath": "creator/creator-photo.webp",
       "name": "Raw Photos",
-      "packID": "pack-creator"
+      "packID": "pack-creator",
+      "previewImagePath": "IconPacks/Previews/creator-photo.webp"
     },
     {
       "category": "Creator",
       "id": "creator-thumbnails",
-      "imagePath": "IconPacks/Creator/creator-thumbnails.webp",
+      "imagePath": "creator/creator-thumbnails.webp",
       "name": "Thumbnails",
-      "packID": "pack-creator"
+      "packID": "pack-creator",
+      "previewImagePath": "IconPacks/Previews/creator-thumbnails.webp"
     },
     {
       "category": "Creator",
       "id": "creator-scripts",
-      "imagePath": "IconPacks/Creator/creator-scripts.webp",
+      "imagePath": "creator/creator-scripts.webp",
       "name": "Scripts",
-      "packID": "pack-creator"
+      "packID": "pack-creator",
+      "previewImagePath": "IconPacks/Previews/creator-scripts.webp"
     },
     {
       "category": "Creator",
       "id": "creator-sponsorships",
-      "imagePath": "IconPacks/Creator/creator-sponsorships.webp",
+      "imagePath": "creator/creator-sponsorships.webp",
       "name": "Brand Deals",
-      "packID": "pack-creator"
+      "packID": "pack-creator",
+      "previewImagePath": "IconPacks/Previews/creator-sponsorships.webp"
     },
     {
       "category": "Creator",
       "id": "creator-analytics",
-      "imagePath": "IconPacks/Creator/creator-analytics.webp",
+      "imagePath": "creator/creator-analytics.webp",
       "name": "Analytics",
-      "packID": "pack-creator"
+      "packID": "pack-creator",
+      "previewImagePath": "IconPacks/Previews/creator-analytics.webp"
     },
     {
       "category": "Creator",
       "id": "creator-assets",
-      "imagePath": "IconPacks/Creator/creator-assets.webp",
+      "imagePath": "creator/creator-assets.webp",
       "name": "B-Roll",
-      "packID": "pack-creator"
+      "packID": "pack-creator",
+      "previewImagePath": "IconPacks/Previews/creator-assets.webp"
     },
     {
       "category": "Creator",
       "id": "creator-music",
-      "imagePath": "IconPacks/Creator/creator-music.webp",
+      "imagePath": "creator/creator-music.webp",
       "name": "Sound FX",
-      "packID": "pack-creator"
+      "packID": "pack-creator",
+      "previewImagePath": "IconPacks/Previews/creator-music.webp"
     },
     {
       "category": "Creator",
       "id": "creator-social",
-      "imagePath": "IconPacks/Creator/creator-social.webp",
+      "imagePath": "creator/creator-social.webp",
       "name": "Reels & Shorts",
-      "packID": "pack-creator"
+      "packID": "pack-creator",
+      "previewImagePath": "IconPacks/Previews/creator-social.webp"
     },
     {
       "category": "Indian Folk Art",
       "id": "folk-warli",
-      "imagePath": "IconPacks/IndianFolkArt/folk-warli.webp",
+      "imagePath": "indian-folk-art/folk-warli.webp",
       "name": "Warli",
-      "packID": "pack-indian-folk-art"
+      "packID": "pack-indian-folk-art",
+      "previewImagePath": "IconPacks/Previews/folk-warli.webp"
     },
     {
       "category": "Indian Folk Art",
       "id": "folk-madhubani",
-      "imagePath": "IconPacks/IndianFolkArt/folk-madhubani.webp",
+      "imagePath": "indian-folk-art/folk-madhubani.webp",
       "name": "Madhubani",
-      "packID": "pack-indian-folk-art"
+      "packID": "pack-indian-folk-art",
+      "previewImagePath": "IconPacks/Previews/folk-madhubani.webp"
     },
     {
       "category": "Indian Folk Art",
       "id": "folk-kolam",
-      "imagePath": "IconPacks/IndianFolkArt/folk-kolam.webp",
+      "imagePath": "indian-folk-art/folk-kolam.webp",
       "name": "Kolam",
-      "packID": "pack-indian-folk-art"
+      "packID": "pack-indian-folk-art",
+      "previewImagePath": "IconPacks/Previews/folk-kolam.webp"
     },
     {
       "category": "Indian Folk Art",
       "id": "folk-gond",
-      "imagePath": "IconPacks/IndianFolkArt/folk-gond.webp",
+      "imagePath": "indian-folk-art/folk-gond.webp",
       "name": "Gond",
-      "packID": "pack-indian-folk-art"
+      "packID": "pack-indian-folk-art",
+      "previewImagePath": "IconPacks/Previews/folk-gond.webp"
     },
     {
       "category": "Indian Folk Art",
       "id": "folk-paisley",
-      "imagePath": "IconPacks/IndianFolkArt/folk-paisley.webp",
+      "imagePath": "indian-folk-art/folk-paisley.webp",
       "name": "Paisley",
-      "packID": "pack-indian-folk-art"
+      "packID": "pack-indian-folk-art",
+      "previewImagePath": "IconPacks/Previews/folk-paisley.webp"
     },
     {
       "category": "Indian Folk Art",
       "id": "folk-blockprint",
-      "imagePath": "IconPacks/IndianFolkArt/folk-blockprint.webp",
+      "imagePath": "indian-folk-art/folk-blockprint.webp",
       "name": "Block Print",
-      "packID": "pack-indian-folk-art"
+      "packID": "pack-indian-folk-art",
+      "previewImagePath": "IconPacks/Previews/folk-blockprint.webp"
     },
     {
       "category": "Indian Folk Art",
       "id": "folk-kutch",
-      "imagePath": "IconPacks/IndianFolkArt/folk-kutch.webp",
+      "imagePath": "indian-folk-art/folk-kutch.webp",
       "name": "Mirror Work",
-      "packID": "pack-indian-folk-art"
+      "packID": "pack-indian-folk-art",
+      "previewImagePath": "IconPacks/Previews/folk-kutch.webp"
     },
     {
       "category": "Indian Folk Art",
       "id": "folk-pichwai",
-      "imagePath": "IconPacks/IndianFolkArt/folk-pichwai.webp",
+      "imagePath": "indian-folk-art/folk-pichwai.webp",
       "name": "Lotus Pond",
-      "packID": "pack-indian-folk-art"
+      "packID": "pack-indian-folk-art",
+      "previewImagePath": "IconPacks/Previews/folk-pichwai.webp"
     },
     {
       "category": "Indian Folk Art",
       "id": "folk-kalamkari",
-      "imagePath": "IconPacks/IndianFolkArt/folk-kalamkari.webp",
+      "imagePath": "indian-folk-art/folk-kalamkari.webp",
       "name": "Kalamkari",
-      "packID": "pack-indian-folk-art"
+      "packID": "pack-indian-folk-art",
+      "previewImagePath": "IconPacks/Previews/folk-kalamkari.webp"
     },
     {
       "category": "Indian Folk Art",
       "id": "folk-mandala",
-      "imagePath": "IconPacks/IndianFolkArt/folk-mandala.webp",
+      "imagePath": "indian-folk-art/folk-mandala.webp",
       "name": "Mandala",
-      "packID": "pack-indian-folk-art"
+      "packID": "pack-indian-folk-art",
+      "previewImagePath": "IconPacks/Previews/folk-mandala.webp"
     },
     {
       "category": "Travel & Rides",
       "id": "travel-passport",
-      "imagePath": "IconPacks/TravelRides/travel-passport.webp",
+      "imagePath": "travel-rides/travel-passport.webp",
       "name": "Passport",
-      "packID": "pack-travel-rides"
+      "packID": "pack-travel-rides",
+      "previewImagePath": "IconPacks/Previews/travel-passport.webp"
     },
     {
       "category": "Travel & Rides",
       "id": "travel-flights",
-      "imagePath": "IconPacks/TravelRides/travel-flights.webp",
+      "imagePath": "travel-rides/travel-flights.webp",
       "name": "Flights",
-      "packID": "pack-travel-rides"
+      "packID": "pack-travel-rides",
+      "previewImagePath": "IconPacks/Previews/travel-flights.webp"
     },
     {
       "category": "Travel & Rides",
       "id": "travel-roadtrip",
-      "imagePath": "IconPacks/TravelRides/travel-roadtrip.webp",
+      "imagePath": "travel-rides/travel-roadtrip.webp",
       "name": "Road Trip",
-      "packID": "pack-travel-rides"
+      "packID": "pack-travel-rides",
+      "previewImagePath": "IconPacks/Previews/travel-roadtrip.webp"
     },
     {
       "category": "Travel & Rides",
       "id": "travel-moto",
-      "imagePath": "IconPacks/TravelRides/travel-moto.webp",
+      "imagePath": "travel-rides/travel-moto.webp",
       "name": "Superbike",
-      "packID": "pack-travel-rides"
+      "packID": "pack-travel-rides",
+      "previewImagePath": "IconPacks/Previews/travel-moto.webp"
     },
     {
       "category": "Travel & Rides",
       "id": "travel-camping",
-      "imagePath": "IconPacks/TravelRides/travel-camping.webp",
+      "imagePath": "travel-rides/travel-camping.webp",
       "name": "Camping",
-      "packID": "pack-travel-rides"
+      "packID": "pack-travel-rides",
+      "previewImagePath": "IconPacks/Previews/travel-camping.webp"
     },
     {
       "category": "Travel & Rides",
       "id": "travel-beach",
-      "imagePath": "IconPacks/TravelRides/travel-beach.webp",
+      "imagePath": "travel-rides/travel-beach.webp",
       "name": "Coastal",
-      "packID": "pack-travel-rides"
+      "packID": "pack-travel-rides",
+      "previewImagePath": "IconPacks/Previews/travel-beach.webp"
     },
     {
       "category": "Travel & Rides",
       "id": "travel-mountains",
-      "imagePath": "IconPacks/TravelRides/travel-mountains.webp",
+      "imagePath": "travel-rides/travel-mountains.webp",
       "name": "Mountains",
-      "packID": "pack-travel-rides"
+      "packID": "pack-travel-rides",
+      "previewImagePath": "IconPacks/Previews/travel-mountains.webp"
     },
     {
       "category": "Travel & Rides",
       "id": "travel-rail",
-      "imagePath": "IconPacks/TravelRides/travel-rail.webp",
+      "imagePath": "travel-rides/travel-rail.webp",
       "name": "Rail Pass",
-      "packID": "pack-travel-rides"
+      "packID": "pack-travel-rides",
+      "previewImagePath": "IconPacks/Previews/travel-rail.webp"
     },
     {
       "category": "Travel & Rides",
       "id": "travel-maps",
-      "imagePath": "IconPacks/TravelRides/travel-maps.webp",
+      "imagePath": "travel-rides/travel-maps.webp",
       "name": "Maps",
-      "packID": "pack-travel-rides"
+      "packID": "pack-travel-rides",
+      "previewImagePath": "IconPacks/Previews/travel-maps.webp"
     },
     {
       "category": "Travel & Rides",
       "id": "travel-luggage",
-      "imagePath": "IconPacks/TravelRides/travel-luggage.webp",
+      "imagePath": "travel-rides/travel-luggage.webp",
       "name": "Luggage",
-      "packID": "pack-travel-rides"
+      "packID": "pack-travel-rides",
+      "previewImagePath": "IconPacks/Previews/travel-luggage.webp"
     },
     {
       "category": "Nature & Blossom",
       "id": "blossom-sakura",
-      "imagePath": "IconPacks/Blossom/blossom-sakura.webp",
+      "imagePath": "nature-seasons/blossom-sakura.webp",
       "name": "Sakura",
-      "packID": "pack-nature-seasons"
+      "packID": "pack-nature-seasons",
+      "previewImagePath": "IconPacks/Previews/blossom-sakura.webp"
     },
     {
       "category": "Nature & Blossom",
       "id": "blossom-lotus",
-      "imagePath": "IconPacks/Blossom/blossom-lotus.webp",
+      "imagePath": "nature-seasons/blossom-lotus.webp",
       "name": "Lotus",
-      "packID": "pack-nature-seasons"
+      "packID": "pack-nature-seasons",
+      "previewImagePath": "IconPacks/Previews/blossom-lotus.webp"
     },
     {
       "category": "Nature & Blossom",
       "id": "blossom-lavender",
-      "imagePath": "IconPacks/Blossom/blossom-lavender.webp",
+      "imagePath": "nature-seasons/blossom-lavender.webp",
       "name": "Lavender Bloom",
-      "packID": "pack-nature-seasons"
+      "packID": "pack-nature-seasons",
+      "previewImagePath": "IconPacks/Previews/blossom-lavender.webp"
     },
     {
       "category": "Nature & Blossom",
       "id": "blossom-sunflower",
-      "imagePath": "IconPacks/Blossom/blossom-sunflower.webp",
+      "imagePath": "nature-seasons/blossom-sunflower.webp",
       "name": "Sunflower",
-      "packID": "pack-nature-seasons"
+      "packID": "pack-nature-seasons",
+      "previewImagePath": "IconPacks/Previews/blossom-sunflower.webp"
     },
     {
       "category": "Nature & Blossom",
       "id": "blossom-rose",
-      "imagePath": "IconPacks/Blossom/blossom-rose.webp",
+      "imagePath": "nature-seasons/blossom-rose.webp",
       "name": "Velvet Rose",
-      "packID": "pack-nature-seasons"
+      "packID": "pack-nature-seasons",
+      "previewImagePath": "IconPacks/Previews/blossom-rose.webp"
     },
     {
       "category": "Nature & Blossom",
       "id": "blossom-daisy",
-      "imagePath": "IconPacks/Blossom/blossom-daisy.webp",
+      "imagePath": "nature-seasons/blossom-daisy.webp",
       "name": "Daisy",
-      "packID": "pack-nature-seasons"
+      "packID": "pack-nature-seasons",
+      "previewImagePath": "IconPacks/Previews/blossom-daisy.webp"
     },
     {
       "category": "Nature & Blossom",
       "id": "blossom-hibiscus",
-      "imagePath": "IconPacks/Blossom/blossom-hibiscus.webp",
+      "imagePath": "nature-seasons/blossom-hibiscus.webp",
       "name": "Hibiscus",
-      "packID": "pack-nature-seasons"
+      "packID": "pack-nature-seasons",
+      "previewImagePath": "IconPacks/Previews/blossom-hibiscus.webp"
     },
     {
       "category": "Nature & Blossom",
       "id": "blossom-tulip",
-      "imagePath": "IconPacks/Blossom/blossom-tulip.webp",
+      "imagePath": "nature-seasons/blossom-tulip.webp",
       "name": "Tulip",
-      "packID": "pack-nature-seasons"
+      "packID": "pack-nature-seasons",
+      "previewImagePath": "IconPacks/Previews/blossom-tulip.webp"
     },
     {
       "category": "Nature & Blossom",
       "id": "blossom-marigold",
-      "imagePath": "IconPacks/Blossom/blossom-marigold.webp",
+      "imagePath": "nature-seasons/blossom-marigold.webp",
       "name": "Marigold",
-      "packID": "pack-nature-seasons"
+      "packID": "pack-nature-seasons",
+      "previewImagePath": "IconPacks/Previews/blossom-marigold.webp"
     },
     {
       "category": "Nature & Blossom",
       "id": "blossom-wisteria",
-      "imagePath": "IconPacks/Blossom/blossom-wisteria.webp",
+      "imagePath": "nature-seasons/blossom-wisteria.webp",
       "name": "Wisteria",
-      "packID": "pack-nature-seasons"
+      "packID": "pack-nature-seasons",
+      "previewImagePath": "IconPacks/Previews/blossom-wisteria.webp"
     },
     {
       "category": "Cute & Pastel",
       "id": "pastel-cloud",
-      "imagePath": "IconPacks/CutePastel/pastel-cloud.webp",
+      "imagePath": "cute-pastel/pastel-cloud.webp",
       "name": "Daydream",
-      "packID": "pack-cute-pastel"
+      "packID": "pack-cute-pastel",
+      "previewImagePath": "IconPacks/Previews/pastel-cloud.webp"
     },
     {
       "category": "Cute & Pastel",
       "id": "pastel-bow",
-      "imagePath": "IconPacks/CutePastel/pastel-bow.webp",
+      "imagePath": "cute-pastel/pastel-bow.webp",
       "name": "Ribbon Bow",
-      "packID": "pack-cute-pastel"
+      "packID": "pack-cute-pastel",
+      "previewImagePath": "IconPacks/Previews/pastel-bow.webp"
     },
     {
       "category": "Cute & Pastel",
       "id": "pastel-strawberry",
-      "imagePath": "IconPacks/CutePastel/pastel-strawberry.webp",
+      "imagePath": "cute-pastel/pastel-strawberry.webp",
       "name": "Berry Milk",
-      "packID": "pack-cute-pastel"
+      "packID": "pack-cute-pastel",
+      "previewImagePath": "IconPacks/Previews/pastel-strawberry.webp"
     },
     {
       "category": "Cute & Pastel",
       "id": "pastel-star",
-      "imagePath": "IconPacks/CutePastel/pastel-star.webp",
+      "imagePath": "cute-pastel/pastel-star.webp",
       "name": "Starlight",
-      "packID": "pack-cute-pastel"
+      "packID": "pack-cute-pastel",
+      "previewImagePath": "IconPacks/Previews/pastel-star.webp"
     },
     {
       "category": "Cute & Pastel",
       "id": "pastel-boba",
-      "imagePath": "IconPacks/CutePastel/pastel-boba.webp",
+      "imagePath": "cute-pastel/pastel-boba.webp",
       "name": "Boba Tea",
-      "packID": "pack-cute-pastel"
+      "packID": "pack-cute-pastel",
+      "previewImagePath": "IconPacks/Previews/pastel-boba.webp"
     },
     {
       "category": "Cute & Pastel",
       "id": "pastel-heart",
-      "imagePath": "IconPacks/CutePastel/pastel-heart.webp",
+      "imagePath": "cute-pastel/pastel-heart.webp",
       "name": "Sweetheart",
-      "packID": "pack-cute-pastel"
+      "packID": "pack-cute-pastel",
+      "previewImagePath": "IconPacks/Previews/pastel-heart.webp"
     },
     {
       "category": "Cute & Pastel",
       "id": "pastel-cat",
-      "imagePath": "IconPacks/CutePastel/pastel-cat.webp",
+      "imagePath": "cute-pastel/pastel-cat.webp",
       "name": "Kitty",
-      "packID": "pack-cute-pastel"
+      "packID": "pack-cute-pastel",
+      "previewImagePath": "IconPacks/Previews/pastel-cat.webp"
     },
     {
       "category": "Cute & Pastel",
       "id": "pastel-bear",
-      "imagePath": "IconPacks/CutePastel/pastel-bear.webp",
+      "imagePath": "cute-pastel/pastel-bear.webp",
       "name": "Teddy",
-      "packID": "pack-cute-pastel"
+      "packID": "pack-cute-pastel",
+      "previewImagePath": "IconPacks/Previews/pastel-bear.webp"
     },
     {
       "category": "Cute & Pastel",
       "id": "pastel-tulip",
-      "imagePath": "IconPacks/CutePastel/pastel-tulip.webp",
+      "imagePath": "cute-pastel/pastel-tulip.webp",
       "name": "Soft Mint",
-      "packID": "pack-cute-pastel"
+      "packID": "pack-cute-pastel",
+      "previewImagePath": "IconPacks/Previews/pastel-tulip.webp"
     },
     {
       "category": "Cute & Pastel",
       "id": "pastel-moon",
-      "imagePath": "IconPacks/CutePastel/pastel-moon.webp",
+      "imagePath": "cute-pastel/pastel-moon.webp",
       "name": "Sleepy Moon",
-      "packID": "pack-cute-pastel"
+      "packID": "pack-cute-pastel",
+      "previewImagePath": "IconPacks/Previews/pastel-moon.webp"
     },
     {
       "category": "Style & Self",
       "id": "style-wardrobe",
-      "imagePath": "IconPacks/StyleSelf/style-wardrobe.webp",
+      "imagePath": "style-self/style-wardrobe.webp",
       "name": "Wardrobe",
-      "packID": "pack-style-self"
+      "packID": "pack-style-self",
+      "previewImagePath": "IconPacks/Previews/style-wardrobe.webp"
     },
     {
       "category": "Style & Self",
       "id": "style-skincare",
-      "imagePath": "IconPacks/StyleSelf/style-skincare.webp",
+      "imagePath": "style-self/style-skincare.webp",
       "name": "Skincare",
-      "packID": "pack-style-self"
+      "packID": "pack-style-self",
+      "previewImagePath": "IconPacks/Previews/style-skincare.webp"
     },
     {
       "category": "Style & Self",
       "id": "style-perfume",
-      "imagePath": "IconPacks/StyleSelf/style-perfume.webp",
+      "imagePath": "style-self/style-perfume.webp",
       "name": "Fragrance",
-      "packID": "pack-style-self"
+      "packID": "pack-style-self",
+      "previewImagePath": "IconPacks/Previews/style-perfume.webp"
     },
     {
       "category": "Style & Self",
       "id": "style-lookbook",
-      "imagePath": "IconPacks/StyleSelf/style-lookbook.webp",
+      "imagePath": "style-self/style-lookbook.webp",
       "name": "Lookbook",
-      "packID": "pack-style-self"
+      "packID": "pack-style-self",
+      "previewImagePath": "IconPacks/Previews/style-lookbook.webp"
     },
     {
       "category": "Style & Self",
       "id": "style-jewelry",
-      "imagePath": "IconPacks/StyleSelf/style-jewelry.webp",
+      "imagePath": "style-self/style-jewelry.webp",
       "name": "Jewelry",
-      "packID": "pack-style-self"
+      "packID": "pack-style-self",
+      "previewImagePath": "IconPacks/Previews/style-jewelry.webp"
     },
     {
       "category": "Style & Self",
       "id": "style-journal",
-      "imagePath": "IconPacks/StyleSelf/style-journal.webp",
+      "imagePath": "style-self/style-journal.webp",
       "name": "Journal",
-      "packID": "pack-style-self"
+      "packID": "pack-style-self",
+      "previewImagePath": "IconPacks/Previews/style-journal.webp"
     },
     {
       "category": "Style & Self",
       "id": "style-spa",
-      "imagePath": "IconPacks/StyleSelf/style-spa.webp",
+      "imagePath": "style-self/style-spa.webp",
       "name": "Self-Care",
-      "packID": "pack-style-self"
+      "packID": "pack-style-self",
+      "previewImagePath": "IconPacks/Previews/style-spa.webp"
     },
     {
       "category": "Style & Self",
       "id": "style-makeup",
-      "imagePath": "IconPacks/StyleSelf/style-makeup.webp",
+      "imagePath": "style-self/style-makeup.webp",
       "name": "Beauty",
-      "packID": "pack-style-self"
+      "packID": "pack-style-self",
+      "previewImagePath": "IconPacks/Previews/style-makeup.webp"
     },
     {
       "category": "Style & Self",
       "id": "style-eyewear",
-      "imagePath": "IconPacks/StyleSelf/style-eyewear.webp",
+      "imagePath": "style-self/style-eyewear.webp",
       "name": "Eyewear",
-      "packID": "pack-style-self"
+      "packID": "pack-style-self",
+      "previewImagePath": "IconPacks/Previews/style-eyewear.webp"
     },
     {
       "category": "Style & Self",
       "id": "style-capsule",
-      "imagePath": "IconPacks/StyleSelf/style-capsule.webp",
+      "imagePath": "style-self/style-capsule.webp",
       "name": "Monogram Silk",
-      "packID": "pack-style-self"
+      "packID": "pack-style-self",
+      "previewImagePath": "IconPacks/Previews/style-capsule.webp"
     },
     {
       "category": "Devotion",
       "id": "dev-lotus",
-      "imagePath": "IconPacks/Devotion/dev-lotus.webp",
+      "imagePath": "devotion/dev-lotus.webp",
       "name": "Sacred Lotus",
-      "packID": "pack-devotion"
+      "packID": "pack-devotion",
+      "previewImagePath": "IconPacks/Previews/dev-lotus.webp"
     },
     {
       "category": "Devotion",
       "id": "dev-aarti",
-      "imagePath": "IconPacks/Devotion/dev-aarti.webp",
+      "imagePath": "devotion/dev-aarti.webp",
       "name": "Aarti Flame",
-      "packID": "pack-devotion"
+      "packID": "pack-devotion",
+      "previewImagePath": "IconPacks/Previews/dev-aarti.webp"
     },
     {
       "category": "Devotion",
       "id": "dev-bell",
-      "imagePath": "IconPacks/Devotion/dev-bell.webp",
+      "imagePath": "devotion/dev-bell.webp",
       "name": "Temple Bell",
-      "packID": "pack-devotion"
+      "packID": "pack-devotion",
+      "previewImagePath": "IconPacks/Previews/dev-bell.webp"
     },
     {
       "category": "Devotion",
       "id": "dev-dharma",
-      "imagePath": "IconPacks/Devotion/dev-dharma.webp",
+      "imagePath": "devotion/dev-dharma.webp",
       "name": "Dharma Wheel",
-      "packID": "pack-devotion"
+      "packID": "pack-devotion",
+      "previewImagePath": "IconPacks/Previews/dev-dharma.webp"
     },
     {
       "category": "Devotion",
       "id": "dev-crescent",
-      "imagePath": "IconPacks/Devotion/dev-crescent.webp",
+      "imagePath": "devotion/dev-crescent.webp",
       "name": "Crescent Light",
-      "packID": "pack-devotion"
+      "packID": "pack-devotion",
+      "previewImagePath": "IconPacks/Previews/dev-crescent.webp"
     },
     {
       "category": "Devotion",
       "id": "dev-grace",
-      "imagePath": "IconPacks/Devotion/dev-grace.webp",
+      "imagePath": "devotion/dev-grace.webp",
       "name": "Grace Cross",
-      "packID": "pack-devotion"
+      "packID": "pack-devotion",
+      "previewImagePath": "IconPacks/Previews/dev-grace.webp"
     },
     {
       "category": "Devotion",
       "id": "dev-arch",
-      "imagePath": "IconPacks/Devotion/dev-arch.webp",
+      "imagePath": "devotion/dev-arch.webp",
       "name": "Sanctuary",
-      "packID": "pack-devotion"
+      "packID": "pack-devotion",
+      "previewImagePath": "IconPacks/Previews/dev-arch.webp"
     },
     {
       "category": "Devotion",
       "id": "dev-peace",
-      "imagePath": "IconPacks/Devotion/dev-peace.webp",
+      "imagePath": "devotion/dev-peace.webp",
       "name": "Peace Dove",
-      "packID": "pack-devotion"
+      "packID": "pack-devotion",
+      "previewImagePath": "IconPacks/Previews/dev-peace.webp"
     },
     {
       "category": "Devotion",
       "id": "dev-candle",
-      "imagePath": "IconPacks/Devotion/dev-candle.webp",
+      "imagePath": "devotion/dev-candle.webp",
       "name": "Prayer Candle",
-      "packID": "pack-devotion"
+      "packID": "pack-devotion",
+      "previewImagePath": "IconPacks/Previews/dev-candle.webp"
     },
     {
       "category": "Devotion",
       "id": "dev-scripture",
-      "imagePath": "IconPacks/Devotion/dev-scripture.webp",
+      "imagePath": "devotion/dev-scripture.webp",
       "name": "Scripture",
-      "packID": "pack-devotion"
+      "packID": "pack-devotion",
+      "previewImagePath": "IconPacks/Previews/dev-scripture.webp"
     },
     {
       "category": "Norse Myth",
       "id": "norse-hammer",
-      "imagePath": "IconPacks/NorseMyth/norse-hammer.webp",
+      "imagePath": "norse-myth/norse-hammer.webp",
       "name": "Forged Hammer",
-      "packID": "pack-norse-myth"
+      "packID": "pack-norse-myth",
+      "previewImagePath": "IconPacks/Previews/norse-hammer.webp"
     },
     {
       "category": "Norse Myth",
       "id": "norse-tree",
-      "imagePath": "IconPacks/NorseMyth/norse-tree.webp",
+      "imagePath": "norse-myth/norse-tree.webp",
       "name": "World Tree",
-      "packID": "pack-norse-myth"
+      "packID": "pack-norse-myth",
+      "previewImagePath": "IconPacks/Previews/norse-tree.webp"
     },
     {
       "category": "Norse Myth",
       "id": "norse-runestone",
-      "imagePath": "IconPacks/NorseMyth/norse-runestone.webp",
+      "imagePath": "norse-myth/norse-runestone.webp",
       "name": "Runestone",
-      "packID": "pack-norse-myth"
+      "packID": "pack-norse-myth",
+      "previewImagePath": "IconPacks/Previews/norse-runestone.webp"
     },
     {
       "category": "Norse Myth",
       "id": "norse-shield",
-      "imagePath": "IconPacks/NorseMyth/norse-shield.webp",
+      "imagePath": "norse-myth/norse-shield.webp",
       "name": "Oak Shield",
-      "packID": "pack-norse-myth"
+      "packID": "pack-norse-myth",
+      "previewImagePath": "IconPacks/Previews/norse-shield.webp"
     },
     {
       "category": "Norse Myth",
       "id": "norse-knot",
-      "imagePath": "IconPacks/NorseMyth/norse-knot.webp",
+      "imagePath": "norse-myth/norse-knot.webp",
       "name": "Valkyrie Knot",
-      "packID": "pack-norse-myth"
+      "packID": "pack-norse-myth",
+      "previewImagePath": "IconPacks/Previews/norse-knot.webp"
     },
     {
       "category": "Norse Myth",
       "id": "norse-raven",
-      "imagePath": "IconPacks/NorseMyth/norse-raven.webp",
+      "imagePath": "norse-myth/norse-raven.webp",
       "name": "Twin Ravens",
-      "packID": "pack-norse-myth"
+      "packID": "pack-norse-myth",
+      "previewImagePath": "IconPacks/Previews/norse-raven.webp"
     },
     {
       "category": "Norse Myth",
       "id": "norse-aurora",
-      "imagePath": "IconPacks/NorseMyth/norse-aurora.webp",
+      "imagePath": "norse-myth/norse-aurora.webp",
       "name": "Nordic Sky",
-      "packID": "pack-norse-myth"
+      "packID": "pack-norse-myth",
+      "previewImagePath": "IconPacks/Previews/norse-aurora.webp"
     },
     {
       "category": "Norse Myth",
       "id": "norse-axe",
-      "imagePath": "IconPacks/NorseMyth/norse-axe.webp",
+      "imagePath": "norse-myth/norse-axe.webp",
       "name": "Frost Axe",
-      "packID": "pack-norse-myth"
+      "packID": "pack-norse-myth",
+      "previewImagePath": "IconPacks/Previews/norse-axe.webp"
     },
     {
       "category": "Norse Myth",
       "id": "norse-horn",
-      "imagePath": "IconPacks/NorseMyth/norse-horn.webp",
+      "imagePath": "norse-myth/norse-horn.webp",
       "name": "Mead Horn",
-      "packID": "pack-norse-myth"
+      "packID": "pack-norse-myth",
+      "previewImagePath": "IconPacks/Previews/norse-horn.webp"
     },
     {
       "category": "Norse Myth",
       "id": "norse-compass",
-      "imagePath": "IconPacks/NorseMyth/norse-compass.webp",
+      "imagePath": "norse-myth/norse-compass.webp",
       "name": "Wayfinder",
-      "packID": "pack-norse-myth"
+      "packID": "pack-norse-myth",
+      "previewImagePath": "IconPacks/Previews/norse-compass.webp"
     },
     {
       "category": "Dark Sorcery",
       "id": "sorcery-grimoire",
-      "imagePath": "IconPacks/DarkSorcery/sorcery-grimoire.webp",
+      "imagePath": "dark-sorcery/sorcery-grimoire.webp",
       "name": "Grimoire",
-      "packID": "pack-dark-sorcery"
+      "packID": "pack-dark-sorcery",
+      "previewImagePath": "IconPacks/Previews/sorcery-grimoire.webp"
     },
     {
       "category": "Dark Sorcery",
       "id": "sorcery-potion",
-      "imagePath": "IconPacks/DarkSorcery/sorcery-potion.webp",
+      "imagePath": "dark-sorcery/sorcery-potion.webp",
       "name": "Elixir",
-      "packID": "pack-dark-sorcery"
+      "packID": "pack-dark-sorcery",
+      "previewImagePath": "IconPacks/Previews/sorcery-potion.webp"
     },
     {
       "category": "Dark Sorcery",
       "id": "sorcery-crystal",
-      "imagePath": "IconPacks/DarkSorcery/sorcery-crystal.webp",
+      "imagePath": "dark-sorcery/sorcery-crystal.webp",
       "name": "Void Crystal",
-      "packID": "pack-dark-sorcery"
+      "packID": "pack-dark-sorcery",
+      "previewImagePath": "IconPacks/Previews/sorcery-crystal.webp"
     },
     {
       "category": "Dark Sorcery",
       "id": "sorcery-eclipse",
-      "imagePath": "IconPacks/DarkSorcery/sorcery-eclipse.webp",
+      "imagePath": "dark-sorcery/sorcery-eclipse.webp",
       "name": "Blood Eclipse",
-      "packID": "pack-dark-sorcery"
+      "packID": "pack-dark-sorcery",
+      "previewImagePath": "IconPacks/Previews/sorcery-eclipse.webp"
     },
     {
       "category": "Dark Sorcery",
       "id": "sorcery-portal",
-      "imagePath": "IconPacks/DarkSorcery/sorcery-portal.webp",
+      "imagePath": "dark-sorcery/sorcery-portal.webp",
       "name": "Rift",
-      "packID": "pack-dark-sorcery"
+      "packID": "pack-dark-sorcery",
+      "previewImagePath": "IconPacks/Previews/sorcery-portal.webp"
     },
     {
       "category": "Dark Sorcery",
       "id": "sorcery-lantern",
-      "imagePath": "IconPacks/DarkSorcery/sorcery-lantern.webp",
+      "imagePath": "dark-sorcery/sorcery-lantern.webp",
       "name": "Soul Lantern",
-      "packID": "pack-dark-sorcery"
+      "packID": "pack-dark-sorcery",
+      "previewImagePath": "IconPacks/Previews/sorcery-lantern.webp"
     },
     {
       "category": "Dark Sorcery",
       "id": "sorcery-mirror",
-      "imagePath": "IconPacks/DarkSorcery/sorcery-mirror.webp",
+      "imagePath": "dark-sorcery/sorcery-mirror.webp",
       "name": "Scrying Glass",
-      "packID": "pack-dark-sorcery"
+      "packID": "pack-dark-sorcery",
+      "previewImagePath": "IconPacks/Previews/sorcery-mirror.webp"
     },
     {
       "category": "Dark Sorcery",
       "id": "sorcery-feather",
-      "imagePath": "IconPacks/DarkSorcery/sorcery-feather.webp",
+      "imagePath": "dark-sorcery/sorcery-feather.webp",
       "name": "Raven Quill",
-      "packID": "pack-dark-sorcery"
+      "packID": "pack-dark-sorcery",
+      "previewImagePath": "IconPacks/Previews/sorcery-feather.webp"
     },
     {
       "category": "Dark Sorcery",
       "id": "sorcery-altar",
-      "imagePath": "IconPacks/DarkSorcery/sorcery-altar.webp",
+      "imagePath": "dark-sorcery/sorcery-altar.webp",
       "name": "Rune Circle",
-      "packID": "pack-dark-sorcery"
+      "packID": "pack-dark-sorcery",
+      "previewImagePath": "IconPacks/Previews/sorcery-altar.webp"
     },
     {
       "category": "Dark Sorcery",
       "id": "sorcery-ember",
-      "imagePath": "IconPacks/DarkSorcery/sorcery-ember.webp",
+      "imagePath": "dark-sorcery/sorcery-ember.webp",
       "name": "Cinder",
-      "packID": "pack-dark-sorcery"
+      "packID": "pack-dark-sorcery",
+      "previewImagePath": "IconPacks/Previews/sorcery-ember.webp"
     },
     {
       "category": "Night City",
       "id": "city-skyline",
-      "imagePath": "IconPacks/NightCity/city-skyline.webp",
+      "imagePath": "night-city/city-skyline.webp",
       "name": "Skyline",
-      "packID": "pack-night-city"
+      "packID": "pack-night-city",
+      "previewImagePath": "IconPacks/Previews/city-skyline.webp"
     },
     {
       "category": "Night City",
       "id": "city-synth",
-      "imagePath": "IconPacks/NightCity/city-synth.webp",
+      "imagePath": "night-city/city-synth.webp",
       "name": "Synthwave",
-      "packID": "pack-night-city"
+      "packID": "pack-night-city",
+      "previewImagePath": "IconPacks/Previews/city-synth.webp"
     },
     {
       "category": "Night City",
       "id": "city-neon",
-      "imagePath": "IconPacks/NightCity/city-neon.webp",
+      "imagePath": "night-city/city-neon.webp",
       "name": "Neon Alley",
-      "packID": "pack-night-city"
+      "packID": "pack-night-city",
+      "previewImagePath": "IconPacks/Previews/city-neon.webp"
     },
     {
       "category": "Night City",
       "id": "city-metro",
-      "imagePath": "IconPacks/NightCity/city-metro.webp",
+      "imagePath": "night-city/city-metro.webp",
       "name": "Subway",
-      "packID": "pack-night-city"
+      "packID": "pack-night-city",
+      "previewImagePath": "IconPacks/Previews/city-metro.webp"
     },
     {
       "category": "Night City",
       "id": "city-bridge",
-      "imagePath": "IconPacks/NightCity/city-bridge.webp",
+      "imagePath": "night-city/city-bridge.webp",
       "name": "Harbor Bridge",
-      "packID": "pack-night-city"
+      "packID": "pack-night-city",
+      "previewImagePath": "IconPacks/Previews/city-bridge.webp"
     },
     {
       "category": "Night City",
       "id": "city-rooftop",
-      "imagePath": "IconPacks/NightCity/city-rooftop.webp",
+      "imagePath": "night-city/city-rooftop.webp",
       "name": "Penthouse",
-      "packID": "pack-night-city"
+      "packID": "pack-night-city",
+      "previewImagePath": "IconPacks/Previews/city-rooftop.webp"
     },
     {
       "category": "Night City",
       "id": "city-rain",
-      "imagePath": "IconPacks/NightCity/city-rain.webp",
+      "imagePath": "night-city/city-rain.webp",
       "name": "Midnight Rain",
-      "packID": "pack-night-city"
+      "packID": "pack-night-city",
+      "previewImagePath": "IconPacks/Previews/city-rain.webp"
     },
     {
       "category": "Night City",
       "id": "city-highway",
-      "imagePath": "IconPacks/NightCity/city-highway.webp",
+      "imagePath": "night-city/city-highway.webp",
       "name": "Overpass",
-      "packID": "pack-night-city"
+      "packID": "pack-night-city",
+      "previewImagePath": "IconPacks/Previews/city-highway.webp"
     },
     {
       "category": "Night City",
       "id": "city-arcade",
-      "imagePath": "IconPacks/NightCity/city-arcade.webp",
+      "imagePath": "night-city/city-arcade.webp",
       "name": "Late Arcade",
-      "packID": "pack-night-city"
+      "packID": "pack-night-city",
+      "previewImagePath": "IconPacks/Previews/city-arcade.webp"
     },
     {
       "category": "Night City",
       "id": "city-beacon",
-      "imagePath": "IconPacks/NightCity/city-beacon.webp",
+      "imagePath": "night-city/city-beacon.webp",
       "name": "Radio Tower",
-      "packID": "pack-night-city"
+      "packID": "pack-night-city",
+      "previewImagePath": "IconPacks/Previews/city-beacon.webp"
     },
     {
       "category": "Nature & Blossom",
       "id": "nature-spring",
-      "imagePath": "IconPacks/NatureSeasons/nature-spring.webp",
+      "imagePath": "nature-seasons/nature-spring.webp",
       "name": "Spring",
-      "packID": "pack-nature-seasons"
+      "packID": "pack-nature-seasons",
+      "previewImagePath": "IconPacks/Previews/nature-spring.webp"
     },
     {
       "category": "Nature & Blossom",
       "id": "nature-summer",
-      "imagePath": "IconPacks/NatureSeasons/nature-summer.webp",
+      "imagePath": "nature-seasons/nature-summer.webp",
       "name": "Summer",
-      "packID": "pack-nature-seasons"
+      "packID": "pack-nature-seasons",
+      "previewImagePath": "IconPacks/Previews/nature-summer.webp"
     },
     {
       "category": "Nature & Blossom",
       "id": "nature-autumn",
-      "imagePath": "IconPacks/NatureSeasons/nature-autumn.webp",
+      "imagePath": "nature-seasons/nature-autumn.webp",
       "name": "Autumn",
-      "packID": "pack-nature-seasons"
+      "packID": "pack-nature-seasons",
+      "previewImagePath": "IconPacks/Previews/nature-autumn.webp"
     },
     {
       "category": "Nature & Blossom",
       "id": "nature-winter",
-      "imagePath": "IconPacks/NatureSeasons/nature-winter.webp",
+      "imagePath": "nature-seasons/nature-winter.webp",
       "name": "Winter",
-      "packID": "pack-nature-seasons"
+      "packID": "pack-nature-seasons",
+      "previewImagePath": "IconPacks/Previews/nature-winter.webp"
     },
     {
       "category": "Nature & Blossom",
       "id": "nature-forest",
-      "imagePath": "IconPacks/NatureSeasons/nature-forest.webp",
+      "imagePath": "nature-seasons/nature-forest.webp",
       "name": "Pine Forest",
-      "packID": "pack-nature-seasons"
+      "packID": "pack-nature-seasons",
+      "previewImagePath": "IconPacks/Previews/nature-forest.webp"
     },
     {
       "category": "Nature & Blossom",
       "id": "nature-desert",
-      "imagePath": "IconPacks/NatureSeasons/nature-desert.webp",
+      "imagePath": "nature-seasons/nature-desert.webp",
       "name": "Sand Dunes",
-      "packID": "pack-nature-seasons"
+      "packID": "pack-nature-seasons",
+      "previewImagePath": "IconPacks/Previews/nature-desert.webp"
     },
     {
       "category": "Nature & Blossom",
       "id": "nature-rainforest",
-      "imagePath": "IconPacks/NatureSeasons/nature-rainforest.webp",
+      "imagePath": "nature-seasons/nature-rainforest.webp",
       "name": "Monsoon",
-      "packID": "pack-nature-seasons"
+      "packID": "pack-nature-seasons",
+      "previewImagePath": "IconPacks/Previews/nature-rainforest.webp"
     },
     {
       "category": "Nature & Blossom",
       "id": "nature-arctic",
-      "imagePath": "IconPacks/NatureSeasons/nature-arctic.webp",
+      "imagePath": "nature-seasons/nature-arctic.webp",
       "name": "Glacier",
-      "packID": "pack-nature-seasons"
+      "packID": "pack-nature-seasons",
+      "previewImagePath": "IconPacks/Previews/nature-arctic.webp"
     },
     {
       "category": "Nature & Blossom",
       "id": "nature-canyon",
-      "imagePath": "IconPacks/NatureSeasons/nature-canyon.webp",
+      "imagePath": "nature-seasons/nature-canyon.webp",
       "name": "Red Canyon",
-      "packID": "pack-nature-seasons"
+      "packID": "pack-nature-seasons",
+      "previewImagePath": "IconPacks/Previews/nature-canyon.webp"
     },
     {
       "category": "Nature & Blossom",
       "id": "nature-meadow",
-      "imagePath": "IconPacks/NatureSeasons/nature-meadow.webp",
+      "imagePath": "nature-seasons/nature-meadow.webp",
       "name": "Meadow",
-      "packID": "pack-nature-seasons"
+      "packID": "pack-nature-seasons",
+      "previewImagePath": "IconPacks/Previews/nature-meadow.webp"
     },
     {
       "category": "Retro Tech",
       "id": "retro-floppy",
-      "imagePath": "IconPacks/RetroTech/retro-floppy.webp",
+      "imagePath": "retro-tech/retro-floppy.webp",
       "name": "Floppy Disk",
-      "packID": "pack-retro-tech"
+      "packID": "pack-retro-tech",
+      "previewImagePath": "IconPacks/Previews/retro-floppy.webp"
     },
     {
       "category": "Retro Tech",
       "id": "retro-cassette",
-      "imagePath": "IconPacks/RetroTech/retro-cassette.webp",
+      "imagePath": "retro-tech/retro-cassette.webp",
       "name": "Mixtape",
-      "packID": "pack-retro-tech"
+      "packID": "pack-retro-tech",
+      "previewImagePath": "IconPacks/Previews/retro-cassette.webp"
     },
     {
       "category": "Retro Tech",
       "id": "retro-crt",
-      "imagePath": "IconPacks/RetroTech/retro-crt.webp",
+      "imagePath": "retro-tech/retro-crt.webp",
       "name": "Classic CRT",
-      "packID": "pack-retro-tech"
+      "packID": "pack-retro-tech",
+      "previewImagePath": "IconPacks/Previews/retro-crt.webp"
     },
     {
       "category": "Retro Tech",
       "id": "retro-synth",
-      "imagePath": "IconPacks/RetroTech/retro-synth.webp",
+      "imagePath": "retro-tech/retro-synth.webp",
       "name": "Analog Synth",
-      "packID": "pack-retro-tech"
+      "packID": "pack-retro-tech",
+      "previewImagePath": "IconPacks/Previews/retro-synth.webp"
     },
     {
       "category": "Retro Tech",
       "id": "retro-vinyl",
-      "imagePath": "IconPacks/RetroTech/retro-vinyl.webp",
+      "imagePath": "retro-tech/retro-vinyl.webp",
       "name": "LP Deck",
-      "packID": "pack-retro-tech"
+      "packID": "pack-retro-tech",
+      "previewImagePath": "IconPacks/Previews/retro-vinyl.webp"
     },
     {
       "category": "Retro Tech",
       "id": "retro-polaroid",
-      "imagePath": "IconPacks/RetroTech/retro-polaroid.webp",
+      "imagePath": "retro-tech/retro-polaroid.webp",
       "name": "Instant Cam",
-      "packID": "pack-retro-tech"
+      "packID": "pack-retro-tech",
+      "previewImagePath": "IconPacks/Previews/retro-polaroid.webp"
     },
     {
       "category": "Retro Tech",
       "id": "retro-gamepad",
-      "imagePath": "IconPacks/RetroTech/retro-gamepad.webp",
+      "imagePath": "retro-tech/retro-gamepad.webp",
       "name": "8-Bit Pad",
-      "packID": "pack-retro-tech"
+      "packID": "pack-retro-tech",
+      "previewImagePath": "IconPacks/Previews/retro-gamepad.webp"
     },
     {
       "category": "Retro Tech",
       "id": "retro-vhs",
-      "imagePath": "IconPacks/RetroTech/retro-vhs.webp",
+      "imagePath": "retro-tech/retro-vhs.webp",
       "name": "VHS Sleeve",
-      "packID": "pack-retro-tech"
+      "packID": "pack-retro-tech",
+      "previewImagePath": "IconPacks/Previews/retro-vhs.webp"
     },
     {
       "category": "Retro Tech",
       "id": "retro-dial",
-      "imagePath": "IconPacks/RetroTech/retro-dial.webp",
+      "imagePath": "retro-tech/retro-dial.webp",
       "name": "Radio Dial",
-      "packID": "pack-retro-tech"
+      "packID": "pack-retro-tech",
+      "previewImagePath": "IconPacks/Previews/retro-dial.webp"
     },
     {
       "category": "Retro Tech",
       "id": "retro-pixel",
-      "imagePath": "IconPacks/RetroTech/retro-pixel.webp",
+      "imagePath": "retro-tech/retro-pixel.webp",
       "name": "Pixel Grid",
-      "packID": "pack-retro-tech"
+      "packID": "pack-retro-tech",
+      "previewImagePath": "IconPacks/Previews/retro-pixel.webp"
     },
     {
       "category": "Paper & Craft",
       "id": "craft-kraft",
-      "imagePath": "IconPacks/PaperCraft/craft-kraft.webp",
+      "imagePath": "paper-craft/craft-kraft.webp",
       "name": "Kraft Paper",
-      "packID": "pack-paper-craft"
+      "packID": "pack-paper-craft",
+      "previewImagePath": "IconPacks/Previews/craft-kraft.webp"
     },
     {
       "category": "Paper & Craft",
       "id": "craft-washi",
-      "imagePath": "IconPacks/PaperCraft/craft-washi.webp",
+      "imagePath": "paper-craft/craft-washi.webp",
       "name": "Washi Tape",
-      "packID": "pack-paper-craft"
+      "packID": "pack-paper-craft",
+      "previewImagePath": "IconPacks/Previews/craft-washi.webp"
     },
     {
       "category": "Paper & Craft",
       "id": "craft-origami",
-      "imagePath": "IconPacks/PaperCraft/craft-origami.webp",
+      "imagePath": "paper-craft/craft-origami.webp",
       "name": "Origami",
-      "packID": "pack-paper-craft"
+      "packID": "pack-paper-craft",
+      "previewImagePath": "IconPacks/Previews/craft-origami.webp"
     },
     {
       "category": "Paper & Craft",
       "id": "craft-waxseal",
-      "imagePath": "IconPacks/PaperCraft/craft-waxseal.webp",
+      "imagePath": "paper-craft/craft-waxseal.webp",
       "name": "Wax Seal",
-      "packID": "pack-paper-craft"
+      "packID": "pack-paper-craft",
+      "previewImagePath": "IconPacks/Previews/craft-waxseal.webp"
     },
     {
       "category": "Paper & Craft",
       "id": "craft-grid",
-      "imagePath": "IconPacks/PaperCraft/craft-grid.webp",
+      "imagePath": "paper-craft/craft-grid.webp",
       "name": "Graph Pad",
-      "packID": "pack-paper-craft"
+      "packID": "pack-paper-craft",
+      "previewImagePath": "IconPacks/Previews/craft-grid.webp"
     },
     {
       "category": "Paper & Craft",
       "id": "craft-dot",
-      "imagePath": "IconPacks/PaperCraft/craft-dot.webp",
+      "imagePath": "paper-craft/craft-dot.webp",
       "name": "Dot Journal",
-      "packID": "pack-paper-craft"
+      "packID": "pack-paper-craft",
+      "previewImagePath": "IconPacks/Previews/craft-dot.webp"
     },
     {
       "category": "Paper & Craft",
       "id": "craft-corrugated",
-      "imagePath": "IconPacks/PaperCraft/craft-corrugated.webp",
+      "imagePath": "paper-craft/craft-corrugated.webp",
       "name": "Cardboard",
-      "packID": "pack-paper-craft"
+      "packID": "pack-paper-craft",
+      "previewImagePath": "IconPacks/Previews/craft-corrugated.webp"
     },
     {
       "category": "Paper & Craft",
       "id": "craft-manila",
-      "imagePath": "IconPacks/PaperCraft/craft-manila.webp",
+      "imagePath": "paper-craft/craft-manila.webp",
       "name": "Classic Manila",
-      "packID": "pack-paper-craft"
+      "packID": "pack-paper-craft",
+      "previewImagePath": "IconPacks/Previews/craft-manila.webp"
     },
     {
       "category": "Paper & Craft",
       "id": "craft-polaroid",
-      "imagePath": "IconPacks/PaperCraft/craft-polaroid.webp",
+      "imagePath": "paper-craft/craft-polaroid.webp",
       "name": "Scrapbook",
-      "packID": "pack-paper-craft"
+      "packID": "pack-paper-craft",
+      "previewImagePath": "IconPacks/Previews/craft-polaroid.webp"
     },
     {
       "category": "Paper & Craft",
       "id": "craft-blueprint",
-      "imagePath": "IconPacks/PaperCraft/craft-blueprint.webp",
+      "imagePath": "paper-craft/craft-blueprint.webp",
       "name": "Tracing Paper",
-      "packID": "pack-paper-craft"
+      "packID": "pack-paper-craft",
+      "previewImagePath": "IconPacks/Previews/craft-blueprint.webp"
     },
     {
       "category": "Space",
       "id": "space-saturn",
-      "imagePath": "IconPacks/Space/space-saturn.webp",
+      "imagePath": "space/space-saturn.webp",
       "name": "Ringed Planet",
-      "packID": "pack-space"
+      "packID": "pack-space",
+      "previewImagePath": "IconPacks/Previews/space-saturn.webp"
     },
     {
       "category": "Space",
       "id": "space-nebula",
-      "imagePath": "IconPacks/Space/space-nebula.webp",
+      "imagePath": "space/space-nebula.webp",
       "name": "Nebula",
-      "packID": "pack-space"
+      "packID": "pack-space",
+      "previewImagePath": "IconPacks/Previews/space-nebula.webp"
     },
     {
       "category": "Space",
       "id": "space-rocket",
-      "imagePath": "IconPacks/Space/space-rocket.webp",
+      "imagePath": "space/space-rocket.webp",
       "name": "Launch",
-      "packID": "pack-space"
+      "packID": "pack-space",
+      "previewImagePath": "IconPacks/Previews/space-rocket.webp"
     },
     {
       "category": "Space",
       "id": "space-moon",
-      "imagePath": "IconPacks/Space/space-moon.webp",
+      "imagePath": "space/space-moon.webp",
       "name": "Lunar Surface",
-      "packID": "pack-space"
+      "packID": "pack-space",
+      "previewImagePath": "IconPacks/Previews/space-moon.webp"
     },
     {
       "category": "Space",
       "id": "space-comet",
-      "imagePath": "IconPacks/Space/space-comet.webp",
+      "imagePath": "space/space-comet.webp",
       "name": "Comet",
-      "packID": "pack-space"
+      "packID": "pack-space",
+      "previewImagePath": "IconPacks/Previews/space-comet.webp"
     },
     {
       "category": "Space",
       "id": "space-blackhole",
-      "imagePath": "IconPacks/Space/space-blackhole.webp",
+      "imagePath": "space/space-blackhole.webp",
       "name": "Singularity",
-      "packID": "pack-space"
+      "packID": "pack-space",
+      "previewImagePath": "IconPacks/Previews/space-blackhole.webp"
     },
     {
       "category": "Space",
       "id": "space-mars",
-      "imagePath": "IconPacks/Space/space-mars.webp",
+      "imagePath": "space/space-mars.webp",
       "name": "Red Planet",
-      "packID": "pack-space"
+      "packID": "pack-space",
+      "previewImagePath": "IconPacks/Previews/space-mars.webp"
     },
     {
       "category": "Space",
       "id": "space-constellation",
-      "imagePath": "IconPacks/Space/space-constellation.webp",
+      "imagePath": "space/space-constellation.webp",
       "name": "Star Map",
-      "packID": "pack-space"
+      "packID": "pack-space",
+      "previewImagePath": "IconPacks/Previews/space-constellation.webp"
     },
     {
       "category": "Space",
       "id": "space-orbit",
-      "imagePath": "IconPacks/Space/space-orbit.webp",
+      "imagePath": "space/space-orbit.webp",
       "name": "Satellite",
-      "packID": "pack-space"
+      "packID": "pack-space",
+      "previewImagePath": "IconPacks/Previews/space-orbit.webp"
     },
     {
       "category": "Space",
       "id": "space-supernova",
-      "imagePath": "IconPacks/Space/space-supernova.webp",
+      "imagePath": "space/space-supernova.webp",
       "name": "Supernova",
-      "packID": "pack-space"
+      "packID": "pack-space",
+      "previewImagePath": "IconPacks/Previews/space-supernova.webp"
     },
     {
       "category": "Gaming",
       "id": "game-rgb",
-      "imagePath": "IconPacks/Gaming/game-rgb.webp",
+      "imagePath": "gaming/game-rgb.webp",
       "name": "RGB Rig",
-      "packID": "pack-gaming"
+      "packID": "pack-gaming",
+      "previewImagePath": "IconPacks/Previews/game-rgb.webp"
     },
     {
       "category": "Gaming",
       "id": "game-rpg",
-      "imagePath": "IconPacks/Gaming/game-rpg.webp",
+      "imagePath": "gaming/game-rpg.webp",
       "name": "Quest RPG",
-      "packID": "pack-gaming"
+      "packID": "pack-gaming",
+      "previewImagePath": "IconPacks/Previews/game-rpg.webp"
     },
     {
       "category": "Gaming",
       "id": "game-fps",
-      "imagePath": "IconPacks/Gaming/game-fps.webp",
+      "imagePath": "gaming/game-fps.webp",
       "name": "Tactical",
-      "packID": "pack-gaming"
+      "packID": "pack-gaming",
+      "previewImagePath": "IconPacks/Previews/game-fps.webp"
     },
     {
       "category": "Gaming",
       "id": "game-racing",
-      "imagePath": "IconPacks/Gaming/game-racing.webp",
+      "imagePath": "gaming/game-racing.webp",
       "name": "Racing",
-      "packID": "pack-gaming"
+      "packID": "pack-gaming",
+      "previewImagePath": "IconPacks/Previews/game-racing.webp"
     },
     {
       "category": "Gaming",
       "id": "game-dice",
-      "imagePath": "IconPacks/Gaming/game-dice.webp",
+      "imagePath": "gaming/game-dice.webp",
       "name": "Tabletop",
-      "packID": "pack-gaming"
+      "packID": "pack-gaming",
+      "previewImagePath": "IconPacks/Previews/game-dice.webp"
     },
     {
       "category": "Gaming",
       "id": "game-arcade",
-      "imagePath": "IconPacks/Gaming/game-arcade.webp",
+      "imagePath": "gaming/game-arcade.webp",
       "name": "High Score",
-      "packID": "pack-gaming"
+      "packID": "pack-gaming",
+      "previewImagePath": "IconPacks/Previews/game-arcade.webp"
     },
     {
       "category": "Gaming",
       "id": "game-headset",
-      "imagePath": "IconPacks/Gaming/game-headset.webp",
+      "imagePath": "gaming/game-headset.webp",
       "name": "Voice & Team",
-      "packID": "pack-gaming"
+      "packID": "pack-gaming",
+      "previewImagePath": "IconPacks/Previews/game-headset.webp"
     },
     {
       "category": "Gaming",
       "id": "game-trophy",
-      "imagePath": "IconPacks/Gaming/game-trophy.webp",
+      "imagePath": "gaming/game-trophy.webp",
       "name": "Achievements",
-      "packID": "pack-gaming"
+      "packID": "pack-gaming",
+      "previewImagePath": "IconPacks/Previews/game-trophy.webp"
     },
     {
       "category": "Gaming",
       "id": "game-save",
-      "imagePath": "IconPacks/Gaming/game-save.webp",
+      "imagePath": "gaming/game-save.webp",
       "name": "Save Files",
-      "packID": "pack-gaming"
+      "packID": "pack-gaming",
+      "previewImagePath": "IconPacks/Previews/game-save.webp"
     },
     {
       "category": "Gaming",
       "id": "game-stream",
-      "imagePath": "IconPacks/Gaming/game-stream.webp",
+      "imagePath": "gaming/game-stream.webp",
       "name": "Streaming",
-      "packID": "pack-gaming"
+      "packID": "pack-gaming",
+      "previewImagePath": "IconPacks/Previews/game-stream.webp"
     },
     {
       "category": "Food & Kitchen",
       "id": "food-recipes",
-      "imagePath": "IconPacks/FoodKitchen/food-recipes.webp",
+      "imagePath": "food-kitchen/food-recipes.webp",
       "name": "Recipes",
-      "packID": "pack-food-kitchen"
+      "packID": "pack-food-kitchen",
+      "previewImagePath": "IconPacks/Previews/food-recipes.webp"
     },
     {
       "category": "Food & Kitchen",
       "id": "food-coffee",
-      "imagePath": "IconPacks/FoodKitchen/food-coffee.webp",
+      "imagePath": "food-kitchen/food-coffee.webp",
       "name": "Coffee",
-      "packID": "pack-food-kitchen"
+      "packID": "pack-food-kitchen",
+      "previewImagePath": "IconPacks/Previews/food-coffee.webp"
     },
     {
       "category": "Food & Kitchen",
       "id": "food-baking",
-      "imagePath": "IconPacks/FoodKitchen/food-baking.webp",
+      "imagePath": "food-kitchen/food-baking.webp",
       "name": "Bakery",
-      "packID": "pack-food-kitchen"
+      "packID": "pack-food-kitchen",
+      "previewImagePath": "IconPacks/Previews/food-baking.webp"
     },
     {
       "category": "Food & Kitchen",
       "id": "food-spices",
-      "imagePath": "IconPacks/FoodKitchen/food-spices.webp",
+      "imagePath": "food-kitchen/food-spices.webp",
       "name": "Spices",
-      "packID": "pack-food-kitchen"
+      "packID": "pack-food-kitchen",
+      "previewImagePath": "IconPacks/Previews/food-spices.webp"
     },
     {
       "category": "Food & Kitchen",
       "id": "food-pizza",
-      "imagePath": "IconPacks/FoodKitchen/food-pizza.webp",
+      "imagePath": "food-kitchen/food-pizza.webp",
       "name": "Takeout",
-      "packID": "pack-food-kitchen"
+      "packID": "pack-food-kitchen",
+      "previewImagePath": "IconPacks/Previews/food-pizza.webp"
     },
     {
       "category": "Food & Kitchen",
       "id": "food-sushi",
-      "imagePath": "IconPacks/FoodKitchen/food-sushi.webp",
+      "imagePath": "food-kitchen/food-sushi.webp",
       "name": "Sushi",
-      "packID": "pack-food-kitchen"
+      "packID": "pack-food-kitchen",
+      "previewImagePath": "IconPacks/Previews/food-sushi.webp"
     },
     {
       "category": "Food & Kitchen",
       "id": "food-tea",
-      "imagePath": "IconPacks/FoodKitchen/food-tea.webp",
+      "imagePath": "food-kitchen/food-tea.webp",
       "name": "Chai & Tea",
-      "packID": "pack-food-kitchen"
+      "packID": "pack-food-kitchen",
+      "previewImagePath": "IconPacks/Previews/food-tea.webp"
     },
     {
       "category": "Food & Kitchen",
       "id": "food-salad",
-      "imagePath": "IconPacks/FoodKitchen/food-salad.webp",
+      "imagePath": "food-kitchen/food-salad.webp",
       "name": "Healthy",
-      "packID": "pack-food-kitchen"
+      "packID": "pack-food-kitchen",
+      "previewImagePath": "IconPacks/Previews/food-salad.webp"
     },
     {
       "category": "Food & Kitchen",
       "id": "food-dessert",
-      "imagePath": "IconPacks/FoodKitchen/food-dessert.webp",
+      "imagePath": "food-kitchen/food-dessert.webp",
       "name": "Desserts",
-      "packID": "pack-food-kitchen"
+      "packID": "pack-food-kitchen",
+      "previewImagePath": "IconPacks/Previews/food-dessert.webp"
     },
     {
       "category": "Food & Kitchen",
       "id": "food-cocktails",
-      "imagePath": "IconPacks/FoodKitchen/food-cocktails.webp",
+      "imagePath": "food-kitchen/food-cocktails.webp",
       "name": "Drinks",
-      "packID": "pack-food-kitchen"
+      "packID": "pack-food-kitchen",
+      "previewImagePath": "IconPacks/Previews/food-cocktails.webp"
     },
     {
       "category": "Fitness & Sports",
       "id": "fit-gym",
-      "imagePath": "IconPacks/FitnessSports/fit-gym.webp",
+      "imagePath": "fitness-sports/fit-gym.webp",
       "name": "Strength",
-      "packID": "pack-fitness-sports"
+      "packID": "pack-fitness-sports",
+      "previewImagePath": "IconPacks/Previews/fit-gym.webp"
     },
     {
       "category": "Fitness & Sports",
       "id": "fit-running",
-      "imagePath": "IconPacks/FitnessSports/fit-running.webp",
+      "imagePath": "fitness-sports/fit-running.webp",
       "name": "Running",
-      "packID": "pack-fitness-sports"
+      "packID": "pack-fitness-sports",
+      "previewImagePath": "IconPacks/Previews/fit-running.webp"
     },
     {
       "category": "Fitness & Sports",
       "id": "fit-cricket",
-      "imagePath": "IconPacks/FitnessSports/fit-cricket.webp",
+      "imagePath": "fitness-sports/fit-cricket.webp",
       "name": "Cricket",
-      "packID": "pack-fitness-sports"
+      "packID": "pack-fitness-sports",
+      "previewImagePath": "IconPacks/Previews/fit-cricket.webp"
     },
     {
       "category": "Fitness & Sports",
       "id": "fit-football",
-      "imagePath": "IconPacks/FitnessSports/fit-football.webp",
+      "imagePath": "fitness-sports/fit-football.webp",
       "name": "Football",
-      "packID": "pack-fitness-sports"
+      "packID": "pack-fitness-sports",
+      "previewImagePath": "IconPacks/Previews/fit-football.webp"
     },
     {
       "category": "Fitness & Sports",
       "id": "fit-yoga",
-      "imagePath": "IconPacks/FitnessSports/fit-yoga.webp",
+      "imagePath": "fitness-sports/fit-yoga.webp",
       "name": "Yoga",
-      "packID": "pack-fitness-sports"
+      "packID": "pack-fitness-sports",
+      "previewImagePath": "IconPacks/Previews/fit-yoga.webp"
     },
     {
       "category": "Fitness & Sports",
       "id": "fit-cycling",
-      "imagePath": "IconPacks/FitnessSports/fit-cycling.webp",
+      "imagePath": "fitness-sports/fit-cycling.webp",
       "name": "Cycling",
-      "packID": "pack-fitness-sports"
+      "packID": "pack-fitness-sports",
+      "previewImagePath": "IconPacks/Previews/fit-cycling.webp"
     },
     {
       "category": "Fitness & Sports",
       "id": "fit-swim",
-      "imagePath": "IconPacks/FitnessSports/fit-swim.webp",
+      "imagePath": "fitness-sports/fit-swim.webp",
       "name": "Swimming",
-      "packID": "pack-fitness-sports"
+      "packID": "pack-fitness-sports",
+      "previewImagePath": "IconPacks/Previews/fit-swim.webp"
     },
     {
       "category": "Fitness & Sports",
       "id": "fit-tennis",
-      "imagePath": "IconPacks/FitnessSports/fit-tennis.webp",
+      "imagePath": "fitness-sports/fit-tennis.webp",
       "name": "Tennis",
-      "packID": "pack-fitness-sports"
+      "packID": "pack-fitness-sports",
+      "previewImagePath": "IconPacks/Previews/fit-tennis.webp"
     },
     {
       "category": "Fitness & Sports",
       "id": "fit-basketball",
-      "imagePath": "IconPacks/FitnessSports/fit-basketball.webp",
+      "imagePath": "fitness-sports/fit-basketball.webp",
       "name": "Hoops",
-      "packID": "pack-fitness-sports"
+      "packID": "pack-fitness-sports",
+      "previewImagePath": "IconPacks/Previews/fit-basketball.webp"
     },
     {
       "category": "Fitness & Sports",
       "id": "fit-stats",
-      "imagePath": "IconPacks/FitnessSports/fit-stats.webp",
+      "imagePath": "fitness-sports/fit-stats.webp",
       "name": "PRs & Logs",
-      "packID": "pack-fitness-sports"
+      "packID": "pack-fitness-sports",
+      "previewImagePath": "IconPacks/Previews/fit-stats.webp"
     },
     {
       "category": "Wedding",
       "id": "wed-rings",
-      "imagePath": "IconPacks/Wedding/wed-rings.webp",
+      "imagePath": "wedding/wed-rings.webp",
       "name": "The Rings",
-      "packID": "pack-wedding"
+      "packID": "pack-wedding",
+      "previewImagePath": "IconPacks/Previews/wed-rings.webp"
     },
     {
       "category": "Wedding",
       "id": "wed-sangeet",
-      "imagePath": "IconPacks/Wedding/wed-sangeet.webp",
+      "imagePath": "wedding/wed-sangeet.webp",
       "name": "Sangeet",
-      "packID": "pack-wedding"
+      "packID": "pack-wedding",
+      "previewImagePath": "IconPacks/Previews/wed-sangeet.webp"
     },
     {
       "category": "Wedding",
       "id": "wed-mehndi",
-      "imagePath": "IconPacks/Wedding/wed-mehndi.webp",
+      "imagePath": "wedding/wed-mehndi.webp",
       "name": "Mehndi",
-      "packID": "pack-wedding"
+      "packID": "pack-wedding",
+      "previewImagePath": "IconPacks/Previews/wed-mehndi.webp"
     },
     {
       "category": "Wedding",
       "id": "wed-invites",
-      "imagePath": "IconPacks/Wedding/wed-invites.webp",
+      "imagePath": "wedding/wed-invites.webp",
       "name": "Invitations",
-      "packID": "pack-wedding"
+      "packID": "pack-wedding",
+      "previewImagePath": "IconPacks/Previews/wed-invites.webp"
     },
     {
       "category": "Wedding",
       "id": "wed-photos",
-      "imagePath": "IconPacks/Wedding/wed-photos.webp",
+      "imagePath": "wedding/wed-photos.webp",
       "name": "Album",
-      "packID": "pack-wedding"
+      "packID": "pack-wedding",
+      "previewImagePath": "IconPacks/Previews/wed-photos.webp"
     },
     {
       "category": "Wedding",
       "id": "wed-vows",
-      "imagePath": "IconPacks/Wedding/wed-vows.webp",
+      "imagePath": "wedding/wed-vows.webp",
       "name": "Vows",
-      "packID": "pack-wedding"
+      "packID": "pack-wedding",
+      "previewImagePath": "IconPacks/Previews/wed-vows.webp"
     },
     {
       "category": "Wedding",
       "id": "wed-venue",
-      "imagePath": "IconPacks/Wedding/wed-venue.webp",
+      "imagePath": "wedding/wed-venue.webp",
       "name": "Venue",
-      "packID": "pack-wedding"
+      "packID": "pack-wedding",
+      "previewImagePath": "IconPacks/Previews/wed-venue.webp"
     },
     {
       "category": "Wedding",
       "id": "wed-guests",
-      "imagePath": "IconPacks/Wedding/wed-guests.webp",
+      "imagePath": "wedding/wed-guests.webp",
       "name": "Guest List",
-      "packID": "pack-wedding"
+      "packID": "pack-wedding",
+      "previewImagePath": "IconPacks/Previews/wed-guests.webp"
     },
     {
       "category": "Wedding",
       "id": "wed-bouquet",
-      "imagePath": "IconPacks/Wedding/wed-bouquet.webp",
+      "imagePath": "wedding/wed-bouquet.webp",
       "name": "Florals",
-      "packID": "pack-wedding"
+      "packID": "pack-wedding",
+      "previewImagePath": "IconPacks/Previews/wed-bouquet.webp"
     },
     {
       "category": "Wedding",
       "id": "wed-honeymoon",
-      "imagePath": "IconPacks/Wedding/wed-honeymoon.webp",
+      "imagePath": "wedding/wed-honeymoon.webp",
       "name": "Honeymoon",
-      "packID": "pack-wedding"
+      "packID": "pack-wedding",
+      "previewImagePath": "IconPacks/Previews/wed-honeymoon.webp"
     },
     {
       "category": "Marvel",
       "id": "legend-crimson-armor",
-      "imagePath": "IconPacks/LegendsOne/legend-crimson-armor.webp",
+      "imagePath": "legends-one/legend-crimson-armor.webp",
       "name": "Iron Man",
-      "packID": "pack-legends-one"
+      "packID": "pack-legends-one",
+      "previewImagePath": "IconPacks/Previews/legend-crimson-armor.webp"
     },
     {
       "category": "Marvel",
       "id": "legend-valor-star",
-      "imagePath": "IconPacks/LegendsOne/legend-valor-star.webp",
+      "imagePath": "legends-one/legend-valor-star.webp",
       "name": "Captain America",
-      "packID": "pack-legends-one"
+      "packID": "pack-legends-one",
+      "previewImagePath": "IconPacks/Previews/legend-valor-star.webp"
     },
     {
       "category": "Marvel",
       "id": "legend-storm-hammer",
-      "imagePath": "IconPacks/LegendsOne/legend-storm-hammer.webp",
+      "imagePath": "legends-one/legend-storm-hammer.webp",
       "name": "Thor",
-      "packID": "pack-legends-one"
+      "packID": "pack-legends-one",
+      "previewImagePath": "IconPacks/Previews/legend-storm-hammer.webp"
     },
     {
       "category": "Marvel",
       "id": "legend-gamma-smash",
-      "imagePath": "IconPacks/LegendsOne/legend-gamma-smash.webp",
+      "imagePath": "legends-one/legend-gamma-smash.webp",
       "name": "Hulk",
-      "packID": "pack-legends-one"
+      "packID": "pack-legends-one",
+      "previewImagePath": "IconPacks/Previews/legend-gamma-smash.webp"
     },
     {
       "category": "Marvel",
       "id": "legend-widow-sting",
-      "imagePath": "IconPacks/LegendsOne/legend-widow-sting.webp",
+      "imagePath": "legends-one/legend-widow-sting.webp",
       "name": "Black Widow",
-      "packID": "pack-legends-one"
+      "packID": "pack-legends-one",
+      "previewImagePath": "IconPacks/Previews/legend-widow-sting.webp"
     },
     {
       "category": "Marvel",
       "id": "legend-archer-mark",
-      "imagePath": "IconPacks/LegendsOne/legend-archer-mark.webp",
+      "imagePath": "legends-one/legend-archer-mark.webp",
       "name": "Hawkeye",
-      "packID": "pack-legends-one"
+      "packID": "pack-legends-one",
+      "previewImagePath": "IconPacks/Previews/legend-archer-mark.webp"
     },
     {
       "category": "Marvel",
       "id": "legend-scarlet-web",
-      "imagePath": "IconPacks/LegendsOne/legend-scarlet-web.webp",
+      "imagePath": "legends-one/legend-scarlet-web.webp",
       "name": "Spider-Man",
-      "packID": "pack-legends-one"
+      "packID": "pack-legends-one",
+      "previewImagePath": "IconPacks/Previews/legend-scarlet-web.webp"
     },
     {
       "category": "Marvel",
       "id": "legend-panther-claws",
-      "imagePath": "IconPacks/LegendsOne/legend-panther-claws.webp",
+      "imagePath": "legends-one/legend-panther-claws.webp",
       "name": "Black Panther",
-      "packID": "pack-legends-one"
+      "packID": "pack-legends-one",
+      "previewImagePath": "IconPacks/Previews/legend-panther-claws.webp"
     },
     {
       "category": "Marvel",
       "id": "legend-arcane-ring",
-      "imagePath": "IconPacks/LegendsOne/legend-arcane-ring.webp",
+      "imagePath": "legends-one/legend-arcane-ring.webp",
       "name": "Doctor Strange",
-      "packID": "pack-legends-one"
+      "packID": "pack-legends-one",
+      "previewImagePath": "IconPacks/Previews/legend-arcane-ring.webp"
     },
     {
       "category": "Marvel",
       "id": "legend-cosmic-burst",
-      "imagePath": "IconPacks/LegendsOne/legend-cosmic-burst.webp",
+      "imagePath": "legends-one/legend-cosmic-burst.webp",
       "name": "Captain Marvel",
-      "packID": "pack-legends-one"
+      "packID": "pack-legends-one",
+      "previewImagePath": "IconPacks/Previews/legend-cosmic-burst.webp"
     },
     {
       "category": "Marvel",
       "id": "legend-quantum-shrink",
-      "imagePath": "IconPacks/LegendsTwo/legend-quantum-shrink.webp",
+      "imagePath": "legends-one/legend-quantum-shrink.webp",
       "name": "Ant-Man",
-      "packID": "pack-legends-one"
+      "packID": "pack-legends-one",
+      "previewImagePath": "IconPacks/Previews/legend-quantum-shrink.webp"
     },
     {
       "category": "Marvel",
       "id": "legend-amber-wings",
-      "imagePath": "IconPacks/LegendsTwo/legend-amber-wings.webp",
+      "imagePath": "legends-one/legend-amber-wings.webp",
       "name": "Wasp",
-      "packID": "pack-legends-one"
+      "packID": "pack-legends-one",
+      "previewImagePath": "IconPacks/Previews/legend-amber-wings.webp"
     },
     {
       "category": "Marvel",
       "id": "legend-chaos-hex",
-      "imagePath": "IconPacks/LegendsTwo/legend-chaos-hex.webp",
+      "imagePath": "legends-one/legend-chaos-hex.webp",
       "name": "Scarlet Witch",
-      "packID": "pack-legends-one"
+      "packID": "pack-legends-one",
+      "previewImagePath": "IconPacks/Previews/legend-chaos-hex.webp"
     },
     {
       "category": "Marvel",
       "id": "legend-solar-synth",
-      "imagePath": "IconPacks/LegendsTwo/legend-solar-synth.webp",
+      "imagePath": "legends-one/legend-solar-synth.webp",
       "name": "Vision",
-      "packID": "pack-legends-one"
+      "packID": "pack-legends-one",
+      "previewImagePath": "IconPacks/Previews/legend-solar-synth.webp"
     },
     {
       "category": "Marvel",
       "id": "legend-sky-wings",
-      "imagePath": "IconPacks/LegendsTwo/legend-sky-wings.webp",
+      "imagePath": "legends-one/legend-sky-wings.webp",
       "name": "Falcon",
-      "packID": "pack-legends-one"
+      "packID": "pack-legends-one",
+      "previewImagePath": "IconPacks/Previews/legend-sky-wings.webp"
     },
     {
       "category": "Marvel",
       "id": "legend-winter-arm",
-      "imagePath": "IconPacks/LegendsTwo/legend-winter-arm.webp",
+      "imagePath": "legends-one/legend-winter-arm.webp",
       "name": "Winter Soldier",
-      "packID": "pack-legends-one"
+      "packID": "pack-legends-one",
+      "previewImagePath": "IconPacks/Previews/legend-winter-arm.webp"
     },
     {
       "category": "Marvel",
       "id": "legend-adamantium",
-      "imagePath": "IconPacks/LegendsTwo/legend-adamantium.webp",
+      "imagePath": "legends-one/legend-adamantium.webp",
       "name": "Wolverine",
-      "packID": "pack-legends-one"
+      "packID": "pack-legends-one",
+      "previewImagePath": "IconPacks/Previews/legend-adamantium.webp"
     },
     {
       "category": "Marvel",
       "id": "legend-tactical-duo",
-      "imagePath": "IconPacks/LegendsTwo/legend-tactical-duo.webp",
+      "imagePath": "legends-one/legend-tactical-duo.webp",
       "name": "Deadpool",
-      "packID": "pack-legends-one"
+      "packID": "pack-legends-one",
+      "previewImagePath": "IconPacks/Previews/legend-tactical-duo.webp"
     },
     {
       "category": "Marvel",
       "id": "legend-star-outlaw",
-      "imagePath": "IconPacks/LegendsTwo/legend-star-outlaw.webp",
+      "imagePath": "legends-one/legend-star-outlaw.webp",
       "name": "Star-Lord",
-      "packID": "pack-legends-one"
+      "packID": "pack-legends-one",
+      "previewImagePath": "IconPacks/Previews/legend-star-outlaw.webp"
     },
     {
       "category": "Marvel",
       "id": "legend-ten-rings",
-      "imagePath": "IconPacks/LegendsTwo/legend-ten-rings.webp",
+      "imagePath": "legends-one/legend-ten-rings.webp",
       "name": "Shang-Chi",
-      "packID": "pack-legends-one"
+      "packID": "pack-legends-one",
+      "previewImagePath": "IconPacks/Previews/legend-ten-rings.webp"
     },
     {
       "category": "Iron Man Suits",
       "id": "im-mark-1",
-      "imagePath": "IconPacks/IronManSuits/im-mark-1.webp",
+      "imagePath": "iron-man-suits/im-mark-1.webp",
       "name": "Mark I",
-      "packID": "pack-iron-man-suits"
+      "packID": "pack-iron-man-suits",
+      "previewImagePath": "IconPacks/Previews/im-mark-1.webp"
     },
     {
       "category": "Iron Man Suits",
       "id": "im-mark-2",
-      "imagePath": "IconPacks/IronManSuits/im-mark-2.webp",
+      "imagePath": "iron-man-suits/im-mark-2.webp",
       "name": "Mark II",
-      "packID": "pack-iron-man-suits"
+      "packID": "pack-iron-man-suits",
+      "previewImagePath": "IconPacks/Previews/im-mark-2.webp"
     },
     {
       "category": "Iron Man Suits",
       "id": "im-mark-3",
-      "imagePath": "IconPacks/IronManSuits/im-mark-3.webp",
+      "imagePath": "iron-man-suits/im-mark-3.webp",
       "name": "Mark III",
-      "packID": "pack-iron-man-suits"
+      "packID": "pack-iron-man-suits",
+      "previewImagePath": "IconPacks/Previews/im-mark-3.webp"
     },
     {
       "category": "Iron Man Suits",
       "id": "im-mark-4",
-      "imagePath": "IconPacks/IronManSuits/im-mark-4.webp",
+      "imagePath": "iron-man-suits/im-mark-4.webp",
       "name": "Mark IV",
-      "packID": "pack-iron-man-suits"
+      "packID": "pack-iron-man-suits",
+      "previewImagePath": "IconPacks/Previews/im-mark-4.webp"
     },
     {
       "category": "Iron Man Suits",
       "id": "im-mark-5",
-      "imagePath": "IconPacks/IronManSuits/im-mark-5.webp",
+      "imagePath": "iron-man-suits/im-mark-5.webp",
       "name": "Mark V",
-      "packID": "pack-iron-man-suits"
+      "packID": "pack-iron-man-suits",
+      "previewImagePath": "IconPacks/Previews/im-mark-5.webp"
     },
     {
       "category": "Iron Man Suits",
       "id": "im-mark-6",
-      "imagePath": "IconPacks/IronManSuits/im-mark-6.webp",
+      "imagePath": "iron-man-suits/im-mark-6.webp",
       "name": "Mark VI",
-      "packID": "pack-iron-man-suits"
+      "packID": "pack-iron-man-suits",
+      "previewImagePath": "IconPacks/Previews/im-mark-6.webp"
     },
     {
       "category": "Iron Man Suits",
       "id": "im-mark-7",
-      "imagePath": "IconPacks/IronManSuits/im-mark-7.webp",
+      "imagePath": "iron-man-suits/im-mark-7.webp",
       "name": "Mark VII",
-      "packID": "pack-iron-man-suits"
+      "packID": "pack-iron-man-suits",
+      "previewImagePath": "IconPacks/Previews/im-mark-7.webp"
     },
     {
       "category": "Iron Man Suits",
       "id": "im-mark-17",
-      "imagePath": "IconPacks/IronManSuits/im-mark-17.webp",
+      "imagePath": "iron-man-suits/im-mark-17.webp",
       "name": "Mark XVII Heartbreaker",
-      "packID": "pack-iron-man-suits"
+      "packID": "pack-iron-man-suits",
+      "previewImagePath": "IconPacks/Previews/im-mark-17.webp"
     },
     {
       "category": "Iron Man Suits",
       "id": "im-mark-21",
-      "imagePath": "IconPacks/IronManSuits/im-mark-21.webp",
+      "imagePath": "iron-man-suits/im-mark-21.webp",
       "name": "Mark XXI Midas",
-      "packID": "pack-iron-man-suits"
+      "packID": "pack-iron-man-suits",
+      "previewImagePath": "IconPacks/Previews/im-mark-21.webp"
     },
     {
       "category": "Iron Man Suits",
       "id": "im-mark-33",
-      "imagePath": "IconPacks/IronManSuits/im-mark-33.webp",
+      "imagePath": "iron-man-suits/im-mark-33.webp",
       "name": "Mark XXXIII Silver Centurion",
-      "packID": "pack-iron-man-suits"
+      "packID": "pack-iron-man-suits",
+      "previewImagePath": "IconPacks/Previews/im-mark-33.webp"
     },
     {
       "category": "Iron Man Suits",
       "id": "im-mark-35",
-      "imagePath": "IconPacks/IronManSuits/im-mark-35.webp",
+      "imagePath": "iron-man-suits/im-mark-35.webp",
       "name": "Mark XXXV Red Snapper",
-      "packID": "pack-iron-man-suits"
+      "packID": "pack-iron-man-suits",
+      "previewImagePath": "IconPacks/Previews/im-mark-35.webp"
     },
     {
       "category": "Iron Man Suits",
       "id": "im-mark-38",
-      "imagePath": "IconPacks/IronManSuits/im-mark-38.webp",
+      "imagePath": "iron-man-suits/im-mark-38.webp",
       "name": "Mark XXXVIII Igor",
-      "packID": "pack-iron-man-suits"
+      "packID": "pack-iron-man-suits",
+      "previewImagePath": "IconPacks/Previews/im-mark-38.webp"
     },
     {
       "category": "Iron Man Suits",
       "id": "im-mark-39",
-      "imagePath": "IconPacks/IronManSuits/im-mark-39.webp",
+      "imagePath": "iron-man-suits/im-mark-39.webp",
       "name": "Mark XXXIX Starboost",
-      "packID": "pack-iron-man-suits"
+      "packID": "pack-iron-man-suits",
+      "previewImagePath": "IconPacks/Previews/im-mark-39.webp"
     },
     {
       "category": "Iron Man Suits",
       "id": "im-mark-41",
-      "imagePath": "IconPacks/IronManSuits/im-mark-41.webp",
+      "imagePath": "iron-man-suits/im-mark-41.webp",
       "name": "Mark XLI Bones",
-      "packID": "pack-iron-man-suits"
+      "packID": "pack-iron-man-suits",
+      "previewImagePath": "IconPacks/Previews/im-mark-41.webp"
     },
     {
       "category": "Iron Man Suits",
       "id": "im-mark-42",
-      "imagePath": "IconPacks/IronManSuits/im-mark-42.webp",
+      "imagePath": "iron-man-suits/im-mark-42.webp",
       "name": "Mark XLII",
-      "packID": "pack-iron-man-suits"
+      "packID": "pack-iron-man-suits",
+      "previewImagePath": "IconPacks/Previews/im-mark-42.webp"
     },
     {
       "category": "Iron Man Suits",
       "id": "im-mark-43",
-      "imagePath": "IconPacks/IronManSuits/im-mark-43.webp",
+      "imagePath": "iron-man-suits/im-mark-43.webp",
       "name": "Mark XLIII",
-      "packID": "pack-iron-man-suits"
+      "packID": "pack-iron-man-suits",
+      "previewImagePath": "IconPacks/Previews/im-mark-43.webp"
     },
     {
       "category": "Iron Man Suits",
       "id": "im-mark-44",
-      "imagePath": "IconPacks/IronManSuits/im-mark-44.webp",
+      "imagePath": "iron-man-suits/im-mark-44.webp",
       "name": "Mark XLIV Hulkbuster",
-      "packID": "pack-iron-man-suits"
+      "packID": "pack-iron-man-suits",
+      "previewImagePath": "IconPacks/Previews/im-mark-44.webp"
     },
     {
       "category": "Iron Man Suits",
       "id": "im-mark-46",
-      "imagePath": "IconPacks/IronManSuits/im-mark-46.webp",
+      "imagePath": "iron-man-suits/im-mark-46.webp",
       "name": "Mark XLVI",
-      "packID": "pack-iron-man-suits"
+      "packID": "pack-iron-man-suits",
+      "previewImagePath": "IconPacks/Previews/im-mark-46.webp"
     },
     {
       "category": "Iron Man Suits",
       "id": "im-mark-50",
-      "imagePath": "IconPacks/IronManSuits/im-mark-50.webp",
+      "imagePath": "iron-man-suits/im-mark-50.webp",
       "name": "Mark L Bleeding Edge",
-      "packID": "pack-iron-man-suits"
+      "packID": "pack-iron-man-suits",
+      "previewImagePath": "IconPacks/Previews/im-mark-50.webp"
     },
     {
       "category": "Iron Man Suits",
       "id": "im-mark-85",
-      "imagePath": "IconPacks/IronManSuits/im-mark-85.webp",
+      "imagePath": "iron-man-suits/im-mark-85.webp",
       "name": "Mark LXXXV",
-      "packID": "pack-iron-man-suits"
+      "packID": "pack-iron-man-suits",
+      "previewImagePath": "IconPacks/Previews/im-mark-85.webp"
     }
   ],
   "packs": [
@@ -2246,198 +2566,334 @@
       "coverImagePath": "IconPacks/Covers/minimal-cover.webp",
       "description": "Ten calm, matte folder essentials designed for focus and legibility in light and dark mode.",
       "id": "pack-minimal",
+      "isBundled": true,
       "name": "Minimal",
       "sortOrder": 0
     },
     {
+      "archiveFilename": "gradient.zip",
       "coverImagePath": "IconPacks/Covers/gradient-cover.webp",
       "description": "Luminous multi-stop gradients with crisp frosted emblems that make key projects pop.",
+      "downloadSizeBytes": 4436934,
+      "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/packs-v1/gradient.zip",
       "id": "pack-gradient",
+      "isBundled": false,
       "name": "Gradient",
+      "sha256": "747f5f7e65849958d303ff5449e3b46e242653488938cc3c768971ef492107f5",
       "sortOrder": 1
     },
     {
+      "archiveFilename": "aesthetic.zip",
       "coverImagePath": "IconPacks/Covers/aesthetic-cover.webp",
       "description": "Editorial textures, glass, arches, horizons and botanical silhouettes crafted for curated desktops.",
+      "downloadSizeBytes": 1861364,
+      "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/packs-v1/aesthetic.zip",
       "id": "pack-aesthetic",
+      "isBundled": false,
       "name": "Aesthetic",
+      "sha256": "342a78b0ab01b1ac89f9fa30f0ca86b1e7a2a31a9dbe24c1c4c1e6313156944b",
       "sortOrder": 2
     },
     {
+      "archiveFilename": "leather.zip",
       "coverImagePath": "IconPacks/Covers/leather-cover.webp",
       "description": "Ten tactile full-grain leather folders with saddle stitching, burnished edges, and brass hardware.",
+      "downloadSizeBytes": 5841306,
+      "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/packs-v1/leather.zip",
       "id": "pack-leather",
+      "isBundled": false,
       "name": "Leather",
+      "sha256": "0c53380e6083d03eaf270d1f2470dedf5dd92e30cff4f0366664d5ddbd4e6347",
       "sortOrder": 3
     },
     {
+      "archiveFilename": "denim.zip",
       "coverImagePath": "IconPacks/Covers/denim-cover.webp",
       "description": "Ten selvedge and washed denim folders crafted with twill weave, copper rivets, and contrast topstitching.",
+      "downloadSizeBytes": 6772936,
+      "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/packs-v1/denim.zip",
       "id": "pack-denim",
+      "isBundled": false,
       "name": "Denim",
+      "sha256": "65c638f0f07937b6f0f2444553afdc813b71eefe2f922a4ca1afa7b4fdcd3133",
       "sortOrder": 4
     },
     {
+      "archiveFilename": "developer.zip",
       "coverImagePath": "IconPacks/Covers/developer-cover.webp",
       "description": "Ten crisp workspace folders built for codebases, APIs, cloud infrastructure, mobile apps, and AI projects.",
+      "downloadSizeBytes": 4643116,
+      "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/packs-v1/developer.zip",
       "id": "pack-developer",
+      "isBundled": false,
       "name": "Developer",
+      "sha256": "2c76e9b7c749ef22b8f07528f70936dc03428dae41ba354e2ea8a12f09a0336a",
       "sortOrder": 5
     },
     {
+      "archiveFilename": "festivals.zip",
       "coverImagePath": "IconPacks/Covers/festivals-cover.webp",
       "description": "Ten joyful celebration folders spanning Christmas, Diwali, Holi, Eid, Lunar New Year, and seasonal moments.",
+      "downloadSizeBytes": 4474450,
+      "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/packs-v1/festivals.zip",
       "id": "pack-festivals",
+      "isBundled": false,
       "name": "Festivals",
+      "sha256": "deed63de2c2e85c0b53434ff1d64b7e8eaa6bf2b2b1d0a2fa56f2d19dedf1d24",
       "sortOrder": 6
     },
     {
+      "archiveFilename": "work-office.zip",
       "coverImagePath": "IconPacks/Covers/work-office-cover.webp",
       "description": "Ten sharp executive folders for finance, meetings, invoices, contracts, and daily operations.",
+      "downloadSizeBytes": 3947698,
+      "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/packs-v1/work-office.zip",
       "id": "pack-work-office",
+      "isBundled": false,
       "name": "Work & Office",
+      "sha256": "560722fab0377d27b62b444ca952bc187ea769605e18e2478806fb9dea00519c",
       "sortOrder": 7
     },
     {
+      "archiveFilename": "student.zip",
       "coverImagePath": "IconPacks/Covers/student-cover.webp",
       "description": "Ten friendly study folders for lectures, exams, homework, labs, textbooks, and campus life.",
+      "downloadSizeBytes": 3762580,
+      "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/packs-v1/student.zip",
       "id": "pack-student",
+      "isBundled": false,
       "name": "Student",
+      "sha256": "753dbe4b25b4163ceab3c0806471343f4f98ce63614654ad05b7297f9a8166ce",
       "sortOrder": 8
     },
     {
+      "archiveFilename": "creator.zip",
       "coverImagePath": "IconPacks/Covers/creator-cover.webp",
       "description": "Ten bold studio folders for video editing, podcasts, photography, thumbnails, scripts, and brand kits.",
+      "downloadSizeBytes": 4680496,
+      "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/packs-v1/creator.zip",
       "id": "pack-creator",
+      "isBundled": false,
       "name": "Creator",
+      "sha256": "20dd3bc97cce5719e3bba3a0bc47c1970729b76178ba73bb780c9c2142c7d723",
       "sortOrder": 9
     },
     {
+      "archiveFilename": "indian-folk-art.zip",
       "coverImagePath": "IconPacks/Covers/indian-folk-art-cover.webp",
       "description": "Ten vibrant heritage folders inspired by Warli, Madhubani, Kolam, Gond, Paisley, and block print motifs.",
+      "downloadSizeBytes": 5200346,
+      "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/packs-v1/indian-folk-art.zip",
       "id": "pack-indian-folk-art",
+      "isBundled": false,
       "name": "Indian Folk Art",
+      "sha256": "e7456711c7f749b7fa2d58fd7b3576fffaa12436a9bbbfd8118bc24bcdbf9fcb",
       "sortOrder": 10
     },
     {
+      "archiveFilename": "travel-rides.zip",
       "coverImagePath": "IconPacks/Covers/travel-rides-cover.webp",
       "description": "Ten adventure-ready folders for road trips, flights, passports, motorcycles, trains, and itineraries.",
+      "downloadSizeBytes": 3347124,
+      "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/packs-v1/travel-rides.zip",
       "id": "pack-travel-rides",
+      "isBundled": false,
       "name": "Travel & Rides",
+      "sha256": "7e0d8191438fad155a2ceb6bcaab157431c9eeaf2f64b9265893ca4811546d0f",
       "sortOrder": 11
     },
     {
+      "archiveFilename": "cute-pastel.zip",
       "coverImagePath": "IconPacks/Covers/cute-pastel-cover.webp",
       "description": "Ten soft, joyful pastel folders featuring clouds, bows, sparkles, berries, hearts, and cozy vibes.",
+      "downloadSizeBytes": 2874360,
+      "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/packs-v1/cute-pastel.zip",
       "id": "pack-cute-pastel",
+      "isBundled": false,
       "name": "Cute & Pastel",
+      "sha256": "0a27dec59e6b557ac4976dd5cbace7658f28c36b979f672bc989ca24debb4717",
       "sortOrder": 12
     },
     {
+      "archiveFilename": "style-self.zip",
       "coverImagePath": "IconPacks/Covers/style-self-cover.webp",
       "description": "Ten refined editorial folders for wardrobe, skincare, journaling, fragrance, lookbooks, and self-care.",
+      "downloadSizeBytes": 3737394,
+      "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/packs-v1/style-self.zip",
       "id": "pack-style-self",
+      "isBundled": false,
       "name": "Style & Self",
+      "sha256": "ac43871ec1e6a6e1f3a43252202198dd78458f21cb475bec7900aea95714e97b",
       "sortOrder": 13
     },
     {
+      "archiveFilename": "devotion.zip",
       "coverImagePath": "IconPacks/Covers/devotion-cover.webp",
       "description": "Ten serene, respectful spiritual folders for prayers, chants, sacred texts, temples, and mindfulness.",
+      "downloadSizeBytes": 2971036,
+      "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/packs-v1/devotion.zip",
       "id": "pack-devotion",
+      "isBundled": false,
       "name": "Devotion",
+      "sha256": "fa9b92c54746aba96ca159cabe34b260f7d6cbeb1e1129eab614bcd1a90cda1f",
       "sortOrder": 14
     },
     {
+      "archiveFilename": "norse-myth.zip",
       "coverImagePath": "IconPacks/Covers/norse-myth-cover.webp",
       "description": "Ten forged, rune-carved folders inspired by frost iron, oak shields, ravens, runestones, and the World Tree.",
+      "downloadSizeBytes": 2993146,
+      "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/packs-v1/norse-myth.zip",
       "id": "pack-norse-myth",
+      "isBundled": false,
       "name": "Norse Myth",
+      "sha256": "04c11b36f79e3d4279ed87aabbf425104d8b9cacdc2b0ea8ff263f87e818866a",
       "sortOrder": 15
     },
     {
+      "archiveFilename": "dark-sorcery.zip",
       "coverImagePath": "IconPacks/Covers/dark-sorcery-cover.webp",
       "description": "Ten atmospheric arcane folders featuring spellbooks, runes, potions, crystals, eclipses, and shadow mist.",
+      "downloadSizeBytes": 4303348,
+      "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/packs-v1/dark-sorcery.zip",
       "id": "pack-dark-sorcery",
+      "isBundled": false,
       "name": "Dark Sorcery",
+      "sha256": "c009dec9074c083a6fd93bdddf1b4295c56ea920b15577fe0d4c9dfaf7346a43",
       "sortOrder": 16
     },
     {
+      "archiveFilename": "night-city.zip",
       "coverImagePath": "IconPacks/Covers/night-city-cover.webp",
       "description": "Ten neon-lit urban folders inspired by rain-slicked rooftops, synthwave highways, transit maps, and midnight towers.",
+      "downloadSizeBytes": 2273618,
+      "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/packs-v1/night-city.zip",
       "id": "pack-night-city",
+      "isBundled": false,
       "name": "Night City",
+      "sha256": "66f2922b07371a8729a14c7a3eff7a60a05ce1310d7fd4f9f00deb07fb1423de",
       "sortOrder": 17
     },
     {
+      "archiveFilename": "nature-seasons.zip",
       "coverImagePath": "IconPacks/Covers/nature-seasons-cover.webp",
       "description": "Twenty organic outdoor and botanical folders spanning seasons, forests, deserts, sakura, lotus, rose, and wildflowers.",
+      "downloadSizeBytes": 6765640,
+      "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/packs-v1/nature-seasons.zip",
       "id": "pack-nature-seasons",
+      "isBundled": false,
       "name": "Nature & Blossom",
+      "sha256": "2811fabcba49581f6c34500e154472edb7765843a2a77aef59e81dd69d560049",
       "sortOrder": 18
     },
     {
+      "archiveFilename": "retro-tech.zip",
       "coverImagePath": "IconPacks/Covers/retro-tech-cover.webp",
       "description": "Ten nostalgic hardware folders celebrating floppy disks, CRT monitors, cassettes, pixel grids, and beige plastics.",
+      "downloadSizeBytes": 2800792,
+      "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/packs-v1/retro-tech.zip",
       "id": "pack-retro-tech",
+      "isBundled": false,
       "name": "Retro Tech",
+      "sha256": "f66071c427e06b4a36e7d9eedd88b41396ceaa1f947be7453c764f7bd4b5f011",
       "sortOrder": 19
     },
     {
+      "archiveFilename": "paper-craft.zip",
       "coverImagePath": "IconPacks/Covers/paper-craft-cover.webp",
       "description": "Ten tactile stationery folders made with kraft paper, washi tape, wax seals, origami folds, and grid pads.",
+      "downloadSizeBytes": 3763270,
+      "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/packs-v1/paper-craft.zip",
       "id": "pack-paper-craft",
+      "isBundled": false,
       "name": "Paper & Craft",
+      "sha256": "061a600709bf75169204c41011ef71241f41da75ac56bfb794c7c1c1358a7a6e",
       "sortOrder": 20
     },
     {
+      "archiveFilename": "space.zip",
       "coverImagePath": "IconPacks/Covers/space-cover.webp",
       "description": "Ten cosmic folders exploring ringed planets, nebulae, eclipses, rockets, comets, and deep starfields.",
+      "downloadSizeBytes": 3563330,
+      "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/packs-v1/space.zip",
       "id": "pack-space",
+      "isBundled": false,
       "name": "Space",
+      "sha256": "b15dae4665b532234f3232c158901094a649a2bd7a543860c89b2abedbeb5b98",
       "sortOrder": 21
     },
     {
+      "archiveFilename": "gaming.zip",
       "coverImagePath": "IconPacks/Covers/gaming-cover.webp",
       "description": "Ten high-energy folders for PC rigs, controllers, RPGs, esports, pixel worlds, and game libraries.",
+      "downloadSizeBytes": 3318126,
+      "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/packs-v1/gaming.zip",
       "id": "pack-gaming",
+      "isBundled": false,
       "name": "Gaming",
+      "sha256": "c33e75b5d1e969fc659b108e4972a1ef6d28529a134cf60bfc0a008ebba1d7c9",
       "sortOrder": 22
     },
     {
+      "archiveFilename": "food-kitchen.zip",
       "coverImagePath": "IconPacks/Covers/food-kitchen-cover.webp",
       "description": "Ten delicious folders for recipes, meal prep, coffee notes, baking, spices, and restaurant guides.",
+      "downloadSizeBytes": 2933832,
+      "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/packs-v1/food-kitchen.zip",
       "id": "pack-food-kitchen",
+      "isBundled": false,
       "name": "Food & Kitchen",
+      "sha256": "ca56aaa84a02052beba79f3226e064ed73d0c0b9dc4852c0b6949fdc7fb1ecc1",
       "sortOrder": 23
     },
     {
+      "archiveFilename": "fitness-sports.zip",
       "coverImagePath": "IconPacks/Covers/fitness-sports-cover.webp",
       "description": "Ten energetic folders for workouts, running, cricket, football, yoga, cycling, and match highlights.",
+      "downloadSizeBytes": 4020216,
+      "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/packs-v1/fitness-sports.zip",
       "id": "pack-fitness-sports",
+      "isBundled": false,
       "name": "Fitness & Sports",
+      "sha256": "740db6984cfbb094cedacb92853873f797493cab8bdab8601ff515e601f56661",
       "sortOrder": 24
     },
     {
+      "archiveFilename": "wedding.zip",
       "coverImagePath": "IconPacks/Covers/wedding-cover.webp",
       "description": "Ten timeless keepsake folders for ceremonies, vows, photography, invites, venues, and honeymoons.",
+      "downloadSizeBytes": 3444412,
+      "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/packs-v1/wedding.zip",
       "id": "pack-wedding",
+      "isBundled": false,
       "name": "Wedding",
+      "sha256": "ea3a60c8295d07e55a6e340ec29e4aaf0b8e3df25946f5a458163fc94ecd2c2a",
       "sortOrder": 25
     },
     {
+      "archiveFilename": "legends-one.zip",
       "coverImagePath": "IconPacks/Covers/legends-one-cover.webp",
       "description": "Twenty-five hero folders uniting Iron Man, Captain America, Thor, Hulk, Spider-Man, Wolverine, Deadpool, and cosmic icons.",
+      "downloadSizeBytes": 11579558,
+      "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/packs-v1/legends-one.zip",
       "id": "pack-legends-one",
+      "isBundled": false,
       "name": "Marvel",
+      "sha256": "bf46c452c01c33bc5da7bead29fe9821b5a79186b2700cb1ed249ac9468de635",
       "sortOrder": 26
     },
     {
+      "archiveFilename": "iron-man-suits.zip",
       "coverImagePath": "IconPacks/Covers/iron-man-suits-cover.webp",
       "description": "Twenty-five armor folders spanning Mark I to Mark LXXXV, Hulkbuster, Starboost, Stealth Carbon, Cobalt, and Tactical HUD.",
+      "downloadSizeBytes": 12362646,
+      "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/packs-v1/iron-man-suits.zip",
       "id": "pack-iron-man-suits",
+      "isBundled": false,
       "name": "Iron Man Suits",
+      "sha256": "72c0ff50786604149cdc0a65e51aa4d99dfb64c0f149a57e6e1831c8f06f13ff",
       "sortOrder": 27
     }
   ],
-  "version": 7
+  "version": 8
 }

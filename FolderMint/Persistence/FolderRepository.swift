@@ -36,13 +36,21 @@ final class FolderRepository {
                 existing.packDescription = p.description
                 existing.coverImagePath = p.coverImagePath
                 existing.sortOrder = p.sortOrder
+                existing.isBundled = p.isBundled ?? true
+                existing.downloadURL = p.downloadURL
+                existing.downloadSizeBytes = p.downloadSizeBytes
+                existing.sha256 = p.sha256
             } else {
                 let created = IconPack(
                     id: p.id,
                     name: p.name,
                     packDescription: p.description,
                     coverImagePath: p.coverImagePath,
-                    sortOrder: p.sortOrder
+                    sortOrder: p.sortOrder,
+                    isBundled: p.isBundled ?? true,
+                    downloadURL: p.downloadURL,
+                    downloadSizeBytes: p.downloadSizeBytes,
+                    sha256: p.sha256
                 )
                 modelContext.insert(created)
                 packsByID[p.id] = created
@@ -58,6 +66,7 @@ final class FolderRepository {
                 existing.name = icon.name
                 existing.category = icon.category
                 existing.imagePath = icon.imagePath
+                existing.previewImagePath = icon.previewImagePath
                 existing.packID = icon.packID
                 existing.pack = pack
             } else {
@@ -66,6 +75,7 @@ final class FolderRepository {
                     name: icon.name,
                     category: icon.category,
                     imagePath: icon.imagePath,
+                    previewImagePath: icon.previewImagePath,
                     isFavorite: false,
                     isImported: false,
                     createdAt: Date(),

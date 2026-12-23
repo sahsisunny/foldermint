@@ -2,6 +2,15 @@ import SwiftUI
 
 struct OnboardingView: View {
     @Environment(AppState.self) private var appState
+    @State private var downloadAllAfterSetup = false
+
+    private var remainingPacks: [IconPack] {
+        appState.packDownloadManager.remainingPacks(from: appState.packs)
+    }
+
+    private var remainingSizeLabel: String {
+        PackDownloadManager.formatBytes(appState.packDownloadManager.remainingDownloadBytes(from: appState.packs))
+    }
 
     var body: some View {
         VStack(spacing: 24) {
@@ -70,25 +79,99 @@ struct OnboardingView: View {
             }
             .padding(.horizontal, 12)
 
-            HStack {
-                Button("Skip") {
-                    appState.completeOnboarding()
+            if !remainingPacks.isEmpty {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text("Icon packs setup")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                    HStack(spacing: 10) {
+                        packChoiceCard(
+                            selected: !downloadAllAfterSetup,
+                            icon: "checkmark.circle.fill",
+                            title: "Choose packs later",
+                            subtitle: "Minimal ready now · pick any pack anytime"
+                        ) {
+                            downloadAllAfterSetup = false
+                        }
+                        packChoiceCard(
+                            selected: downloadAllAfterSetup,
+                            icon: "icloud.and.arrow.down.fill",
+                            title: "Download all \(remainingPacks.count) packs",
+                            subtitle: "~\(remainingSizeLabel) from GitHub in background"
+                        ) {
+                            downloadAllAfterSetup = true
+                        }
+                    }
                 }
-                .keyboardShortcut(.cancelAction)
+                .padding(.horizontal, 12)
+            }
 
-                Spacer()
+            StudioGlassContainer(spacing: 10) {
+                HStack {
+                    Button("Skip") {
+                        appState.completeOnboarding()
+                    }
+                    .studioGlassButton()
+                    .controlSize(.large)
+                    .keyboardShortcut(.cancelAction)
 
-                Button("Get Started") {
-                    appState.completeOnboarding()
+                    Spacer()
+
+                    Button(downloadAllAfterSetup && !remainingPacks.isEmpty ? "Get Started & Download All" : "Get Started") {
+                        let shouldDownload = downloadAllAfterSetup && !remainingPacks.isEmpty
+                        appState.completeOnboarding()
+                        if shouldDownload {
+                            appState.selectedSection = .iconPacks
+                            appState.startDownloadAllRemainingPacks()
+                        }
+                    }
+                    .studioGlassProminentButton()
+                    .controlSize(.large)
+                    .keyboardShortcut(.defaultAction)
                 }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-                .keyboardShortcut(.defaultAction)
             }
             .padding(.top, 6)
         }
         .padding(32)
-        .frame(width: 560)
+        .frame(width: 580)
+    }
+
+    private func packChoiceCard(
+        selected: Bool,
+        icon: String,
+        title: String,
+        subtitle: String,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            HStack(spacing: 10) {
+                Image(systemName: icon)
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(selected ? Color.accentColor : .secondary)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title)
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(.primary)
+                        .lineLimit(1)
+                    Text(subtitle)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(10)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .fill(selected ? Color.accentColor.opacity(0.10) : Color.primary.opacity(0.03))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
+                    .strokeBorder(selected ? Color.accentColor : Color.primary.opacity(0.12), lineWidth: selected ? 1.5 : 1)
+            )
+        }
+        .buttonStyle(.plain)
     }
 
     private func featureRow(symbol: String, tint: Color, title: String, subtitle: String) -> some View {

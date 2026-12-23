@@ -65,6 +65,11 @@ struct IconCardView: View {
                                 .minimumScaleFactor(0.85)
                             if icon.isImported {
                                 PillBadge(text: icon.customSubtype ?? "Custom", tint: .blue)
+                            } else if appState.needsDownload(for: icon) {
+                                Image(systemName: "icloud.and.arrow.down")
+                                    .font(.system(size: 10, weight: .semibold))
+                                    .foregroundStyle(.secondary)
+                                    .help("Download pack from GitHub to apply at full 1024×1024")
                             }
                         }
                     }
@@ -83,7 +88,7 @@ struct IconCardView: View {
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(icon.isFavorite ? .pink : .secondary)
                     .padding(6)
-                    .background(.regularMaterial, in: Circle())
+                    .studioGlassSurface(in: Circle(), interactive: true)
             }
             .buttonStyle(.plain)
             .opacity(isHovered || icon.isFavorite ? 1 : 0)

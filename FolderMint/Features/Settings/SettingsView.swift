@@ -13,7 +13,6 @@ struct SettingsView: View {
     }
 
     var body: some View {
-        @Bindable var state = appState
         @Bindable var appearance = appState.appearanceManager
 
         ScrollView {
@@ -21,11 +20,6 @@ struct SettingsView: View {
                 headerSection
 
                 appearanceCard(selection: $appearance.appearance)
-                updatesCard
-                privacyCard(
-                    analytics: $state.optInAnalytics,
-                    crashReports: $state.optInCrashReports
-                )
                 storageAndHistoryCard
                 helpAndAboutCard
             }
@@ -33,6 +27,7 @@ struct SettingsView: View {
             .frame(maxWidth: 760, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
+        .studioSoftScrollEdgeEffect(for: [.top, .bottom])
         .navigationTitle("Settings")
         .task(id: appState.folderItems.count) {
             await refreshStorageSizes()
@@ -70,7 +65,7 @@ struct SettingsView: View {
         VStack(alignment: .leading, spacing: 4) {
             Text("Settings")
                 .font(.title2.weight(.semibold))
-            Text("Customise appearance, updates, privacy preferences, and local backups.")
+            Text("Customise appearance and local backups.")
                 .font(.callout)
                 .foregroundStyle(.secondary)
         }
@@ -105,148 +100,6 @@ struct SettingsView: View {
         }
     }
 
-    // MARK: - Updates
-
-    private var updatesCard: some View {
-        StudioSectionCard(title: "Software Updates") {
-            VStack(alignment: .leading, spacing: 12) {
-                SettingsRow(
-                    icon: "arrow.triangle.2.circlepath",
-                    tint: .blue,
-                    title: "Version \(AppConfig.versionString) (Build \(AppConfig.buildString))",
-                    subtitle: updateStatusSubtitle
-                ) {
-                    HStack(spacing: 10) {
-                        if let badge = updateBadge {
-                            PillBadge(text: badge.text, symbol: badge.symbol, tint: badge.tint)
-                        }
-
-                        Button {
-                            Task { await appState.updateManager.checkForUpdates() }
-                        } label: {
-                            if appState.updateManager.isChecking {
-                                HStack(spacing: 6) {
-                                    ProgressView()
-                                        .controlSize(.small)
-                                    Text("Checking…")
-                                }
-                            } else {
-                                Text("Check for Updates")
-                            }
-                        }
-                        .buttonStyle(.bordered)
-                        .controlSize(.small)
-                        .disabled(appState.updateManager.isChecking)
-                    }
-                }
-
-                if case .updateAvailable(let version, let notes, let url) = appState.updateManager.lastResult?.state {
-                    HStack(alignment: .top, spacing: 12) {
-                        Image(systemName: "sparkles")
-                            .font(.system(size: 13, weight: .semibold))
-                            .foregroundStyle(Color.accentColor)
-                            .padding(.top, 1)
-
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("What’s new in v\(version)")
-                                .font(.caption.weight(.semibold))
-                            Text(notes)
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-
-                        Spacer(minLength: 12)
-
-                        Link(destination: url) {
-                            Label("Download Update", systemImage: "arrow.down.circle.fill")
-                                .font(.caption.weight(.semibold))
-                        }
-                        .buttonStyle(.borderedProminent)
-                        .controlSize(.small)
-                    }
-                    .padding(12)
-                    .background(
-                        RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .fill(Color.accentColor.opacity(0.08))
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .strokeBorder(Color.accentColor.opacity(0.22), lineWidth: 1)
-                    )
-                }
-            }
-        }
-    }
-
-    // MARK: - Privacy
-
-    private func privacyCard(analytics: Binding<Bool>, crashReports: Binding<Bool>) -> some View {
-        StudioSectionCard(title: "Privacy") {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack(spacing: 10) {
-                    Image(systemName: "checkmark.shield.fill")
-                        .font(.system(size: 14, weight: .semibold))
-                        .foregroundStyle(.green)
-                    Text("Everything stays on this Mac. Folder names, paths, and contents are never collected.")
-                        .font(.caption)
-                        .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Spacer(minLength: 0)
-                }
-                .padding(.horizontal, 12)
-                .padding(.vertical, 8)
-                .background(
-                    RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .fill(Color.green.opacity(0.09))
-                )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .strokeBorder(Color.green.opacity(0.20), lineWidth: 1)
-                )
-                .padding(.bottom, 10)
-
-                SettingsRow(
-                    icon: "chart.bar.xaxis",
-                    tint: .indigo,
-                    title: "Anonymous Analytics",
-                    subtitle: "Share opt-in usage counts to help improve FolderMint. Off by default."
-                ) {
-                    Toggle("Anonymous Analytics", isOn: analytics)
-                        .labelsHidden()
-                        .toggleStyle(.switch)
-                        .controlSize(.small)
-                }
-
-                Divider()
-                    .padding(.vertical, 8)
-
-                SettingsRow(
-                    icon: "ladybug.fill",
-                    tint: .orange,
-                    title: "Crash Reports",
-                    subtitle: "Send opt-in diagnostics if the app quits unexpectedly. Off by default."
-                ) {
-                    Toggle("Crash Reports", isOn: crashReports)
-                        .labelsHidden()
-                        .toggleStyle(.switch)
-                        .controlSize(.small)
-                }
-
-                Divider()
-                    .padding(.vertical, 8)
-
-                HStack(spacing: 14) {
-                    Link("Privacy Policy", destination: AppConfig.privacyPolicyURL)
-                    Link("Terms of Use", destination: AppConfig.termsURL)
-                    Spacer()
-                }
-                .font(.caption)
-                .padding(.top, 2)
-            }
-        }
-    }
-
     // MARK: - Storage & History
 
     private var storageAndHistoryCard: some View {
@@ -264,8 +117,7 @@ struct SettingsView: View {
                     } label: {
                         Label("Reveal", systemImage: "folder")
                     }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
+                    .studioGlassButton()
                 }
 
                 Divider()
@@ -277,21 +129,21 @@ struct SettingsView: View {
                     title: "Folder History & Backups",
                     subtitle: historySubtitle
                 ) {
-                    HStack(spacing: 8) {
-                        if !appState.folderItems.isEmpty {
-                            Button("View") {
-                                appState.selectedSection = .myFolders
+                    StudioGlassContainer(spacing: 8) {
+                        HStack(spacing: 8) {
+                            if !appState.folderItems.isEmpty {
+                                Button("View") {
+                                    appState.selectedSection = .myFolders
+                                }
+                                .studioGlassButton()
                             }
-                            .buttonStyle(.bordered)
-                            .controlSize(.small)
-                        }
 
-                        Button("Clear History…", role: .destructive) {
-                            showClearHistoryConfirm = true
+                            Button("Clear History…", role: .destructive) {
+                                showClearHistoryConfirm = true
+                            }
+                            .studioGlassButton()
+                            .disabled(appState.folderItems.isEmpty)
                         }
-                        .buttonStyle(.bordered)
-                        .controlSize(.small)
-                        .disabled(appState.folderItems.isEmpty)
                     }
                 }
             }
@@ -312,8 +164,7 @@ struct SettingsView: View {
                     Button("Show Again") {
                         appState.showOnboarding = true
                     }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
+                    .studioGlassButton()
                 }
 
                 Divider()
@@ -325,13 +176,13 @@ struct SettingsView: View {
                     title: "Support & Help",
                     subtitle: "Troubleshooting, FAQs, and release notes on \(AppConfig.websiteDisplayLabel)."
                 ) {
-                    HStack(spacing: 8) {
-                        Link("Release Notes", destination: AppConfig.changelogURL)
-                            .buttonStyle(.bordered)
-                            .controlSize(.small)
-                        Link("Support", destination: AppConfig.supportURL)
-                            .buttonStyle(.bordered)
-                            .controlSize(.small)
+                    StudioGlassContainer(spacing: 8) {
+                        HStack(spacing: 8) {
+                            Link("Release Notes", destination: AppConfig.changelogURL)
+                                .studioGlassButton()
+                            Link("Support", destination: AppConfig.supportURL)
+                                .studioGlassButton()
+                        }
                     }
                 }
 
@@ -344,15 +195,36 @@ struct SettingsView: View {
                     title: AppConfig.appName,
                     subtitle: AppConfig.tagline
                 ) {
-                    HStack(spacing: 8) {
-                        Link("Website", destination: AppConfig.websiteURL)
-                            .buttonStyle(.bordered)
-                            .controlSize(.small)
-                        Button("Open About") {
-                            appState.selectedSection = .about
+                    StudioGlassContainer(spacing: 8) {
+                        HStack(spacing: 8) {
+                            Link("Website", destination: AppConfig.websiteURL)
+                                .studioGlassButton()
+                            Button("Open About") {
+                                appState.selectedSection = .about
+                            }
+                            .studioGlassButton()
                         }
-                        .buttonStyle(.bordered)
-                        .controlSize(.small)
+                    }
+                }
+
+                Divider()
+                    .padding(.vertical, 8)
+
+                SettingsRow(
+                    icon: "person.crop.circle.fill",
+                    tint: .indigo,
+                    title: "Developer",
+                    subtitle: "\(AppConfig.developerName) · \(AppConfig.developerWebsiteDisplayLabel)"
+                ) {
+                    StudioGlassContainer(spacing: 8) {
+                        HStack(spacing: 8) {
+                            Link(AppConfig.developerWebsiteDisplayLabel, destination: AppConfig.developerWebsiteURL)
+                                .studioGlassButton()
+                            Link("GitHub", destination: AppConfig.developerGitHubURL)
+                                .studioGlassButton()
+                            Link("X", destination: AppConfig.developerTwitterURL)
+                                .studioGlassButton()
+                        }
                     }
                 }
             }
@@ -360,37 +232,6 @@ struct SettingsView: View {
     }
 
     // MARK: - Helpers
-
-    private var updateStatusSubtitle: String {
-        guard let result = appState.updateManager.lastResult else {
-            return "Check for newer signed releases."
-        }
-        let checkedTime = result.checkedAt.formatted(date: .omitted, time: .shortened)
-        switch result.state {
-        case .upToDate(let version):
-            return "You’re running the latest version (v\(version)). Checked at \(checkedTime)."
-        case .updateAvailable(let version, _, _):
-            return "Version \(version) is ready to download. Checked at \(checkedTime)."
-        case .notConfigured:
-            return "Update feed isn’t configured in this build yet."
-        case .failed(let message):
-            return message
-        }
-    }
-
-    private var updateBadge: (text: String, symbol: String, tint: Color)? {
-        guard let result = appState.updateManager.lastResult else { return nil }
-        switch result.state {
-        case .upToDate:
-            return ("Up to date", "checkmark.circle.fill", .green)
-        case .updateAvailable(let version, _, _):
-            return ("v\(version)", "arrow.down.circle.fill", .accentColor)
-        case .notConfigured:
-            return ("Local build", "wrench.and.screwdriver.fill", .secondary)
-        case .failed:
-            return ("Error", "exclamationmark.triangle.fill", .orange)
-        }
-    }
 
     private var localStorageSubtitle: String {
         if let totalStorageBytes, totalStorageBytes > 0 {

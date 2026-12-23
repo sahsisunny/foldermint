@@ -111,12 +111,14 @@ export default function HomePage() {
         name: SITE_CONFIG.author,
       },
       featureList: [
+        "Native macOS 26+ Liquid Glass buttons, filter bars, and sidebar chrome (macOS 14+ compatible)",
+        "Two DMG editions: lightweight Slim Edition (on-demand packs) and Full Offline Edition (all 28 packs bundled)",
         "320 lossless 1024x1024 WebP folder icons across 28 curated packs",
         "Custom Icon Studio for Symbol, Emoji, Monogram, Color/Texture, and Image icons",
         "On-device Apple Intelligence icon generation on macOS 26+",
         "Automatic backup and one-click restore of previous custom icons",
         "Bulk apply icons to multiple Finder folders in the background",
-        "Local-first privacy with zero accounts, cloud sync, or tracking",
+        "Local-first privacy with zero accounts, cloud sync, analytics, or tracking",
       ],
     },
     {
@@ -158,23 +160,25 @@ export default function HomePage() {
 
         <div className="hero-actions">
           <a href="#download" className="btn btn-primary">
-            Download DMG ({SITE_CONFIG.dmgSize})
+            Download Slim ({SITE_CONFIG.editions.slim.dmgSize})
+          </a>
+          <a href={SITE_CONFIG.editions.full.downloadUrl} className="btn btn-secondary">
+            Full Offline ({SITE_CONFIG.editions.full.dmgSize})
           </a>
           <Link href="/packs" className="btn btn-secondary">
-            Explore All {catalog.totalPacks} Packs
+            Explore {catalog.totalPacks} Packs
           </Link>
-          <a
-            href={SITE_CONFIG.githubUrl}
-            className="btn btn-secondary"
-            rel="noopener noreferrer"
-          >
-            View on GitHub
-          </a>
         </div>
 
         <p className="hero-meta">
-          Universal binary (Apple Silicon &amp; Intel) · No accounts · No
-          subscriptions · MIT License
+          Universal binary (Apple Silicon &amp; Intel) · Native Liquid Glass on macOS 26+ · MIT License · By{" "}
+          <a
+            href={SITE_CONFIG.authorUrl}
+            rel="noopener noreferrer"
+            style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}
+          >
+            {SITE_CONFIG.author}
+          </a>
         </p>
 
         {/* Visual Showcase */}
@@ -285,11 +289,11 @@ export default function HomePage() {
             <span className="feature-icon">
               <FeatureGlyph name="privacy" />
             </span>
-            <h3>Private &amp; local-first</h3>
+            <h3>Private, native &amp; Liquid Glass</h3>
             <p>
-              No sign-in, no cloud sync, no folder contents scanned. Ships with an
-              explicit Apple Privacy Manifest declaring zero tracking and zero
-              collected data.
+              Crafted with modern native macOS 26+ Liquid Glass controls (clean
+              fallbacks on macOS 14–25). Zero accounts, zero analytics, and an
+              Apple Privacy Manifest declaring zero collected data.
             </p>
           </article>
         </div>
@@ -442,39 +446,78 @@ export default function HomePage() {
         aria-labelledby="download-heading"
       >
         <div className="download-card">
-          <div>
+          <div className="download-card-head">
             <h2 id="download-heading">Download FolderMint v{SITE_CONFIG.version}</h2>
             <p>
-              Free universal DMG for Apple Silicon and Intel Macs running{" "}
-              {SITE_CONFIG.minMacOS} or later. Drag into Applications and start
-              customising right away.
+              Choose between two universal DMG editions for Apple Silicon and Intel
+              Macs running {SITE_CONFIG.minMacOS} or later. Drag into Applications
+              and start customising right away.
             </p>
-            <div className="hero-actions" style={{ justifyContent: "flex-start" }}>
-              <a href={SITE_CONFIG.downloadUrl} className="btn btn-primary">
-                Download DMG ({SITE_CONFIG.dmgSize})
-              </a>
-              <a
-                href={SITE_CONFIG.githubUrl}
-                className="btn btn-secondary"
-                rel="noopener noreferrer"
-              >
-                Source on GitHub
-              </a>
-            </div>
+          </div>
+
+          <div className="edition-grid">
+            <article className="edition-card edition-card-featured">
+              <header>
+                <h3>{SITE_CONFIG.editions.slim.label}</h3>
+                <span className="pill pill-solid">{SITE_CONFIG.editions.slim.badge}</span>
+              </header>
+              <span className="edition-size">
+                {SITE_CONFIG.editions.slim.fileName} · {SITE_CONFIG.editions.slim.dmgSize}
+              </span>
+              <ul className="edition-list">
+                <li>Tiny download — fastest install and updates</li>
+                <li>Minimal pack built in + full previews of all 28 packs</li>
+                <li>Download any other pack on demand inside the app (SHA-256 verified)</li>
+              </ul>
+              <footer>
+                <a href={SITE_CONFIG.editions.slim.downloadUrl} className="btn btn-primary">
+                  Download Slim DMG ({SITE_CONFIG.editions.slim.dmgSize})
+                </a>
+                <div className="code-panel">
+                  <figure>
+                    <figcaption id="verify-slim-caption">SHA-256 checksum</figcaption>
+                    <pre role="region" aria-labelledby="verify-slim-caption" tabIndex={0}>
+                      <code>{`shasum -a 256 ${SITE_CONFIG.editions.slim.fileName}\n# ${SITE_CONFIG.editions.slim.sha256}`}</code>
+                    </pre>
+                  </figure>
+                </div>
+              </footer>
+            </article>
+
+            <article className="edition-card">
+              <header>
+                <h3>{SITE_CONFIG.editions.full.label}</h3>
+                <span className="pill">{SITE_CONFIG.editions.full.badge}</span>
+              </header>
+              <span className="edition-size">
+                {SITE_CONFIG.editions.full.fileName} · {SITE_CONFIG.editions.full.dmgSize}
+              </span>
+              <ul className="edition-list">
+                <li>All 28 icon packs ({catalog.totalIcons} lossless icons) pre-bundled</li>
+                <li>100% offline — zero extra downloads ever needed</li>
+                <li>Ideal for archival, lab Macs, or metered connections</li>
+              </ul>
+              <footer>
+                <a href={SITE_CONFIG.editions.full.downloadUrl} className="btn btn-secondary">
+                  Download Full Offline DMG ({SITE_CONFIG.editions.full.dmgSize})
+                </a>
+                <div className="code-panel">
+                  <figure>
+                    <figcaption id="verify-full-caption">SHA-256 checksum</figcaption>
+                    <pre role="region" aria-labelledby="verify-full-caption" tabIndex={0}>
+                      <code>{`shasum -a 256 ${SITE_CONFIG.editions.full.fileName}\n# ${SITE_CONFIG.editions.full.sha256}`}</code>
+                    </pre>
+                  </figure>
+                </div>
+              </footer>
+            </article>
           </div>
 
           <div className="code-panel">
             <figure>
-              <figcaption id="verify-caption">Verify download integrity (SHA-256)</figcaption>
-              <pre role="region" aria-labelledby="verify-caption" tabIndex={0}>
-                <code>{`shasum -a 256 FolderMint-${SITE_CONFIG.version}.dmg\n# ${SITE_CONFIG.sha256}`}</code>
-              </pre>
-            </figure>
-
-            <figure>
-              <figcaption id="source-caption">Or build from source</figcaption>
+              <figcaption id="source-caption">Or build both editions from source</figcaption>
               <pre role="region" aria-labelledby="source-caption" tabIndex={0}>
-                <code>{`brew install xcodegen\nxcodegen generate\n./scripts/build_release.sh`}</code>
+                <code>{`brew install xcodegen\nxcodegen generate\n./scripts/build_release.sh --edition both`}</code>
               </pre>
             </figure>
           </div>

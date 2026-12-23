@@ -67,8 +67,8 @@ export default function PrivacyPage() {
         <ul>
           <li>We do not collect folder names, file paths, or folder contents.</li>
           <li>All icon backups, custom artwork, and bookmarks stay on your Mac.</li>
-          <li>Anonymous analytics and crash reports are off by default.</li>
-          <li>No ads, no trackers, no third-party data brokers, and no accounts.</li>
+          <li>Zero analytics, zero crash reports, and zero tracking SDKs.</li>
+          <li>No ads, no third-party data brokers, and no accounts.</li>
         </ul>
       </section>
 
@@ -115,21 +115,22 @@ export default function PrivacyPage() {
       <section>
         <h2>4. Network requests</h2>
         <p>
-          {SITE_CONFIG.name} does not phone home on launch. The only outbound request
-          the macOS app makes is when you explicitly click{" "}
-          <strong>Check for Updates</strong>, which fetches{" "}
-          <code>https://{SITE_CONFIG.domain}/update-manifest.json</code> over HTTPS to
-          compare the latest version number.
+          {SITE_CONFIG.name} does not phone home on launch. The only outbound requests
+          the macOS app makes are when you explicitly trigger them: clicking{" "}
+          <strong>Check for Updates</strong> (fetches{" "}
+          <code>https://{SITE_CONFIG.domain}/update-manifest.json</code> over HTTPS) or
+          downloading an optional icon pack from GitHub Releases in the{" "}
+          <strong>Slim Edition</strong>. The <strong>Full Offline Edition</strong>{" "}
+          includes all 28 packs locally.
         </p>
       </section>
 
       <section>
-        <h2>5. Opt-in diagnostics &amp; website</h2>
+        <h2>5. Zero diagnostics &amp; website</h2>
         <p>
-          In-app toggles for anonymous analytics and crash reports are{" "}
-          <strong>disabled by default</strong>. This website (
-          <code>{SITE_CONFIG.domain}</code>) does not use advertising cookies,
-          cross-site tracking pixels, or personal profiling.
+          {SITE_CONFIG.name} collects <strong>no analytics or crash reports</strong>.
+          This website (<code>{SITE_CONFIG.domain}</code>) does not use advertising
+          cookies, cross-site tracking pixels, or personal profiling.
         </p>
       </section>
 

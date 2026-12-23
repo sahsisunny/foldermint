@@ -14,6 +14,23 @@ struct BrowseView: View {
             VStack(alignment: .leading, spacing: 26) {
                 headerSection
 
+                if appState.packDownloadManager.isBulkDownloading {
+                    HStack(spacing: 12) {
+                        ProgressView(value: appState.packDownloadManager.bulkProgress)
+                            .frame(maxWidth: 220)
+                        Text(appState.packDownloadManager.bulkStatusText ?? "Downloading packs…")
+                            .font(.caption.weight(.medium))
+                            .foregroundStyle(.secondary)
+                        Spacer()
+                        Button("Stop") {
+                            appState.packDownloadManager.cancelBulkDownload()
+                        }
+                        .studioGlassButton()
+                    }
+                    .padding(12)
+                    .studioCard(cornerRadius: 12)
+                }
+
                 if appState.searchText.trimmingCharacters(in: .whitespaces).isEmpty && appState.selectedCategory == "All" {
                     featuredPacksSection
                     if !appState.recentFolders.isEmpty {
@@ -21,10 +38,11 @@ struct BrowseView: View {
                     }
                 }
 
-                iconLibrarySection
+                iconLibrarySection(selectedCategory: $state.selectedCategory)
             }
             .padding(24)
         }
+        .studioSoftScrollEdgeEffect(for: [.top, .bottom])
         .navigationTitle("Browse")
         .searchable(text: $state.searchText, placement: .toolbar, prompt: "Search icons or styles")
     }
@@ -147,7 +165,7 @@ struct BrowseView: View {
         }
     }
 
-    private var iconLibrarySection: some View {
+    private func iconLibrarySection(selectedCategory: Binding<String>) -> some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 12) {
                 Text("Icon Library")
@@ -161,30 +179,11 @@ struct BrowseView: View {
                 Spacer()
             }
 
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 6) {
-                    ForEach(appState.availableCategories, id: \.self) { category in
-                        Button {
-                            withAnimation(.easeInOut(duration: 0.16)) {
-                                appState.selectedCategory = category
-                            }
-                        } label: {
-                            Text(category)
-                                .font(.caption.weight(.medium))
-                                .lineLimit(1)
-                                .padding(.horizontal, 12)
-                                .padding(.vertical, 5)
-                                .background(
-                                    Capsule(style: .continuous)
-                                        .fill(appState.selectedCategory == category ? Color.accentColor : Color.primary.opacity(0.07))
-                                )
-                                .foregroundStyle(appState.selectedCategory == category ? .white : .primary)
-                        }
-                        .buttonStyle(.plain)
-                    }
-                }
-                .padding(.vertical, 2)
-            }
+            StudioFilterPillBar(
+                items: appState.availableCategories,
+                selection: selectedCategory,
+                title: { $0 }
+            )
 
             if appState.filteredIcons.isEmpty {
                 if appState.selectedCategory == "Custom" && appState.searchText.trimmingCharacters(in: .whitespaces).isEmpty {
@@ -196,7 +195,7 @@ struct BrowseView: View {
                         Button("Create Custom Icon") {
                             appState.presentCustomCreator(kind: .symbol)
                         }
-                        .buttonStyle(.borderedProminent)
+                        .studioGlassProminentButton()
                     }
                     .frame(maxWidth: .infinity, minHeight: 240)
                 } else {

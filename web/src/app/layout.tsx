@@ -131,7 +131,15 @@ export default function RootLayout({
             <div>
               <strong>{SITE_CONFIG.name}</strong> — {SITE_CONFIG.tagline}
               <div>
-                Built for macOS 14+ · © 2026 {SITE_CONFIG.author} · {SITE_CONFIG.license} License
+                Built for macOS 14+ · © 2026{" "}
+                <a
+                  href={SITE_CONFIG.authorUrl}
+                  rel="noopener noreferrer"
+                  style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}
+                >
+                  {SITE_CONFIG.author}
+                </a>{" "}
+                · {SITE_CONFIG.license} License
               </div>
             </div>
 

@@ -63,29 +63,11 @@ struct CustomIconsView: View {
                         Spacer()
                     }
 
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 6) {
-                            ForEach(subtypes, id: \.self) { subtype in
-                                Button {
-                                    withAnimation(.easeInOut(duration: 0.14)) {
-                                        selectedSubtype = subtype
-                                    }
-                                } label: {
-                                    Text(subtype)
-                                        .font(.caption.weight(.medium))
-                                        .padding(.horizontal, 12)
-                                        .padding(.vertical, 5)
-                                        .background(
-                                            Capsule(style: .continuous)
-                                                .fill(selectedSubtype == subtype ? Color.accentColor : Color.primary.opacity(0.07))
-                                        )
-                                        .foregroundStyle(selectedSubtype == subtype ? .white : .primary)
-                                }
-                                .buttonStyle(.plain)
-                            }
-                        }
-                        .padding(.vertical, 2)
-                    }
+                    StudioFilterPillBar(
+                        items: subtypes,
+                        selection: $selectedSubtype,
+                        title: { $0 }
+                    )
 
                     if filteredCustomIcons.isEmpty {
                         ContentUnavailableView {
@@ -99,7 +81,7 @@ struct CustomIconsView: View {
                             Button("Create Symbol Icon") {
                                 appState.presentCustomCreator(kind: .symbol)
                             }
-                            .buttonStyle(.borderedProminent)
+                            .studioGlassProminentButton()
                         }
                         .frame(maxWidth: .infinity, minHeight: 230)
                     } else {
@@ -115,6 +97,7 @@ struct CustomIconsView: View {
             }
             .padding(24)
         }
+        .studioSoftScrollEdgeEffect(for: [.top, .bottom])
         .navigationTitle("Custom Icons")
     }
 

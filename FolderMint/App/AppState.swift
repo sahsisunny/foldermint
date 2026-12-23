@@ -40,14 +40,7 @@ final class AppState {
     let imageProcessor: ImageProcessor
     let updateManager: UpdateManager
     let appearanceManager: AppearanceManager
-
-    // Preferences
-    var optInAnalytics: Bool {
-        didSet { defaults.set(optInAnalytics, forKey: DefaultsKey.optInAnalytics) }
-    }
-    var optInCrashReports: Bool {
-        didSet { defaults.set(optInCrashReports, forKey: DefaultsKey.optInCrashReports) }
-    }
+    let packDownloadManager: PackDownloadManager
 
     private let defaults: UserDefaults
 
@@ -66,10 +59,9 @@ final class AppState {
         self.imageProcessor = imageProcessor
         self.updateManager = updateManager ?? UpdateManager()
         self.appearanceManager = appearanceManager ?? AppearanceManager(defaults: defaults)
+        self.packDownloadManager = PackDownloadManager(storagePaths: repository.storagePaths)
         self.defaults = defaults
 
-        self.optInAnalytics = defaults.bool(forKey: DefaultsKey.optInAnalytics)
-        self.optInCrashReports = defaults.bool(forKey: DefaultsKey.optInCrashReports)
         self.showOnboarding = !defaults.bool(forKey: DefaultsKey.hasCompletedOnboarding)
 
         repository.seedBundledCatalogIfNeeded()
@@ -81,6 +73,7 @@ final class AppState {
         packs = repository.fetchPacks()
         icons = repository.fetchIcons()
         folderItems = repository.fetchFolderItems()
+        packDownloadManager.refreshStates(for: packs)
     }
 
     func refreshFolderStatuses() {
@@ -137,7 +130,71 @@ final class AppState {
     }
 
     func iconURL(for icon: FolderIcon) -> URL? {
+        if let full = repository.storagePaths.resolveIconURL(imagePath: icon.imagePath, isImported: icon.isImported, bundle: repository.bundle) {
+            return full
+        }
+        if let preview = icon.previewImagePath {
+            return repository.storagePaths.resolveIconURL(imagePath: preview, isImported: false, bundle: repository.bundle)
+        }
+        return nil
+    }
+
+    func fullIconURL(for icon: FolderIcon) -> URL? {
         repository.storagePaths.resolveIconURL(imagePath: icon.imagePath, isImported: icon.isImported, bundle: repository.bundle)
+    }
+
+    func pack(for icon: FolderIcon) -> IconPack? {
+        guard let id = icon.packID else { return nil }
+        return packs.first { $0.id == id }
+    }
+
+    func needsDownload(for icon: FolderIcon) -> Bool {
+        if icon.isImported { return false }
+        return fullIconURL(for: icon) == nil
+    }
+
+    func downloadPack(for icon: FolderIcon) async -> Bool {
+        guard let p = pack(for: icon) else { return false }
+        let ok = await packDownloadManager.downloadPack(p)
+        if ok {
+            ThumbnailCache.shared.clearAll()
+            reloadAll()
+            showToast("Downloaded \(p.name) pack")
+        }
+        return ok
+    }
+
+    func startDownloadAllRemainingPacks() {
+        let remaining = packDownloadManager.remainingPacks(from: packs)
+        guard !remaining.isEmpty else {
+            showToast("All icon packs are already downloaded")
+            return
+        }
+        packDownloadManager.downloadAllRemaining(
+            packs: packs,
+            onPackFinished: { [weak self] in
+                guard let self else { return }
+                ThumbnailCache.shared.clearAll()
+                self.reloadAll()
+            },
+            onComplete: { [weak self] succeeded, failed in
+                guard let self else { return }
+                ThumbnailCache.shared.clearAll()
+                self.reloadAll()
+                if failed == 0 {
+                    self.showToast("Downloaded all \(succeeded) icon packs")
+                } else {
+                    self.showToast("Downloaded \(succeeded) packs · \(failed) failed (retry anytime)")
+                }
+            }
+        )
+    }
+
+    func removeAllDownloadedPacks() {
+        packDownloadManager.removeAllDownloads(packs: packs)
+        ThumbnailCache.shared.clearAll()
+        reloadAll()
+        showToast("Removed downloaded icon packs")
     }
 
     func coverURL(for pack: IconPack) -> URL? {
@@ -283,13 +340,14 @@ final class AppState {
     // MARK: - Apply & Restore
 
     func apply(icon: FolderIcon, to folders: [SelectedFolder]) async -> [FolderActionResult] {
-        guard let iconURL = iconURL(for: icon) else {
+        guard let iconURL = fullIconURL(for: icon) else {
+            let pName = pack(for: icon)?.name ?? icon.category
             return folders.map {
                 FolderActionResult(
                     folderName: $0.name,
                     folderPath: $0.path,
                     succeeded: false,
-                    message: FolderMintError.iconLoadFailed(icon.name).localizedDescription
+                    message: "Download the \(pName) pack first to apply this icon at full 1024×1024 resolution."
                 )
             }
         }

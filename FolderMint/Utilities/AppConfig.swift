@@ -14,6 +14,13 @@ enum AppConfig {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "1"
     }
 
+    static let developerName = "Sunny Sahsi"
+    static let developerWebsiteURL = URL(string: "https://sunnysahsi.com")!
+    static let developerWebsiteDisplayLabel = "sunnysahsi.com"
+    static let developerGitHubURL = URL(string: "https://github.com/sahsisunny")!
+    static let developerTwitterURL = URL(string: "https://twitter.com/sahsisunny")!
+    static let developerEmailURL = URL(string: "mailto:sahsisunny@gmail.com")!
+
     /// Production website & utility endpoints.
     static let websiteURL = URL(string: "https://foldermint.sunnysahsi.com")!
     static let websiteDisplayLabel = "foldermint.sunnysahsi.com"
@@ -24,7 +31,7 @@ enum AppConfig {
     static let termsURL = URL(string: "https://foldermint.sunnysahsi.com/terms")!
     static let repositoryURL: URL? = URL(string: "https://github.com/sahsisunny/foldermint")
     static let updateFeedURL: URL? = URL(string: "https://foldermint.sunnysahsi.com/update-manifest.json")
-    static let privacySummary = "FolderMint keeps all folder names, paths, bookmarks, imported images, and icon backups on this Mac. Analytics and crash reports are disabled unless you explicitly enable them."
+    static let privacySummary = "FolderMint keeps all folder names, paths, bookmarks, imported images, and icon backups on this Mac. No analytics or crash reports are collected."
 
     static let maxImportFileSizeBytes: Int = 25 * 1024 * 1024
     static let maxImportPixelDimension: Int = 12_000
@@ -36,12 +43,14 @@ struct StoragePaths: Sendable {
     let backupsURL: URL
     let importsURL: URL
     let thumbnailsURL: URL
+    let downloadedPacksURL: URL
 
     init(rootURL: URL) {
         self.rootURL = rootURL
         self.backupsURL = rootURL.appendingPathComponent("Backups", isDirectory: true)
         self.importsURL = rootURL.appendingPathComponent("Imports", isDirectory: true)
         self.thumbnailsURL = rootURL.appendingPathComponent("Thumbnails", isDirectory: true)
+        self.downloadedPacksURL = rootURL.appendingPathComponent("DownloadedPacks", isDirectory: true)
     }
 
     static func defaultApplicationSupport() -> StoragePaths {
@@ -76,7 +85,7 @@ struct StoragePaths: Sendable {
 
     func ensureDirectoriesExist() throws {
         let fm = FileManager.default
-        for dir in [rootURL, backupsURL, importsURL, thumbnailsURL] {
+        for dir in [rootURL, backupsURL, importsURL, thumbnailsURL, downloadedPacksURL] {
             if !fm.fileExists(atPath: dir.path) {
                 try fm.createDirectory(at: dir, withIntermediateDirectories: true)
             }
@@ -99,6 +108,10 @@ struct StoragePaths: Sendable {
                 return full
             }
         }
+        let downloaded = downloadedPacksURL.appendingPathComponent(imagePath)
+        if FileManager.default.fileExists(atPath: downloaded.path) {
+            return downloaded
+        }
         return nil
     }
 }
@@ -106,6 +119,4 @@ struct StoragePaths: Sendable {
 enum DefaultsKey {
     static let appearance = "foldermint.appearance"
     static let hasCompletedOnboarding = "foldermint.hasCompletedOnboarding"
-    static let optInAnalytics = "foldermint.optInAnalytics"
-    static let optInCrashReports = "foldermint.optInCrashReports"
 }

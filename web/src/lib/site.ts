@@ -2,12 +2,12 @@ export const SITE_CONFIG = {
   name: "FolderMint",
   tagline: "Make every folder yours.",
   description:
-    "Free, open-source native macOS app to customise Finder folders with 320 lossless icons across 28 packs, Custom Icon Studio, on-device Apple Intelligence, and safe backup & restore.",
+    "Free, open-source native macOS app with Liquid Glass controls to customise Finder folders with 320 lossless icons across 28 packs, Custom Icon Studio, on-device Apple Intelligence, and safe backup & restore.",
   version: "1.0.0",
   releaseDate: "December 23, 2026",
-  dmgSize: "146 MB",
-  appSize: "153 MB",
-  sha256: "1d808e817303061ad1ae39784a165cbc6de07c723f23c50faf16742ddd28e502",
+  dmgSize: "11 MB",
+  appSize: "20 MB",
+  sha256: "ee826186d79bf626defc3e19fb61909324cc4d7777fa5db2a2070e6d951b2d56",
   minMacOS: "macOS 14.0 (Sonoma)",
   domain: "foldermint.sunnysahsi.com",
   siteUrl: (
@@ -18,11 +18,43 @@ export const SITE_CONFIG = {
   downloadUrl:
     process.env.NEXT_PUBLIC_DOWNLOAD_URL ??
     "https://github.com/sahsisunny/foldermint/releases/latest/download/FolderMint-1.0.0.dmg",
-  author: "Sunny",
+  editions: {
+    slim: {
+      label: "Slim Edition",
+      badge: "Recommended",
+      fileName: "FolderMint-1.0.0.dmg",
+      dmgSize: "11 MB",
+      appSize: "20 MB",
+      sha256: "ee826186d79bf626defc3e19fb61909324cc4d7777fa5db2a2070e6d951b2d56",
+      downloadUrl:
+        process.env.NEXT_PUBLIC_DOWNLOAD_URL ??
+        "https://github.com/sahsisunny/foldermint/releases/latest/download/FolderMint-1.0.0.dmg",
+    },
+    full: {
+      label: "Full Offline Edition",
+      badge: "All 28 packs",
+      fileName: "FolderMint-1.0.0-Full.dmg",
+      dmgSize: "128 MB",
+      appSize: "136 MB",
+      sha256: "26ad7e472e7d646318c9a653fa59364aafafaf0ae0d01ddbc25688b4dd4842d4",
+      downloadUrl:
+        process.env.NEXT_PUBLIC_FULL_DOWNLOAD_URL ??
+        "https://github.com/sahsisunny/foldermint/releases/latest/download/FolderMint-1.0.0-Full.dmg",
+    },
+  },
+  author: "Sunny Sahsi",
+  authorUrl: "https://sunnysahsi.com",
+  authorGitHubUrl: "https://github.com/sahsisunny",
+  authorTwitterUrl: "https://twitter.com/sahsisunny",
   license: "MIT",
 } as const;
 
 export const FAQ_ITEMS = [
+  {
+    question: "Which DMG should I download — Slim or Full Offline?",
+    answer:
+      "Most people should pick the Slim Edition (11 MB). It ships with the Minimal pack built in plus crisp previews of all 28 packs, and downloads any other pack on demand inside the app with SHA-256 verification. Pick the Full Offline Edition (128 MB) if you want all 28 packs (320 lossless icons) pre-bundled with zero extra downloads.",
+  },
   {
     question: "Is FolderMint really free?",
     answer:
@@ -41,12 +73,12 @@ export const FAQ_ITEMS = [
   {
     question: "What macOS versions and Macs are supported?",
     answer:
-      "FolderMint ships as a universal binary for both Apple Silicon (arm64) and Intel (x86_64) Macs running macOS 14.0 (Sonoma) or later. On-device AI generation uses Apple Image Playground and requires macOS 26+.",
+      "FolderMint ships as a universal binary for both Apple Silicon (arm64) and Intel (x86_64) Macs running macOS 14.0 (Sonoma) or later, with native Liquid Glass controls and on-device Apple Intelligence generation (Image Playground) on macOS 26+.",
   },
   {
     question: "Does any data leave my Mac?",
     answer:
-      "No. Folder names, paths, bookmarks, custom icons, and backups remain strictly inside ~/Library/Application Support/FolderMint/. Analytics and crash reports are off by default.",
+      "No. Folder names, paths, bookmarks, custom icons, and backups remain strictly inside ~/Library/Application Support/FolderMint/. FolderMint collects zero analytics and zero crash reports.",
   },
   {
     question: "Why does macOS show a Gatekeeper warning on first open?",
@@ -65,20 +97,22 @@ export const CHANGELOG_ENTRIES = [
         title: "Added",
         items: [
           "Rebranded to FolderMint (com.foldermint.app) with a new macOS Light Mint Glass squircle app icon and matching emerald/teal accent palette.",
+          "Modern native macOS 26+ Liquid Glass capsule buttons, filter bars, floating preview HUDs, and soft scroll edge effects with macOS 14–25 fallbacks.",
+          "Two universal DMG editions: Slim Edition (11 MB, Minimal pack bundled with SHA-256-verified on-demand downloads) and Full Offline Edition (128 MB, all 28 packs / 320 icons pre-bundled).",
           "28 curated icon packs containing 320 unique 1024×1024 transparent icons checked for both Light and Dark desktops.",
-          "Custom Icon Studio supporting Symbol, Emoji, Monogram, Color/Texture (Smooth, Leather, Denim, Carbon), and framed Image (PNG, JPEG, HEIC) creation with drag-to-pan framing and 32px/64px Finder previews.",
+          "Custom Icon Studio supporting Symbol, Emoji, Monogram, Color/Texture (Smooth, Leather, Denim, Carbon), and framed Image (PNG, JPEG, HEIC) creation with drag-to-pan positioning and 32px/64px Finder previews.",
           "On-device AI generation (macOS 26+) powered by Apple Image Playground inside a guided 3-step workflow.",
           "Preview & Apply with pinch/button zoom, light/dark backdrop toggle, category-filtered icon switcher, bulk apply progress, and per-folder results.",
           "My Folders with macOS security-scoped bookmark tracking for moved/renamed folders, per-folder restore, and Restore All.",
-          "Modern Settings view with visual Theme preview cards, local storage sizing, HTTPS update checker, opt-in privacy toggles, and guarded history clearing.",
-          "About page with live library stats, system diagnostics, copy/reveal utilities, and direct links to docs, privacy, terms, and support.",
-          "Apple privacy manifest (PrivacyInfo.xcprivacy) and non-destructive legacy Folder Studio data migration.",
+          "Settings view with visual Theme preview cards, local storage sizing, developer links (sunnysahsi.com), and guarded history clearing.",
+          "About page with live library stats, HTTPS update checker, system diagnostics, copy/reveal utilities, developer links, and direct links to docs, privacy, terms, and support.",
+          "Apple privacy manifest (PrivacyInfo.xcprivacy) declaring zero tracking and zero collected data, plus non-destructive legacy Folder Studio data migration.",
         ],
       },
       {
         title: "Changed",
         items: [
-          "Removed all licensing gates, key activation, and Free/Pro badges — every icon pack and feature is free.",
+          "Removed all licensing gates, key activation, Free/Pro badges, and analytics/crash-report toggles — every icon pack and feature is free and local-only.",
         ],
       },
     ],

@@ -20,7 +20,7 @@ struct MyFoldersView: View {
                     Button("Browse Icons") {
                         appState.selectedSection = .browse
                     }
-                    .buttonStyle(.borderedProminent)
+                    .studioGlassProminentButton()
                 }
             } else {
                 ScrollView {
@@ -43,18 +43,27 @@ struct MyFoldersView: View {
                     }
                     .padding(24)
                 }
+                .studioSoftScrollEdgeEffect(for: [.top, .bottom])
             }
         }
         .navigationTitle("My Folders")
         .toolbar {
-            ToolbarItemGroup(placement: .primaryAction) {
+            ToolbarItem(placement: .primaryAction) {
                 Button {
                     appState.refreshFolderStatuses()
                 } label: {
                     Label("Refresh", systemImage: "arrow.clockwise")
                 }
                 .help("Check folder locations and statuses")
+            }
 
+            #if compiler(>=6.2)
+            if #available(macOS 26.0, *) {
+                ToolbarSpacer(.fixed, placement: .primaryAction)
+            }
+            #endif
+
+            ToolbarItem(placement: .primaryAction) {
                 Button(role: .destructive) {
                     showRestoreAllConfirm = true
                 } label: {
@@ -172,33 +181,37 @@ struct MyFoldersView: View {
                 }
             }
 
-            Spacer()
+            Spacer(minLength: 12)
 
             HStack(spacing: 8) {
-                if item.status == .missing {
-                    Button("Locate…") {
-                        appState.relocateItem(item)
-                    }
-                    .buttonStyle(.bordered)
-                } else {
-                    Button {
-                        appState.revealFolder(item)
-                    } label: {
-                        Image(systemName: "magnifyingglass")
-                    }
-                    .buttonStyle(.bordered)
-                    .help("Reveal in Finder")
+                StudioGlassContainer(spacing: 6) {
+                    HStack(spacing: 6) {
+                        if item.status == .missing {
+                            Button("Locate…") {
+                                appState.relocateItem(item)
+                            }
+                            .studioGlassButton()
+                        } else {
+                            Button {
+                                appState.revealFolder(item)
+                            } label: {
+                                Image(systemName: "magnifyingglass")
+                            }
+                            .studioGlassCircleButton()
+                            .help("Reveal in Finder")
 
-                    Button("Change") {
-                        appState.presentChangeIcon(for: item)
-                    }
-                    .buttonStyle(.bordered)
+                            Button("Change") {
+                                appState.presentChangeIcon(for: item)
+                            }
+                            .studioGlassButton()
 
-                    Button(item.status == .failedRestore ? "Retry Restore" : "Restore") {
-                        itemPendingRestore = item
+                            Button(item.status == .failedRestore ? "Retry Restore" : "Restore") {
+                                itemPendingRestore = item
+                            }
+                            .studioGlassButton()
+                            .tint(item.status == .failedRestore ? .red : nil)
+                        }
                     }
-                    .buttonStyle(.bordered)
-                    .tint(item.status == .failedRestore ? .red : nil)
                 }
 
                 Menu {
@@ -301,8 +314,7 @@ private struct RestoreAllResultsSheet: View {
                                 Button("Finder") {
                                     NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: result.folderPath)])
                                 }
-                                .buttonStyle(.bordered)
-                                .controlSize(.small)
+                                .studioGlassButton()
                             }
                         }
                         .padding(.horizontal, 12)
@@ -311,12 +323,14 @@ private struct RestoreAllResultsSheet: View {
                     }
                 }
             }
+            .studioSoftScrollEdgeEffect(for: [.top, .bottom])
             .frame(minHeight: 160, maxHeight: 280)
 
             HStack {
                 Spacer()
                 Button("Done", action: onDismiss)
-                    .buttonStyle(.borderedProminent)
+                    .studioGlassProminentButton()
+                    .controlSize(.large)
                     .keyboardShortcut(.defaultAction)
             }
         }

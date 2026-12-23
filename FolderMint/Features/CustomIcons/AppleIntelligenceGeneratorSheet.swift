@@ -276,7 +276,7 @@ struct AppleIntelligenceGeneratorSheet: View {
                             Label("Generate with Apple Intelligence", systemImage: "sparkles")
                                 .padding(.horizontal, 6)
                         }
-                        .buttonStyle(.borderedProminent)
+                        .studioGlassProminentButton()
                         .controlSize(.large)
                         .keyboardShortcut(.defaultAction)
                         .disabled(trimmedPrompt.isEmpty)
@@ -512,28 +512,13 @@ struct AppleIntelligenceGeneratorSheet: View {
                                 Text("Apple rendering style")
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
-                                HStack(spacing: 8) {
+                                Picker("Apple rendering style", selection: $selectedStyle) {
                                     ForEach(AIGenerationStyleChoice.allCases) { style in
-                                        let active = selectedStyle == style
-                                        Button {
-                                            selectedStyle = style
-                                        } label: {
-                                            HStack(spacing: 5) {
-                                                Image(systemName: style.symbol)
-                                                    .font(.caption2)
-                                                Text(style.rawValue)
-                                                    .font(.caption.weight(.medium))
-                                                    .lineLimit(1)
-                                            }
-                                            .padding(.horizontal, 11)
-                                            .padding(.vertical, 6)
-                                            .frame(maxWidth: .infinity)
-                                            .background(Capsule(style: .continuous).fill(active ? Color.accentColor : Color.primary.opacity(0.06)))
-                                            .foregroundStyle(active ? .white : .primary)
-                                        }
-                                        .buttonStyle(.plain)
+                                        Text(style.rawValue).tag(style)
                                     }
                                 }
+                                .pickerStyle(.segmented)
+                                .labelsHidden()
                             }
                         }
                     }
@@ -585,6 +570,7 @@ struct AppleIntelligenceGeneratorSheet: View {
                 }
                 .padding(24)
             }
+            .studioSoftScrollEdgeEffect(for: [.top, .bottom])
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
     }
@@ -625,7 +611,7 @@ struct AppleIntelligenceGeneratorSheet: View {
             Button("Open Custom Icon Studio") {
                 appState.presentCustomCreator(kind: .symbol)
             }
-            .buttonStyle(.borderedProminent)
+            .studioGlassProminentButton()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }

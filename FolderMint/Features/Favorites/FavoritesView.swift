@@ -18,7 +18,7 @@ struct FavoritesView: View {
                     Button("Browse Icons") {
                         appState.selectedSection = .browse
                     }
-                    .buttonStyle(.borderedProminent)
+                    .studioGlassProminentButton()
                 }
             } else {
                 ScrollView {
@@ -37,6 +37,7 @@ struct FavoritesView: View {
                     }
                     .padding(24)
                 }
+                .studioSoftScrollEdgeEffect(for: [.top, .bottom])
             }
         }
         .navigationTitle("Favourites")

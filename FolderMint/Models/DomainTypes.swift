@@ -240,6 +240,10 @@ struct CatalogManifest: Codable, Sendable {
         let description: String
         let coverImagePath: String
         let sortOrder: Int
+        let isBundled: Bool?
+        let downloadURL: String?
+        let downloadSizeBytes: Int?
+        let sha256: String?
     }
 
     struct IconDTO: Codable, Sendable {
@@ -248,6 +252,7 @@ struct CatalogManifest: Codable, Sendable {
         let category: String
         let packID: String
         let imagePath: String
+        let previewImagePath: String?
     }
 
     let version: Int

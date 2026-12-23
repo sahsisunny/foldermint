@@ -217,35 +217,17 @@ struct CustomIconCreatorSheet: View {
                     Button(sourceCGImage == nil ? "Choose Image…" : "Replace Image…") {
                         pickImageForStudio()
                     }
-                    .buttonStyle(.bordered)
+                    .studioGlassButton()
                 }
             }
 
-            HStack(spacing: 8) {
-                ForEach(CustomIconKind.allCases) { kind in
-                    Button {
-                        withAnimation(.easeInOut(duration: 0.14)) {
-                            spec.kind = kind
-                        }
-                    } label: {
-                        HStack(spacing: 6) {
-                            Image(systemName: kind.sfSymbol)
-                                .font(.caption.weight(.semibold))
-                            Text(kind.title)
-                                .font(.caption.weight(.semibold))
-                        }
-                        .padding(.horizontal, 13)
-                        .padding(.vertical, 6)
-                        .background(
-                            Capsule(style: .continuous)
-                                .fill(spec.kind == kind ? Color.accentColor : Color.primary.opacity(0.065))
-                        )
-                        .foregroundStyle(spec.kind == kind ? .white : .primary)
-                    }
-                    .buttonStyle(.plain)
-                }
-                Spacer()
-            }
+            StudioFilterPillBar(
+                items: CustomIconKind.allCases,
+                selection: $spec.kind,
+                title: { $0.title },
+                icon: { $0.sfSymbol },
+                scrollable: true
+            )
             .padding(.horizontal, 24)
             .padding(.bottom, 14)
         }
@@ -286,7 +268,7 @@ struct CustomIconCreatorSheet: View {
                             Button("Choose Image…") {
                                 pickImageForStudio()
                             }
-                            .buttonStyle(.borderedProminent)
+                            .studioGlassProminentButton()
                         }
                         .padding(24)
                     } else if let previewImage {
@@ -361,10 +343,12 @@ struct CustomIconCreatorSheet: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .overlay(alignment: .topTrailing) {
-                HStack(spacing: 4) {
-                    backdropButton(.light, icon: "sun.max.fill")
-                    backdropButton(.dark, icon: "moon.fill")
-                    backdropButton(.checker, icon: "checkerboard.rectangle")
+                StudioGlassContainer(spacing: 6) {
+                    HStack(spacing: 6) {
+                        backdropButton(.light, icon: "sun.max.fill")
+                        backdropButton(.dark, icon: "moon.fill")
+                        backdropButton(.checker, icon: "checkerboard.rectangle")
+                    }
                 }
                 .padding(12)
             }
@@ -379,7 +363,7 @@ struct CustomIconCreatorSheet: View {
                     .foregroundStyle(.secondary)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 5)
-                    .background(.regularMaterial, in: Capsule())
+                    .studioGlassSurface(in: Capsule(style: .continuous))
                     .padding(12)
                     .allowsHitTesting(false)
                 }
@@ -450,7 +434,7 @@ struct CustomIconCreatorSheet: View {
                 .font(.system(size: 10, weight: .semibold))
                 .foregroundStyle(backdrop == mode ? Color.accentColor : .secondary)
                 .padding(6)
-                .background(.regularMaterial, in: Circle())
+                .studioGlassSurface(in: Circle(), interactive: true)
         }
         .buttonStyle(.plain)
     }
@@ -538,6 +522,7 @@ struct CustomIconCreatorSheet: View {
             }
             .padding(.trailing, 4)
         }
+        .studioSoftScrollEdgeEffect(for: [.top, .bottom])
     }
 
     private var symbolControls: some View {
@@ -681,25 +666,13 @@ struct CustomIconCreatorSheet: View {
     private var colorAndTextureControls: some View {
         VStack(alignment: .leading, spacing: 12) {
             if spec.kind != .image {
-                HStack(spacing: 8) {
+                Picker("Texture", selection: $spec.texture) {
                     ForEach(CustomTextureStyle.allCases) { t in
-                        let active = spec.texture == t
-                        Button {
-                            spec.texture = t
-                        } label: {
-                            Text(t.rawValue)
-                                .font(.caption.weight(.semibold))
-                                .frame(maxWidth: .infinity)
-                                .padding(.vertical, 6)
-                                .background(
-                                    Capsule(style: .continuous)
-                                        .fill(active ? Color.accentColor : Color.primary.opacity(0.06))
-                                )
-                                .foregroundStyle(active ? .white : .primary)
-                        }
-                        .buttonStyle(.plain)
+                        Text(t.rawValue).tag(t)
                     }
                 }
+                .pickerStyle(.segmented)
+                .labelsHidden()
             }
 
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 8), spacing: 8) {
@@ -904,22 +877,24 @@ struct CustomIconCreatorSheet: View {
                     .frame(width: 44)
                     .padding(.vertical, 3)
                     .background(Capsule().fill(Color.primary.opacity(0.08)))
-                HStack(spacing: 4) {
-                    Button { spec.rotationDegrees = normalizeAngle(spec.rotationDegrees - 90) } label: {
-                        Image(systemName: "rotate.left")
-                            .font(.caption)
-                    }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
-                    .help("Rotate 90° left")
+                StudioGlassContainer(spacing: 6) {
+                    HStack(spacing: 6) {
+                        Button { spec.rotationDegrees = normalizeAngle(spec.rotationDegrees - 90) } label: {
+                            Image(systemName: "rotate.left")
+                                .font(.caption)
+                        }
+                        .studioGlassButton()
+                        .controlSize(.small)
+                        .help("Rotate 90° left")
 
-                    Button { spec.rotationDegrees = normalizeAngle(spec.rotationDegrees + 90) } label: {
-                        Image(systemName: "rotate.right")
-                            .font(.caption)
+                        Button { spec.rotationDegrees = normalizeAngle(spec.rotationDegrees + 90) } label: {
+                            Image(systemName: "rotate.right")
+                                .font(.caption)
+                        }
+                        .studioGlassButton()
+                        .controlSize(.small)
+                        .help("Rotate 90° right")
                     }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
-                    .help("Rotate 90° right")
                 }
             }
         }
@@ -957,33 +932,37 @@ struct CustomIconCreatorSheet: View {
                 : "Saves as a crisp 1024×1024 transparent PNG in your Custom Icons library.",
             statusTint: (spec.kind == .image && sourceCGImage == nil) ? .secondary : .green
         ) {
-            if let onRegenerateAI {
-                Button {
-                    onRegenerateAI()
-                } label: {
-                    Label("Regenerate", systemImage: "arrow.clockwise")
+            StudioGlassContainer(spacing: 10) {
+                HStack(spacing: 10) {
+                    if let onRegenerateAI {
+                        Button {
+                            onRegenerateAI()
+                        } label: {
+                            Label("Regenerate", systemImage: "arrow.clockwise")
+                        }
+                        .studioGlassButton()
+                        .controlSize(.large)
+                    }
+
+                    Button("Save to Library") {
+                        saveCustomIcon(openApplyAfter: false)
+                    }
+                    .studioGlassButton()
+                    .controlSize(.large)
+                    .disabled(isSaving || (spec.kind == .image && sourceCGImage == nil))
+
+                    Button {
+                        saveCustomIcon(openApplyAfter: true)
+                    } label: {
+                        if isSaving { ProgressView().controlSize(.small) }
+                        else { Text(onSavedIcon != nil ? "Save & Continue →" : (existingIconToEdit == nil ? "Save & Apply…" : "Save Changes")) }
+                    }
+                    .studioGlassProminentButton()
+                    .controlSize(.large)
+                    .keyboardShortcut(.defaultAction)
+                    .disabled(isSaving || (spec.kind == .image && sourceCGImage == nil))
                 }
-                .buttonStyle(.bordered)
-                .controlSize(.large)
             }
-
-            Button("Save to Library") {
-                saveCustomIcon(openApplyAfter: false)
-            }
-            .buttonStyle(.bordered)
-            .controlSize(.large)
-            .disabled(isSaving || (spec.kind == .image && sourceCGImage == nil))
-
-            Button {
-                saveCustomIcon(openApplyAfter: true)
-            } label: {
-                if isSaving { ProgressView().controlSize(.small) }
-                else { Text(onSavedIcon != nil ? "Save & Continue →" : (existingIconToEdit == nil ? "Save & Apply…" : "Save Changes")) }
-            }
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
-            .keyboardShortcut(.defaultAction)
-            .disabled(isSaving || (spec.kind == .image && sourceCGImage == nil))
         }
     }
 

@@ -273,15 +273,30 @@ final class FolderMintTests: XCTestCase {
         XCTAssertEqual(packs.count, 28)
         XCTAssertEqual(icons.count, 320)
 
+        let packsByID = Dictionary(uniqueKeysWithValues: packs.map { ($0.id, $0) })
         let processor = ImageProcessor()
         for pack in packs {
             XCTAssertTrue(pack.coverImagePath.hasSuffix(".webp"), "Expected WebP cover: \(pack.coverImagePath)")
             let url = try XCTUnwrap(storage.resolveIconURL(imagePath: pack.coverImagePath, isImported: false))
             XCTAssertNotNil(ThumbnailCache.loadDownsampledImage(from: url, maxPixelSize: 256), "Failed cover decode: \(pack.id)")
+            if !pack.isBundled {
+                let dl = try XCTUnwrap(pack.downloadURL, "Missing downloadURL for remote pack: \(pack.id)")
+                XCTAssertTrue(dl.hasPrefix("https://"), "Expected HTTPS downloadURL for \(pack.id)")
+                XCTAssertGreaterThan(pack.downloadSizeBytes ?? 0, 0, "Expected downloadSizeBytes for \(pack.id)")
+                XCTAssertEqual(pack.sha256?.count, 64, "Expected 64-char SHA-256 for \(pack.id)")
+            }
         }
         for icon in icons {
             XCTAssertTrue(icon.imagePath.hasSuffix(".webp"), "Expected WebP icon: \(icon.imagePath)")
-            XCTAssertNotNil(storage.resolveIconURL(imagePath: icon.imagePath, isImported: false), "Missing icon file: \(icon.id)")
+            let pack = icon.packID.flatMap { packsByID[$0] }
+            if pack?.isBundled ?? true {
+                XCTAssertNotNil(storage.resolveIconURL(imagePath: icon.imagePath, isImported: false), "Missing bundled icon file: \(icon.id)")
+            } else {
+                let previewPath = try XCTUnwrap(icon.previewImagePath, "Missing previewImagePath for remote icon: \(icon.id)")
+                XCTAssertTrue(previewPath.hasSuffix(".webp"), "Expected WebP preview: \(previewPath)")
+                let previewURL = try XCTUnwrap(storage.resolveIconURL(imagePath: previewPath, isImported: false), "Missing preview file: \(icon.id)")
+                XCTAssertNotNil(ThumbnailCache.loadDownsampledImage(from: previewURL, maxPixelSize: 256), "Failed preview decode: \(icon.id)")
+            }
         }
 
         let sample = try XCTUnwrap(icons.first(where: { $0.id == "minimal-slate" }))

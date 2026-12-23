@@ -1,10 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# FolderMint production Release build, signing, notarization, DMG packaging & manifest script.
+# FolderMint production Release build, signing, notarization, dual-edition DMG packaging & manifest script.
 #
 # Usage:
-#   ./scripts/build_release.sh [--arch universal|arm64|x86_64]
+#   ./scripts/build_release.sh [--arch universal|arm64|x86_64] [--edition slim|full|both]
+#
+# Editions:
+#   slim  -> dist/FolderMint-<version>.dmg       (Minimal pack bundled; 27 packs downloadable on demand)
+#   full  -> dist/FolderMint-<version>-Full.dmg  (All 28 packs / 320 icons bundled offline)
+#   both  -> builds both DMGs in a single Xcode compile (default)
 #
 # Optional environment variables for Apple Developer ID signing & notarization:
 #   DEVELOPER_ID_IDENTITY       "Developer ID Application: Your Name (TEAMID)"
@@ -13,17 +18,23 @@ set -euo pipefail
 #   APPLE_APP_SPECIFIC_PASSWORD App-specific password for notarytool
 #
 # Optional metadata:
-#   GITHUB_REPO                 "owner/repo" used for update-manifest.json downloadURL
+#   GITHUB_REPO                 "owner/repo" used for update-manifest.json downloadURLs (default: sahsisunny/foldermint)
 #   RELEASE_NOTES               Short summary for update-manifest.json
+#   FULL_PACKS_REF              Git ref containing all 28 IconPacks WebP assets (default: packs-v1)
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
 ARCH_MODE="universal"
+EDITION="both"
 while [[ $# -gt 0 ]]; do
     case "$1" in
         --arch)
             ARCH_MODE="${2:-universal}"
+            shift 2
+            ;;
+        --edition)
+            EDITION="${2:-both}"
             shift 2
             ;;
         *)
@@ -43,6 +54,14 @@ case "$ARCH_MODE" in
         ;;
 esac
 
+case "$EDITION" in
+    slim|full|both) ;;
+    *)
+        echo "Invalid --edition value: $EDITION (expected slim, full, or both)" >&2
+        exit 1
+        ;;
+esac
+
 VERSION="$(awk -F'"' '/MARKETING_VERSION:/ { print $2; exit }' project.yml)"
 BUILD_NUMBER="$(awk -F'"' '/CURRENT_PROJECT_VERSION:/ { print $2; exit }' project.yml)"
 if [[ -z "$VERSION" ]]; then
@@ -56,15 +75,21 @@ BUILD_ROOT="$(mktemp -d -t foldermint_release)"
 trap 'rm -rf "$BUILD_ROOT"' EXIT
 
 DERIVED_DATA="$BUILD_ROOT/DerivedData"
-STAGE_DIR="$BUILD_ROOT/dmg_stage"
-DMG_NAME="${APP_NAME}-${VERSION}.dmg"
-DMG_PATH="$DIST_DIR/$DMG_NAME"
-SHA_PATH="$DMG_PATH.sha256"
+GITHUB_REPO="${GITHUB_REPO:-sahsisunny/foldermint}"
+FULL_PACKS_REF="${FULL_PACKS_REF:-packs-v1}"
 MANIFEST_PATH="$DIST_DIR/update-manifest.json"
 
-mkdir -p "$DIST_DIR" "$STAGE_DIR"
+SLIM_DMG_NAME="${APP_NAME}-${VERSION}.dmg"
+SLIM_DMG_PATH="$DIST_DIR/$SLIM_DMG_NAME"
+SLIM_SHA_PATH="$SLIM_DMG_PATH.sha256"
 
-echo "==> Building ${APP_NAME} v${VERSION} (${BUILD_NUMBER}) [${ARCHS}]"
+FULL_DMG_NAME="${APP_NAME}-${VERSION}-Full.dmg"
+FULL_DMG_PATH="$DIST_DIR/$FULL_DMG_NAME"
+FULL_SHA_PATH="$FULL_DMG_PATH.sha256"
+
+mkdir -p "$DIST_DIR"
+
+echo "==> Building ${APP_NAME} v${VERSION} (${BUILD_NUMBER}) [${ARCHS}] — edition: ${EDITION}"
 
 # Ensure no stray PNGs leaked into bundled IconPacks.
 STRAY_PNGS="$(find FolderMint/Resources/IconPacks -name '*.png' | wc -l | tr -d ' ')"
@@ -86,7 +111,7 @@ if [[ -n "${DEVELOPER_ID_IDENTITY:-}" ]]; then
         OTHER_CODE_SIGN_FLAGS="--timestamp"
     )
 else
-    echo "==> DEVELOPER_ID_IDENTITY not set — building ad-hoc signed Release DMG"
+    echo "==> DEVELOPER_ID_IDENTITY not set — building ad-hoc signed Release DMG(s)"
 fi
 
 xcodebuild build \
@@ -105,65 +130,179 @@ if [[ ! -d "$BUILT_APP" ]]; then
     exit 1
 fi
 
-if [[ -n "${DEVELOPER_ID_IDENTITY:-}" ]]; then
-    codesign --force --deep --options runtime --timestamp \
-        --entitlements "FolderMint/FolderMint.entitlements" \
-        --sign "$DEVELOPER_ID_IDENTITY" \
-        "$BUILT_APP"
+sign_app() {
+    local app_path="$1"
+    if [[ -n "${DEVELOPER_ID_IDENTITY:-}" ]]; then
+        codesign --force --deep --options runtime --timestamp \
+            --entitlements "FolderMint/FolderMint.entitlements" \
+            --sign "$DEVELOPER_ID_IDENTITY" \
+            "$app_path"
+    else
+        codesign --force --deep --sign - "$app_path"
+    fi
+    codesign --verify --deep --strict --verbose=2 "$app_path"
+}
+
+sign_and_notarize_dmg() {
+    local dmg_path="$1"
+    if [[ -n "${DEVELOPER_ID_IDENTITY:-}" ]]; then
+        codesign --force --timestamp --sign "$DEVELOPER_ID_IDENTITY" "$dmg_path"
+    fi
+    if [[ -n "${DEVELOPER_ID_IDENTITY:-}" && -n "${APPLE_ID:-}" && -n "${APPLE_TEAM_ID:-}" && -n "${APPLE_APP_SPECIFIC_PASSWORD:-}" ]]; then
+        echo "==> Submitting $(basename "$dmg_path") for Apple notarization"
+        xcrun notarytool submit "$dmg_path" \
+            --apple-id "$APPLE_ID" \
+            --team-id "$APPLE_TEAM_ID" \
+            --password "$APPLE_APP_SPECIFIC_PASSWORD" \
+            --wait
+        echo "==> Stapling notarization ticket to $(basename "$dmg_path")"
+        xcrun stapler staple "$dmg_path"
+    fi
+}
+
+chmod +x "$ROOT_DIR/scripts/package_dmg.sh"
+
+SLIM_SHA=""
+SLIM_BYTES=""
+SLIM_APP_SIZE=""
+if [[ "$EDITION" == "slim" || "$EDITION" == "both" ]]; then
+    echo ""
+    echo "==> [Slim] Verifying code signature and bundle integrity"
+    sign_app "$BUILT_APP"
+    SLIM_APP_SIZE="$(du -sh "$BUILT_APP" | awk '{print $1}')"
+
+    echo "==> [Slim] Creating styled DMG at $SLIM_DMG_PATH"
+    rm -f "$SLIM_DMG_PATH" "$SLIM_SHA_PATH"
+    "$ROOT_DIR/scripts/package_dmg.sh" \
+        --app "$BUILT_APP" \
+        --out "$SLIM_DMG_PATH" \
+        --version "$VERSION" \
+        --app-name "$APP_NAME" \
+        --volname "$APP_NAME"
+
+    sign_and_notarize_dmg "$SLIM_DMG_PATH"
+    SLIM_SHA="$(shasum -a 256 "$SLIM_DMG_PATH" | awk '{print $1}')"
+    SLIM_BYTES="$(stat -f%z "$SLIM_DMG_PATH")"
+    echo "${SLIM_SHA}  ${SLIM_DMG_NAME}" > "$SLIM_SHA_PATH"
+    echo "==> [Slim] Done: $SLIM_DMG_NAME ($(du -sh "$SLIM_DMG_PATH" | awk '{print $1}'), app: $SLIM_APP_SIZE)"
 fi
 
-echo "==> Verifying code signature and bundle integrity"
-codesign --verify --deep --strict --verbose=2 "$BUILT_APP"
+FULL_SHA=""
+FULL_BYTES=""
+FULL_APP_SIZE=""
+if [[ "$EDITION" == "full" || "$EDITION" == "both" ]]; then
+    echo ""
+    echo "==> [Full] Preparing offline bundle with all 28 icon packs from git ref '${FULL_PACKS_REF}'"
+    FULL_APP="$BUILD_ROOT/Full/${APP_NAME}.app"
+    FULL_ARCHIVE_DIR="$BUILD_ROOT/FullPacks"
+    mkdir -p "$(dirname "$FULL_APP")" "$FULL_ARCHIVE_DIR"
+    cp -R "$BUILT_APP" "$FULL_APP"
 
-cp -R "$BUILT_APP" "$STAGE_DIR/${APP_NAME}.app"
-ln -s /Applications "$STAGE_DIR/Applications"
+    git archive "$FULL_PACKS_REF" FolderMint/Resources/IconPacks | tar -x -C "$FULL_ARCHIVE_DIR"
+    FULL_ICONPACKS_SRC="$FULL_ARCHIVE_DIR/FolderMint/Resources/IconPacks"
+    APP_ICONPACKS_DST="$FULL_APP/Contents/Resources/IconPacks"
 
-echo "==> Creating DMG at $DMG_PATH"
-rm -f "$DMG_PATH" "$SHA_PATH" "$MANIFEST_PATH"
-hdiutil create \
-    -volname "$APP_NAME" \
-    -srcfolder "$STAGE_DIR" \
-    -ov \
-    -format UDZO \
-    "$DMG_PATH"
+    rm -rf "$APP_ICONPACKS_DST"
+    cp -R "$FULL_ICONPACKS_SRC" "$APP_ICONPACKS_DST"
 
-if [[ -n "${DEVELOPER_ID_IDENTITY:-}" ]]; then
-    codesign --force --timestamp --sign "$DEVELOPER_ID_IDENTITY" "$DMG_PATH"
+    # Keep any updated cover images from the current working tree.
+    if [[ -d "$ROOT_DIR/FolderMint/Resources/IconPacks/Covers" ]]; then
+        cp -f "$ROOT_DIR/FolderMint/Resources/IconPacks/Covers/"*.webp "$APP_ICONPACKS_DST/Covers/"
+    fi
+
+    # Write catalog.json from the full packs ref marking all packs as bundled for 100% offline use and verify every icon exists.
+    python3 - "$APP_ICONPACKS_DST/catalog.json" "$APP_ICONPACKS_DST/catalog.json" "$FULL_APP/Contents/Resources" <<'PY'
+import json, os, sys
+
+src_catalog, dst_catalog, res_root = sys.argv[1:]
+with open(src_catalog, "r", encoding="utf-8") as f:
+    manifest = json.load(f)
+
+for pack in manifest["packs"]:
+    pack["isBundled"] = True
+    for key in ("archiveFilename", "downloadURL", "downloadSizeBytes", "sha256"):
+        pack.pop(key, None)
+
+missing = []
+for icon in manifest["icons"]:
+    icon["previewImagePath"] = icon["imagePath"]
+    full_path = os.path.join(res_root, icon["imagePath"])
+    if not os.path.isfile(full_path):
+        missing.append(icon["imagePath"])
+
+if missing:
+    raise SystemExit(f"Missing {len(missing)} full pack asset(s), e.g.: {missing[:5]}")
+
+with open(dst_catalog, "w", encoding="utf-8") as f:
+    json.dump(manifest, f, indent=2)
+    f.write("\n")
+
+print(f"    Verified {len(manifest['packs'])} bundled packs and {len(manifest['icons'])} offline icons.")
+PY
+
+    echo "==> [Full] Re-signing and verifying offline bundle"
+    sign_app "$FULL_APP"
+    FULL_APP_SIZE="$(du -sh "$FULL_APP" | awk '{print $1}')"
+
+    echo "==> [Full] Creating styled DMG at $FULL_DMG_PATH"
+    rm -f "$FULL_DMG_PATH" "$FULL_SHA_PATH"
+    "$ROOT_DIR/scripts/package_dmg.sh" \
+        --app "$FULL_APP" \
+        --out "$FULL_DMG_PATH" \
+        --version "$VERSION" \
+        --app-name "$APP_NAME" \
+        --volname "${APP_NAME} Full"
+
+    sign_and_notarize_dmg "$FULL_DMG_PATH"
+    FULL_SHA="$(shasum -a 256 "$FULL_DMG_PATH" | awk '{print $1}')"
+    FULL_BYTES="$(stat -f%z "$FULL_DMG_PATH")"
+    echo "${FULL_SHA}  ${FULL_DMG_NAME}" > "$FULL_SHA_PATH"
+    echo "==> [Full] Done: $FULL_DMG_NAME ($(du -sh "$FULL_DMG_PATH" | awk '{print $1}'), app: $FULL_APP_SIZE)"
 fi
 
-if [[ -n "${DEVELOPER_ID_IDENTITY:-}" && -n "${APPLE_ID:-}" && -n "${APPLE_TEAM_ID:-}" && -n "${APPLE_APP_SPECIFIC_PASSWORD:-}" ]]; then
-    echo "==> Submitting DMG for Apple notarization"
-    xcrun notarytool submit "$DMG_PATH" \
-        --apple-id "$APPLE_ID" \
-        --team-id "$APPLE_TEAM_ID" \
-        --password "$APPLE_APP_SPECIFIC_PASSWORD" \
-        --wait
-    echo "==> Stapling notarization ticket"
-    xcrun stapler staple "$DMG_PATH"
-fi
-
-SHA256="$(shasum -a 256 "$DMG_PATH" | awk '{print $1}')"
-echo "${SHA256}  ${DMG_NAME}" > "$SHA_PATH"
-
-DOWNLOAD_URL="https://github.com/${GITHUB_REPO:-<owner>/<repo>}/releases/download/v${VERSION}/${DMG_NAME}"
+rm -f "$MANIFEST_PATH"
 NOTES="${RELEASE_NOTES:-FolderMint v${VERSION} — see CHANGELOG.md for details.}"
+PRIMARY_URL="https://github.com/${GITHUB_REPO}/releases/download/v${VERSION}/${SLIM_DMG_NAME}"
+PRIMARY_SHA="$SLIM_SHA"
+if [[ -z "$PRIMARY_SHA" ]]; then
+    PRIMARY_URL="https://github.com/${GITHUB_REPO}/releases/download/v${VERSION}/${FULL_DMG_NAME}"
+    PRIMARY_SHA="$FULL_SHA"
+fi
 
-python3 - "$VERSION" "$NOTES" "$DOWNLOAD_URL" "$SHA256" "$MANIFEST_PATH" <<'PY'
+python3 - "$VERSION" "$NOTES" "$GITHUB_REPO" "$PRIMARY_URL" "$PRIMARY_SHA" "$SLIM_DMG_NAME" "$SLIM_SHA" "$SLIM_BYTES" "$FULL_DMG_NAME" "$FULL_SHA" "$FULL_BYTES" "$MANIFEST_PATH" <<'PY'
 import json, sys
-version, notes, url, sha, out_path = sys.argv[1:]
+
+version, notes, repo, primary_url, primary_sha, slim_name, slim_sha, slim_bytes, full_name, full_sha, full_bytes, out_path = sys.argv[1:]
+editions = {}
+if slim_sha:
+    editions["slim"] = {
+        "fileName": slim_name,
+        "downloadURL": f"https://github.com/{repo}/releases/download/v{version}/{slim_name}",
+        "sha256": slim_sha,
+        "sizeBytes": int(slim_bytes),
+    }
+if full_sha:
+    editions["full"] = {
+        "fileName": full_name,
+        "downloadURL": f"https://github.com/{repo}/releases/download/v{version}/{full_name}",
+        "sha256": full_sha,
+        "sizeBytes": int(full_bytes),
+    }
+
 manifest = {
     "version": version,
     "notes": notes,
-    "downloadURL": url,
-    "sha256": sha,
+    "downloadURL": primary_url,
+    "sha256": primary_sha,
+    "editions": editions,
 }
-with open(out_path, "w") as f:
+with open(out_path, "w", encoding="utf-8") as f:
     json.dump(manifest, f, indent=2)
     f.write("\n")
 PY
 
 echo ""
 echo "==> Release build complete"
-ls -lh "$DMG_PATH" "$SHA_PATH" "$MANIFEST_PATH"
-echo "    SHA-256: $SHA256"
-echo "    App size: $(du -sh "$BUILT_APP" | awk '{print $1}')"
+[[ -f "$SLIM_DMG_PATH" ]] && ls -lh "$SLIM_DMG_PATH" "$SLIM_SHA_PATH" && echo "    Slim SHA-256: $SLIM_SHA (app: $SLIM_APP_SIZE)"
+[[ -f "$FULL_DMG_PATH" ]] && ls -lh "$FULL_DMG_PATH" "$FULL_SHA_PATH" && echo "    Full SHA-256: $FULL_SHA (app: $FULL_APP_SIZE)"
+ls -lh "$MANIFEST_PATH"

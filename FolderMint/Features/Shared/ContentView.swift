@@ -50,42 +50,38 @@ struct ContentView: View {
     }
 
     private var sidebar: some View {
-        @Bindable var state = appState
-
-        return VStack(spacing: 0) {
-            List {
-                Section("Library") {
-                    ForEach(SidebarSection.librarySections) { section in
-                        sidebarNavRow(section)
-                    }
-                }
-
-                Section("Quick Actions") {
-                    sidebarActionRow(id: "chooseFolders", title: "Choose Folders", symbol: "folder.badge.plus", tint: .blue) {
-                        appState.openChooseFoldersPage()
-                    }
-
-                    sidebarActionRow(id: "aiGenerate", title: "AI Generate", symbol: "apple.intelligence", tint: .purple) {
-                        appState.presentAIGenerator()
-                    }
-
-                    sidebarActionRow(id: "createCustom", title: "Create Custom", symbol: "wand.and.stars", tint: .indigo) {
-                        appState.presentCustomCreator(kind: .symbol)
-                    }
+        List {
+            Section("Library") {
+                ForEach(SidebarSection.librarySections, id: \.self) { section in
+                    sidebarLibraryRow(section)
                 }
             }
-            .listStyle(.sidebar)
 
-            Divider()
+            Section("Quick Actions") {
+                sidebarActionRow(id: "chooseFolders", title: "Choose Folders", symbol: "folder.badge.plus", tint: .blue) {
+                    appState.openChooseFoldersPage()
+                }
 
-            VStack(spacing: 4) {
+                sidebarActionRow(id: "aiGenerate", title: "AI Generate", symbol: "apple.intelligence", tint: .purple) {
+                    appState.presentAIGenerator()
+                }
+
+                sidebarActionRow(id: "createCustom", title: "Create Custom", symbol: "wand.and.stars", tint: .indigo) {
+                    appState.presentCustomCreator(kind: .symbol)
+                }
+            }
+        }
+        .listStyle(.sidebar)
+        .studioSoftScrollEdgeEffect(for: .bottom)
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            VStack(spacing: 2) {
                 sidebarBottomRow(.settings)
                 sidebarBottomRow(.about)
             }
             .padding(.horizontal, 10)
             .padding(.vertical, 8)
         }
-        .onChange(of: state.selectedSection) { _, newValue in
+        .onChange(of: appState.selectedSection) { _, newValue in
             appState.closeInlineRoute()
             if newValue == .myFolders {
                 appState.refreshFolderStatuses()
@@ -96,8 +92,9 @@ struct ContentView: View {
         }
     }
 
-    private func sidebarNavRow(_ section: SidebarSection) -> some View {
+    private func sidebarLibraryRow(_ section: SidebarSection) -> some View {
         let isActive = appState.activeInlineRoute == nil && appState.selectedSection == section
+        let count = sidebarBadgeCount(for: section)
         return Button {
             appState.selectedSection = section
             appState.closeInlineRoute()
@@ -105,31 +102,48 @@ struct ContentView: View {
             HStack(spacing: 8) {
                 Image(systemName: section.symbolName)
                     .font(.system(size: 14, weight: isActive ? .semibold : .regular))
-                    .foregroundStyle(isActive ? .white : Color.accentColor)
+                    .foregroundStyle(Color.accentColor)
                     .frame(width: 20)
                 Text(section.title)
                     .font(.callout.weight(isActive ? .semibold : .regular))
-                    .foregroundStyle(isActive ? .white : .primary)
+                    .foregroundStyle(.primary)
                     .lineLimit(1)
                 Spacer(minLength: 4)
-                if section == .myFolders && !appState.folderItems.isEmpty {
-                    sidebarBadge(appState.folderItems.count, active: isActive)
-                } else if section == .customIcons && !appState.customIcons.isEmpty {
-                    sidebarBadge(appState.customIcons.count, active: isActive)
-                } else if section == .favorites && !appState.favoriteIcons.isEmpty {
-                    sidebarBadge(appState.favoriteIcons.count, active: isActive)
+                if count > 0 {
+                    Text("\(count)")
+                        .font(.caption2.monospacedDigit())
+                        .foregroundStyle(isActive ? Color.accentColor : .secondary)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 1)
+                        .background(
+                            Capsule(style: .continuous)
+                                .fill(isActive ? Color.accentColor.opacity(0.18) : Color.primary.opacity(0.08))
+                        )
                 }
             }
             .padding(.horizontal, 8)
             .padding(.vertical, 5)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .fill(isActive ? Color.accentColor : Color.clear)
+                Capsule(style: .continuous)
+                    .fill(isActive ? Color.accentColor.opacity(0.14) : Color.clear)
             )
-            .contentShape(Rectangle())
+            .contentShape(Capsule(style: .continuous))
         }
         .buttonStyle(.plain)
+    }
+
+    private func sidebarBadgeCount(for section: SidebarSection) -> Int {
+        switch section {
+        case .myFolders:
+            return appState.folderItems.count
+        case .customIcons:
+            return appState.customIcons.count
+        case .favorites:
+            return appState.favoriteIcons.count
+        default:
+            return 0
+        }
     }
 
     private func sidebarBottomRow(_ section: SidebarSection) -> some View {
@@ -141,37 +155,28 @@ struct ContentView: View {
             HStack(spacing: 8) {
                 Image(systemName: section.symbolName)
                     .font(.system(size: 14, weight: isActive ? .semibold : .regular))
-                    .foregroundStyle(isActive ? .white : .secondary)
+                    .foregroundStyle(isActive ? Color.accentColor : .secondary)
                     .frame(width: 20)
                 Text(section.title)
                     .font(.callout.weight(isActive ? .semibold : .regular))
-                    .foregroundStyle(isActive ? .white : .primary)
+                    .foregroundStyle(.primary)
                 Spacer()
                 if section == .about {
                     Text("v\(AppConfig.versionString)")
                         .font(.caption2.monospacedDigit())
-                        .foregroundStyle(isActive ? Color.white.opacity(0.85) : Color.secondary)
+                        .foregroundStyle(.secondary)
                 }
             }
             .padding(.horizontal, 10)
             .padding(.vertical, 6)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .fill(isActive ? Color.accentColor : Color.clear)
+                Capsule(style: .continuous)
+                    .fill(isActive ? Color.accentColor.opacity(0.14) : Color.clear)
             )
-            .contentShape(Rectangle())
+            .contentShape(Capsule(style: .continuous))
         }
         .buttonStyle(.plain)
-    }
-
-    private func sidebarBadge(_ count: Int, active: Bool = false) -> some View {
-        Text("\(count)")
-            .font(.caption2.monospacedDigit())
-            .foregroundStyle(active ? .white : .secondary)
-            .padding(.horizontal, 6)
-            .padding(.vertical, 1)
-            .background(Capsule().fill(active ? Color.white.opacity(0.24) : Color.primary.opacity(0.08)))
     }
 
     private func sidebarActionRow(id: String, title: String, symbol: String, tint: Color, action: @escaping () -> Void) -> some View {
@@ -180,11 +185,11 @@ struct ContentView: View {
             HStack(spacing: 8) {
                 Image(systemName: symbol)
                     .font(.system(size: 14, weight: isActive ? .semibold : .regular))
-                    .foregroundStyle(isActive ? .white : tint)
+                    .foregroundStyle(tint)
                     .frame(width: 20)
                 Text(title)
                     .font(.callout.weight(isActive ? .semibold : .regular))
-                    .foregroundStyle(isActive ? .white : .primary)
+                    .foregroundStyle(.primary)
                     .lineLimit(1)
                 Spacer(minLength: 4)
             }
@@ -192,10 +197,10 @@ struct ContentView: View {
             .padding(.vertical, 5)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(
-                RoundedRectangle(cornerRadius: 8, style: .continuous)
-                    .fill(isActive ? tint : Color.clear)
+                Capsule(style: .continuous)
+                    .fill(isActive ? tint.opacity(0.16) : Color.clear)
             )
-            .contentShape(Rectangle())
+            .contentShape(Capsule(style: .continuous))
         }
         .buttonStyle(.plain)
     }
@@ -261,9 +266,7 @@ struct ContentView: View {
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 10)
-        .background(.regularMaterial, in: Capsule(style: .continuous))
-        .overlay(Capsule().strokeBorder(Color.primary.opacity(0.12), lineWidth: 1))
-        .shadow(color: .black.opacity(0.14), radius: 14, y: 6)
+        .studioGlassSurface(in: Capsule(style: .continuous))
     }
 
     private var dropOverlay: some View {
@@ -281,7 +284,7 @@ struct ContentView: View {
                     .foregroundStyle(.secondary)
             }
             .padding(34)
-            .background(.ultraThickMaterial, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .studioGlassSurface(in: RoundedRectangle(cornerRadius: 20, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 20, style: .continuous)
                     .strokeBorder(Color.accentColor, style: StrokeStyle(lineWidth: 2, dash: [8, 6]))

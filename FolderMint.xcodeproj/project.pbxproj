@@ -34,6 +34,7 @@
 		A11300332B31121F268395EF /* FolderMintTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE8974ACBB2DAC5619877314 /* FolderMintTests.swift */; };
 		A4BE8B957302A9839455811C /* IconPacksView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8914EBBDBC2F62EC6C4F24A9 /* IconPacksView.swift */; };
 		A86BC06DF25848C9045654DE /* AppleIntelligenceGeneratorSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB508F9F4FE456215D87AAE1 /* AppleIntelligenceGeneratorSheet.swift */; };
+		ABFB2CDAC0F1572714CAA66B /* PackDownloadManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41FEEB4207E4D3C5D1F4D7A4 /* PackDownloadManager.swift */; };
 		B4799DB9DDCFCFFF5B617916 /* IconPack.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3BB347DBF621832E3BF2BDD /* IconPack.swift */; };
 		B4F7805EE343CB1D936A5E8A /* FolderManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2D13905FFC3D9BD66EA344A /* FolderManager.swift */; };
 		B545BCCB21EDAD83D767180D /* PermissionManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B176B23AA4307FE4FFCA005 /* PermissionManager.swift */; };
@@ -66,6 +67,7 @@
 		372B292C1DE44E9B3BC4F194 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
 		3B176B23AA4307FE4FFCA005 /* PermissionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionManager.swift; sourceTree = "<group>"; };
 		41B0A29285987BF4D6EE879D /* FolderIcon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderIcon.swift; sourceTree = "<group>"; };
+		41FEEB4207E4D3C5D1F4D7A4 /* PackDownloadManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PackDownloadManager.swift; sourceTree = "<group>"; };
 		45C2FA3978426C3C4F685BBD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		4B43FA97A163AB16675716B0 /* DomainTypes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DomainTypes.swift; sourceTree = "<group>"; };
 		4DFC4B2D15A6FBDC517B3030 /* FolderMintApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderMintApp.swift; sourceTree = "<group>"; };
@@ -263,6 +265,7 @@
 				F2D13905FFC3D9BD66EA344A /* FolderManager.swift */,
 				9D4A07434180C86E396BA235 /* IconManager.swift */,
 				F76E041CB064DE26410FE4DB /* ImageProcessor.swift */,
+				41FEEB4207E4D3C5D1F4D7A4 /* PackDownloadManager.swift */,
 				3B176B23AA4307FE4FFCA005 /* PermissionManager.swift */,
 				886B02B6D6527F2CB7C656B0 /* UpdateManager.swift */,
 			);
@@ -461,6 +464,7 @@
 				5DD00FB5363AAA8AD207A708 /* ImageProcessor.swift in Sources */,
 				71EFB95D31D9A439BE9E34DB /* MyFoldersView.swift in Sources */,
 				D24B3EBF46C9DB02FD87F524 /* OnboardingView.swift in Sources */,
+				ABFB2CDAC0F1572714CAA66B /* PackDownloadManager.swift in Sources */,
 				B545BCCB21EDAD83D767180D /* PermissionManager.swift in Sources */,
 				96DA9B2BFE06A4E049E1A6BE /* RecentlyUsedView.swift in Sources */,
 				9621FAE760AB1555634C8E0E /* SettingsView.swift in Sources */,

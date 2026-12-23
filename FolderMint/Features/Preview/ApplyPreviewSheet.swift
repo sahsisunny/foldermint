@@ -79,12 +79,12 @@ struct ApplyPreviewSheet: View {
                         appState.toggleFavorite(selectedIcon)
                     } label: {
                         Image(systemName: selectedIcon.isFavorite ? "heart.fill" : "heart")
-                            .font(.system(size: 14, weight: .semibold))
+                            .font(.system(size: 13, weight: .semibold))
                             .foregroundStyle(selectedIcon.isFavorite ? .pink : .secondary)
-                            .frame(width: 30, height: 30)
-                            .background(Circle().fill(Color.primary.opacity(0.06)))
+                            .frame(width: 20, height: 20)
                     }
-                    .buttonStyle(.plain)
+                    .studioGlassCircleButton()
+                    .tint(selectedIcon.isFavorite ? .pink : nil)
                     .help(selectedIcon.isFavorite ? "Remove from Favourites" : "Add to Favourites")
                 }
 
@@ -177,69 +177,77 @@ struct ApplyPreviewSheet: View {
                             }
                     )
                 }
-                .overlay(alignment: .topTrailing) {
-                    Button {
-                        withAnimation(.easeInOut(duration: 0.2)) {
-                            previewOnDark.toggle()
-                        }
-                    } label: {
-                        Image(systemName: previewOnDark ? "sun.max.fill" : "moon.fill")
-                            .font(.caption)
-                            .foregroundStyle(previewOnDark ? .yellow : .secondary)
-                            .padding(8)
-                            .background(.regularMaterial, in: Circle())
-                    }
-                    .buttonStyle(.plain)
-                    .padding(14)
-                    .help("Switch light/dark preview backdrop")
-                }
-                .overlay(alignment: .bottomTrailing) {
-                    HStack(spacing: 2) {
-                        Button {
-                            withAnimation(.spring(response: 0.24, dampingFraction: 0.8)) {
-                                previewZoom = max(0.5, (previewZoom - 0.2).rounded(toPlaces: 2))
-                                pinchBaseZoom = previewZoom
+                .overlay {
+                    StudioGlassContainer(spacing: 8) {
+                        VStack(alignment: .trailing) {
+                            Button {
+                                withAnimation(.easeInOut(duration: 0.2)) {
+                                    previewOnDark.toggle()
+                                }
+                            } label: {
+                                Image(systemName: previewOnDark ? "sun.max.fill" : "moon.fill")
+                                    .font(.caption)
+                                    .foregroundStyle(previewOnDark ? .yellow : .secondary)
+                                    .padding(8)
+                                    .contentShape(Circle())
                             }
-                        } label: {
-                            Image(systemName: "minus")
-                                .font(.system(size: 10, weight: .bold))
-                                .frame(width: 24, height: 24)
-                        }
-                        .buttonStyle(.plain)
-                        .disabled(previewZoom <= 0.51)
-                        .help("Zoom out")
+                            .buttonStyle(.plain)
+                            .studioGlassSurface(in: Circle(), interactive: true)
+                            .help("Switch light/dark preview backdrop")
 
-                        Button {
-                            withAnimation(.spring(response: 0.24, dampingFraction: 0.8)) {
-                                previewZoom = 1.0
-                                pinchBaseZoom = 1.0
-                            }
-                        } label: {
-                            Text("\(Int((previewZoom * 100).rounded()))%")
-                                .font(.system(size: 10.5, weight: .semibold).monospacedDigit())
-                                .frame(width: 40, height: 24)
-                        }
-                        .buttonStyle(.plain)
-                        .help("Reset zoom to 100%")
+                            Spacer()
 
-                        Button {
-                            withAnimation(.spring(response: 0.24, dampingFraction: 0.8)) {
-                                previewZoom = min(2.0, (previewZoom + 0.2).rounded(toPlaces: 2))
-                                pinchBaseZoom = previewZoom
+                            HStack(spacing: 2) {
+                                Button {
+                                    withAnimation(.spring(response: 0.24, dampingFraction: 0.8)) {
+                                        previewZoom = max(0.5, (previewZoom - 0.2).rounded(toPlaces: 2))
+                                        pinchBaseZoom = previewZoom
+                                    }
+                                } label: {
+                                    Image(systemName: "minus")
+                                        .font(.system(size: 10, weight: .bold))
+                                        .frame(width: 24, height: 24)
+                                        .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                                .disabled(previewZoom <= 0.51)
+                                .help("Zoom out")
+
+                                Button {
+                                    withAnimation(.spring(response: 0.24, dampingFraction: 0.8)) {
+                                        previewZoom = 1.0
+                                        pinchBaseZoom = 1.0
+                                    }
+                                } label: {
+                                    Text("\(Int((previewZoom * 100).rounded()))%")
+                                        .font(.system(size: 10.5, weight: .semibold).monospacedDigit())
+                                        .frame(width: 40, height: 24)
+                                        .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                                .help("Reset zoom to 100%")
+
+                                Button {
+                                    withAnimation(.spring(response: 0.24, dampingFraction: 0.8)) {
+                                        previewZoom = min(2.0, (previewZoom + 0.2).rounded(toPlaces: 2))
+                                        pinchBaseZoom = previewZoom
+                                    }
+                                } label: {
+                                    Image(systemName: "plus")
+                                        .font(.system(size: 10, weight: .bold))
+                                        .frame(width: 24, height: 24)
+                                        .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                                .disabled(previewZoom >= 1.99)
+                                .help("Zoom in")
                             }
-                        } label: {
-                            Image(systemName: "plus")
-                                .font(.system(size: 10, weight: .bold))
-                                .frame(width: 24, height: 24)
+                            .padding(.horizontal, 4)
+                            .studioGlassSurface(in: Capsule(style: .continuous), interactive: true)
                         }
-                        .buttonStyle(.plain)
-                        .disabled(previewZoom >= 1.99)
-                        .help("Zoom in")
+                        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .trailing)
+                        .padding(14)
                     }
-                    .padding(.horizontal, 4)
-                    .background(.regularMaterial, in: Capsule())
-                    .overlay(Capsule().strokeBorder(Color.primary.opacity(0.10), lineWidth: 1))
-                    .padding(14)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
 
@@ -249,58 +257,44 @@ struct ApplyPreviewSheet: View {
                         HStack(spacing: 8) {
                             // Scrollable category pills
                             ScrollViewReader { catProxy in
-                                ScrollView(.horizontal, showsIndicators: false) {
-                                    HStack(spacing: 5) {
-                                        ForEach(switcherCategories, id: \.self) { category in
-                                            Button {
-                                                withAnimation(.easeInOut(duration: 0.14)) {
-                                                    switcherCategory = category
-                                                }
-                                            } label: {
-                                                Text(category)
-                                                    .font(.system(size: 10.5, weight: .medium))
-                                                    .lineLimit(1)
-                                                    .padding(.horizontal, 9)
-                                                    .padding(.vertical, 4)
-                                                    .background(
-                                                        Capsule(style: .continuous)
-                                                            .fill(switcherCategory == category ? Color.accentColor : Color.primary.opacity(0.06))
-                                                    )
-                                                    .foregroundStyle(switcherCategory == category ? .white : .primary)
-                                            }
-                                            .buttonStyle(.plain)
-                                            .id(category)
-                                        }
-                                    }
-                                    .padding(.vertical, 1)
-                                }
+                                StudioFilterPillBar(
+                                    items: switcherCategories,
+                                    selection: $switcherCategory,
+                                    title: { $0 },
+                                    scrollable: true,
+                                    spacing: 6,
+                                    horizontalPadding: 10,
+                                    verticalPadding: 4
+                                )
                                 .onAppear {
                                     catProxy.scrollTo(switcherCategory, anchor: .center)
                                 }
                             }
 
-                            HStack(spacing: 2) {
-                                Button {
-                                    stepSelectedIcon(by: -1)
-                                } label: {
-                                    Image(systemName: "chevron.left")
-                                        .font(.system(size: 10, weight: .semibold))
-                                        .frame(width: 22, height: 20)
-                                }
-                                .buttonStyle(.bordered)
-                                .controlSize(.mini)
-                                .disabled(switcherIcons.count <= 1)
+                            StudioGlassContainer(spacing: 4) {
+                                HStack(spacing: 4) {
+                                    Button {
+                                        stepSelectedIcon(by: -1)
+                                    } label: {
+                                        Image(systemName: "chevron.left")
+                                            .font(.system(size: 10, weight: .semibold))
+                                            .frame(width: 14, height: 14)
+                                    }
+                                    .studioGlassCircleButton()
+                                    .controlSize(.small)
+                                    .disabled(switcherIcons.count <= 1)
 
-                                Button {
-                                    stepSelectedIcon(by: 1)
-                                } label: {
-                                    Image(systemName: "chevron.right")
-                                        .font(.system(size: 10, weight: .semibold))
-                                        .frame(width: 22, height: 20)
+                                    Button {
+                                        stepSelectedIcon(by: 1)
+                                    } label: {
+                                        Image(systemName: "chevron.right")
+                                            .font(.system(size: 10, weight: .semibold))
+                                            .frame(width: 14, height: 14)
+                                    }
+                                    .studioGlassCircleButton()
+                                    .controlSize(.small)
+                                    .disabled(switcherIcons.count <= 1)
                                 }
-                                .buttonStyle(.bordered)
-                                .controlSize(.mini)
-                                .disabled(switcherIcons.count <= 1)
                             }
                         }
 
@@ -378,7 +372,7 @@ struct ApplyPreviewSheet: View {
                             Button("Choose Folders…") {
                                 addFolders(appState.folderManager.pickFolders(allowMultiple: true))
                             }
-                            .buttonStyle(.bordered)
+                            .studioGlassButton()
                             .controlSize(.small)
                         }
 
@@ -392,6 +386,7 @@ struct ApplyPreviewSheet: View {
                                     }
                                 }
                             }
+                            .studioSoftScrollEdgeEffect(for: [.top, .bottom])
                             .frame(maxWidth: .infinity, maxHeight: .infinity)
                             .padding(8)
                             .background(
@@ -453,7 +448,7 @@ struct ApplyPreviewSheet: View {
             Button("Choose Folders…") {
                 addFolders(appState.folderManager.pickFolders(allowMultiple: true))
             }
-            .buttonStyle(.borderedProminent)
+            .studioGlassProminentButton()
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(
@@ -628,6 +623,7 @@ struct ApplyPreviewSheet: View {
             }
             .padding(24)
         }
+        .studioSoftScrollEdgeEffect(for: [.top, .bottom])
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .onAppear {
             animateResults = true
@@ -675,8 +671,7 @@ struct ApplyPreviewSheet: View {
                     Label("Finder", systemImage: "arrow.up.forward.app")
                         .font(.caption.weight(.medium))
                 }
-                .buttonStyle(.bordered)
-                .controlSize(.small)
+                .studioGlassButton()
                 .help("Reveal in Finder")
             }
         }
@@ -693,46 +688,93 @@ struct ApplyPreviewSheet: View {
                     statusText: "Your originals are safely backed up on this Mac.",
                     statusTint: .green
                 ) {
-                    Button("Open My Folders") {
-                        appState.selectedSection = .myFolders
-                        closeView()
-                    }
-                    .buttonStyle(.bordered)
-                    .controlSize(.large)
+                    StudioGlassContainer(spacing: 10) {
+                        HStack(spacing: 10) {
+                            Button("Open My Folders") {
+                                appState.selectedSection = .myFolders
+                                closeView()
+                            }
+                            .studioGlassButton()
+                            .controlSize(.large)
 
-                    Button("Apply to More") {
-                        animateResults = false
-                        selectedFolders = []
-                        results = nil
-                    }
-                    .buttonStyle(.bordered)
-                    .controlSize(.large)
+                            Button("Apply to More") {
+                                animateResults = false
+                                selectedFolders = []
+                                results = nil
+                            }
+                            .studioGlassButton()
+                            .controlSize(.large)
 
-                    Button("Done") {
-                        closeView()
+                            Button("Done") {
+                                closeView()
+                            }
+                            .studioGlassProminentButton()
+                            .controlSize(.large)
+                            .keyboardShortcut(.defaultAction)
+                        }
                     }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.large)
-                    .keyboardShortcut(.defaultAction)
                 }
             } else {
+                let needsPackDownload = appState.needsDownload(for: selectedIcon)
+                let targetPack = appState.pack(for: selectedIcon)
+                let dlState = targetPack.map { appState.packDownloadManager.state(for: $0) }
+                let sizeLabel = targetPack?.downloadSizeBytes.map { PackDownloadManager.formatBytes(Int64($0)) } ?? ""
+
                 StudioFooterBar(
-                    statusIcon: validFolderCount > 0 ? "folder.fill.badge.gearshape" : "hand.draw",
-                    statusText: validFolderCount > 0
-                        ? "\(validFolderCount) \(validFolderCount == 1 ? "folder" : "folders") ready — existing custom icons are backed up automatically."
-                        : "Add or drop one or more folders on the right to preview & apply.",
-                    statusTint: validFolderCount > 0 ? Color.accentColor : .secondary
+                    statusIcon: needsPackDownload
+                        ? "icloud.and.arrow.down"
+                        : (validFolderCount > 0 ? "folder.fill.badge.gearshape" : "hand.draw"),
+                    statusText: needsPackDownload
+                        ? "Previewing lightweight thumbnail — download \(selectedIcon.category)\(sizeLabel.isEmpty ? "" : " (\(sizeLabel))") from GitHub to apply full 1024×1024."
+                        : (validFolderCount > 0
+                            ? "\(validFolderCount) \(validFolderCount == 1 ? "folder" : "folders") ready — existing custom icons are backed up automatically."
+                            : "Add or drop one or more folders on the right to preview & apply."),
+                    statusTint: needsPackDownload ? .teal : (validFolderCount > 0 ? Color.accentColor : .secondary)
                 ) {
-                    Button {
-                        runApply()
-                    } label: {
-                        Text(validFolderCount > 1 ? "Apply to \(validFolderCount) Folders" : "Apply Icon")
-                            .padding(.horizontal, 6)
+                    StudioGlassContainer(spacing: 10) {
+                        HStack(spacing: 10) {
+                            if needsPackDownload, let targetPack {
+                                if case .downloading(let progress) = dlState {
+                                    HStack(spacing: 8) {
+                                        ProgressView(value: progress)
+                                            .frame(width: 120)
+                                        Text("\(Int(progress * 100))%")
+                                            .font(.caption.monospacedDigit())
+                                    }
+                                } else {
+                                    Button {
+                                        Task {
+                                            let ok = await appState.downloadPack(for: selectedIcon)
+                                            if ok && validFolderCount > 0 {
+                                                runApply()
+                                            }
+                                        }
+                                    } label: {
+                                        Label(
+                                            validFolderCount > 0
+                                                ? "Download \(targetPack.name)\(sizeLabel.isEmpty ? "" : " (\(sizeLabel))") & Apply"
+                                                : "Download \(targetPack.name)\(sizeLabel.isEmpty ? "" : " (\(sizeLabel))")",
+                                            systemImage: "icloud.and.arrow.down"
+                                        )
+                                        .padding(.horizontal, 4)
+                                    }
+                                    .studioGlassProminentButton()
+                                    .controlSize(.large)
+                                }
+                            } else {
+                                Button {
+                                    runApply()
+                                } label: {
+                                    Text(validFolderCount > 1 ? "Apply to \(validFolderCount) Folders" : "Apply Icon")
+                                        .padding(.horizontal, 6)
+                                }
+                                .studioGlassProminentButton()
+                                .controlSize(.large)
+                                .keyboardShortcut(.defaultAction)
+                                .disabled(validFolderCount == 0 || isApplying)
+                            }
+                        }
                     }
-                    .buttonStyle(.borderedProminent)
-                    .controlSize(.large)
-                    .keyboardShortcut(.defaultAction)
-                    .disabled(validFolderCount == 0 || isApplying)
                 }
             }
         }

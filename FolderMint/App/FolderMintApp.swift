@@ -61,7 +61,7 @@ struct FolderMintApp: App {
 
             CommandGroup(after: .appSettings) {
                 Button("Check for Updates…") {
-                    appState.selectedSection = .settings
+                    appState.selectedSection = .about
                     Task { await appState.updateManager.checkForUpdates() }
                 }
             }

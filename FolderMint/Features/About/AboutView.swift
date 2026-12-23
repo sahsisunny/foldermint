@@ -48,6 +48,7 @@ struct AboutView: View {
         ScrollView {
             VStack(spacing: 20) {
                 heroCard
+                updatesCard
                 statsRow
                 highlightsCard
                 systemDetailsCard
@@ -57,6 +58,7 @@ struct AboutView: View {
             .frame(maxWidth: 820)
             .frame(maxWidth: .infinity)
         }
+        .studioSoftScrollEdgeEffect(for: [.top, .bottom])
         .navigationTitle("About")
     }
 
@@ -95,22 +97,12 @@ struct AboutView: View {
                 PillBadge(text: "Native Swift · macOS 14+", symbol: "swift", tint: .orange)
             }
 
-            HStack(spacing: 10) {
-                Button {
-                    appState.selectedSection = .settings
-                    Task { await appState.updateManager.checkForUpdates() }
-                } label: {
-                    Label("Check for Updates", systemImage: "arrow.triangle.2.circlepath")
-                }
-                .buttonStyle(.borderedProminent)
-
-                Button {
-                    appState.showOnboarding = true
-                } label: {
-                    Label("Welcome Guide", systemImage: "hand.wave")
-                }
-                .buttonStyle(.bordered)
+            Button {
+                appState.showOnboarding = true
+            } label: {
+                Label("Welcome Guide", systemImage: "hand.wave")
             }
+            .studioGlassButton()
             .padding(.top, 4)
         }
         .padding(.vertical, 28)
@@ -130,6 +122,123 @@ struct AboutView: View {
             RoundedRectangle(cornerRadius: 22, style: .continuous)
                 .strokeBorder(Color.accentColor.opacity(0.18), lineWidth: 1)
         )
+    }
+
+    private var updatesCard: some View {
+        StudioSectionCard(title: "Software Updates") {
+            VStack(alignment: .leading, spacing: 12) {
+                HStack(alignment: .center, spacing: 14) {
+                    Image(systemName: "arrow.triangle.2.circlepath")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(.blue)
+                        .frame(width: 32, height: 32)
+                        .background(
+                            RoundedRectangle(cornerRadius: 8, style: .continuous)
+                                .fill(Color.blue.opacity(0.14))
+                        )
+
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Version \(AppConfig.versionString) (Build \(AppConfig.buildString))")
+                            .font(.callout.weight(.medium))
+                        Text(updateStatusSubtitle)
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+
+                    Spacer(minLength: 16)
+
+                    HStack(spacing: 10) {
+                        if let badge = updateBadge {
+                            PillBadge(text: badge.text, symbol: badge.symbol, tint: badge.tint)
+                        }
+
+                        Button {
+                            Task { await appState.updateManager.checkForUpdates() }
+                        } label: {
+                            if appState.updateManager.isChecking {
+                                HStack(spacing: 6) {
+                                    ProgressView()
+                                        .controlSize(.small)
+                                    Text("Checking…")
+                                }
+                            } else {
+                                Text("Check for Updates")
+                            }
+                        }
+                        .studioGlassButton()
+                        .disabled(appState.updateManager.isChecking)
+                    }
+                }
+                .padding(.vertical, 2)
+
+                if case .updateAvailable(let version, let notes, let url) = appState.updateManager.lastResult?.state {
+                    HStack(alignment: .top, spacing: 12) {
+                        Image(systemName: "sparkles")
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(Color.accentColor)
+                            .padding(.top, 1)
+
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("What’s new in v\(version)")
+                                .font(.caption.weight(.semibold))
+                            Text(notes)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+
+                        Spacer(minLength: 12)
+
+                        Link(destination: url) {
+                            Label("Download Update", systemImage: "arrow.down.circle.fill")
+                                .font(.caption.weight(.semibold))
+                        }
+                        .studioGlassProminentButton()
+                    }
+                    .padding(12)
+                    .background(
+                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                            .fill(Color.accentColor.opacity(0.08))
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                            .strokeBorder(Color.accentColor.opacity(0.22), lineWidth: 1)
+                    )
+                }
+            }
+        }
+    }
+
+    private var updateStatusSubtitle: String {
+        guard let result = appState.updateManager.lastResult else {
+            return "Check for newer signed releases."
+        }
+        let checkedTime = result.checkedAt.formatted(date: .omitted, time: .shortened)
+        switch result.state {
+        case .upToDate(let version):
+            return "You’re running the latest version (v\(version)). Checked at \(checkedTime)."
+        case .updateAvailable(let version, _, _):
+            return "Version \(version) is ready to download. Checked at \(checkedTime)."
+        case .notConfigured:
+            return "Update feed isn’t configured in this build yet."
+        case .failed(let message):
+            return message
+        }
+    }
+
+    private var updateBadge: (text: String, symbol: String, tint: Color)? {
+        guard let result = appState.updateManager.lastResult else { return nil }
+        switch result.state {
+        case .upToDate:
+            return ("Up to date", "checkmark.circle.fill", .green)
+        case .updateAvailable(let version, _, _):
+            return ("v\(version)", "arrow.down.circle.fill", .accentColor)
+        case .notConfigured:
+            return ("Local build", "wrench.and.screwdriver.fill", .secondary)
+        case .failed:
+            return ("Error", "exclamationmark.triangle.fill", .orange)
+        }
     }
 
     private var statsRow: some View {
@@ -251,8 +360,7 @@ struct AboutView: View {
                     Button("Reveal") {
                         NSWorkspace.shared.activateFileViewerSelecting([appState.repository.storagePaths.rootURL])
                     }
-                    .buttonStyle(.bordered)
-                    .controlSize(.mini)
+                    .studioGlassButton()
                 }
             }
         }
@@ -272,34 +380,66 @@ struct AboutView: View {
 
     private var privacyAndCreditsCard: some View {
         StudioSectionCard(title: "Privacy & Credits") {
-            VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 12) {
                 Text(AppConfig.privacySummary)
                     .font(.caption)
                     .foregroundStyle(.secondary)
 
                 Divider()
 
-                HStack {
+                HStack(alignment: .center, spacing: 12) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Created by Sunny · © 2026 \(AppConfig.appName)")
+                        Text("Created by \(AppConfig.developerName) · © 2026 \(AppConfig.appName)")
                             .font(.callout.weight(.medium))
                         Text("Built with Swift, SwiftUI, AppKit, SwiftData, Core Graphics, and ImagePlayground.")
                             .font(.caption2)
                             .foregroundStyle(.secondary)
                     }
-                    Spacer()
+                    Spacer(minLength: 12)
                     Link(destination: AppConfig.websiteURL) {
                         Label(AppConfig.websiteDisplayLabel, systemImage: "globe")
                             .font(.caption.weight(.medium))
                     }
-                    .buttonStyle(.bordered)
-                    .controlSize(.small)
+                    .studioGlassButton()
+                }
+
+                StudioGlassContainer(spacing: 8) {
+                    HStack(spacing: 8) {
+                        Link(destination: AppConfig.developerWebsiteURL) {
+                            Label(AppConfig.developerWebsiteDisplayLabel, systemImage: "person.crop.circle")
+                                .font(.caption.weight(.medium))
+                        }
+                        .studioGlassButton()
+
+                        Link(destination: AppConfig.developerGitHubURL) {
+                            Label("GitHub", systemImage: "chevron.left.forwardslash.chevron.right")
+                                .font(.caption.weight(.medium))
+                        }
+                        .studioGlassButton()
+
+                        Link(destination: AppConfig.developerTwitterURL) {
+                            Label("X / Twitter", systemImage: "at")
+                                .font(.caption.weight(.medium))
+                        }
+                        .studioGlassButton()
+
+                        Link(destination: AppConfig.developerEmailURL) {
+                            Label("Email", systemImage: "envelope")
+                                .font(.caption.weight(.medium))
+                        }
+                        .studioGlassButton()
+
+                        Spacer(minLength: 0)
+                    }
                 }
 
                 HStack(spacing: 14) {
                     Link("Download", destination: AppConfig.downloadPageURL)
                     Link("Changelog", destination: AppConfig.changelogURL)
                     Link("Support", destination: AppConfig.supportURL)
+                    if let repoURL = AppConfig.repositoryURL {
+                        Link("Source Code", destination: repoURL)
+                    }
                     Link("Privacy Policy", destination: AppConfig.privacyPolicyURL)
                     Link("Terms of Use", destination: AppConfig.termsURL)
                     Spacer()

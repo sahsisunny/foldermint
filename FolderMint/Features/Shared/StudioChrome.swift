@@ -18,11 +18,9 @@ struct StudioPageHeader<Trailing: View>: View {
                 Button(action: onBack) {
                     Image(systemName: "chevron.left")
                         .font(.system(size: 13, weight: .semibold))
-                        .frame(width: 30, height: 30)
-                        .background(Circle().fill(Color.primary.opacity(0.06)))
-                        .overlay(Circle().strokeBorder(Color.primary.opacity(0.10), lineWidth: 1))
+                        .frame(width: 18, height: 18)
                 }
-                .buttonStyle(.plain)
+                .studioGlassCircleButton()
                 .help("Back")
                 .keyboardShortcut(.cancelAction)
             }
@@ -149,68 +147,119 @@ struct StudioStepperBar: View {
     let currentStep: Int
     var onSelectStep: ((Int) -> Void)? = nil
 
+    @Namespace private var glassNamespace
+
+    private var usesGlassActivePill: Bool {
+        #if compiler(>=6.2)
+        if #available(macOS 26.0, *) {
+            return true
+        }
+        return false
+        #else
+        return false
+        #endif
+    }
+
     var body: some View {
-        HStack(spacing: 10) {
-            ForEach(Array(steps.enumerated()), id: \.element.id) { index, step in
-                let isDone = step.id < currentStep
-                let isActive = step.id == currentStep
-                let canTap = isDone && onSelectStep != nil
+        StudioGlassContainer(spacing: 8) {
+            HStack(spacing: 10) {
+                ForEach(Array(steps.enumerated()), id: \.element.id) { index, step in
+                    let isDone = step.id < currentStep
+                    let isActive = step.id == currentStep
+                    let canTap = isDone && onSelectStep != nil
 
-                Button {
-                    if canTap {
-                        onSelectStep?(step.id)
-                    }
-                } label: {
-                    HStack(spacing: 8) {
-                        ZStack {
-                            Circle()
-                                .fill(
-                                    isDone
-                                        ? Color.green
-                                        : (isActive ? Color.accentColor : Color.primary.opacity(0.09))
-                                )
-                                .frame(width: 24, height: 24)
-                            if isDone {
-                                Image(systemName: "checkmark")
-                                    .font(.system(size: 10, weight: .bold))
-                                    .foregroundStyle(.white)
-                            } else {
-                                Text("\(step.id)")
-                                    .font(.system(size: 11, weight: .bold))
-                                    .foregroundStyle(isActive ? .white : .secondary)
-                            }
+                    Button {
+                        if canTap {
+                            onSelectStep?(step.id)
                         }
+                    } label: {
+                        HStack(spacing: 8) {
+                            ZStack {
+                                Circle()
+                                    .fill(
+                                        isDone
+                                            ? Color.green
+                                            : (isActive
+                                                ? (usesGlassActivePill ? Color.white.opacity(0.26) : Color.accentColor)
+                                                : Color.primary.opacity(0.09))
+                                    )
+                                    .frame(width: 24, height: 24)
+                                if isDone {
+                                    Image(systemName: "checkmark")
+                                        .font(.system(size: 10, weight: .bold))
+                                        .foregroundStyle(.white)
+                                } else {
+                                    Text("\(step.id)")
+                                        .font(.system(size: 11, weight: .bold))
+                                        .foregroundStyle(isActive ? .white : .secondary)
+                                }
+                            }
 
-                        Text(step.title)
-                            .font(.caption.weight(isActive ? .semibold : .medium))
-                            .foregroundStyle(isActive ? .primary : (isDone ? .primary : .secondary))
+                            Text(step.title)
+                                .font(.caption.weight(isActive ? .semibold : .medium))
+                                .foregroundStyle(
+                                    isActive
+                                        ? (usesGlassActivePill ? .white : .primary)
+                                        : (isDone ? .primary : .secondary)
+                                )
+                        }
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 5)
+                        .modifier(StepperActivePillChrome(isActive: isActive, id: step.id, namespace: glassNamespace))
                     }
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 5)
-                    .background(
-                        Capsule(style: .continuous)
-                            .fill(isActive ? Color.accentColor.opacity(0.14) : Color.clear)
-                    )
-                    .overlay(
-                        Capsule(style: .continuous)
-                            .strokeBorder(isActive ? Color.accentColor.opacity(0.35) : Color.clear, lineWidth: 1)
-                    )
-                }
-                .buttonStyle(.plain)
-                .disabled(!canTap)
+                    .buttonStyle(.plain)
+                    .disabled(!canTap)
 
-                if index < steps.count - 1 {
-                    Rectangle()
-                        .fill(isDone ? Color.green.opacity(0.5) : Color.primary.opacity(0.12))
-                        .frame(width: 34, height: 2)
-                        .clipShape(Capsule())
+                    if index < steps.count - 1 {
+                        Rectangle()
+                            .fill(isDone ? Color.green.opacity(0.5) : Color.primary.opacity(0.12))
+                            .frame(width: 34, height: 2)
+                            .clipShape(Capsule())
+                    }
                 }
             }
         }
         .padding(.horizontal, 24)
         .padding(.vertical, 10)
         .frame(maxWidth: .infinity, alignment: .center)
-        .background(Color.primary.opacity(0.02))
+        .background(Color.clear)
+    }
+}
+
+private struct StepperActivePillChrome: ViewModifier {
+    let isActive: Bool
+    let id: Int
+    let namespace: Namespace.ID
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if isActive {
+            #if compiler(>=6.2)
+            if #available(macOS 26.0, *) {
+                content
+                    .studioGlassSurface(in: Capsule(style: .continuous), interactive: false, tint: .accentColor)
+                    .studioGlassID(id, in: namespace)
+            } else {
+                fallbackActivePill(content)
+            }
+            #else
+            fallbackActivePill(content)
+            #endif
+        } else {
+            content
+        }
+    }
+
+    private func fallbackActivePill(_ content: Content) -> some View {
+        content
+            .background(
+                Capsule(style: .continuous)
+                    .fill(Color.accentColor.opacity(0.14))
+            )
+            .overlay(
+                Capsule(style: .continuous)
+                    .strokeBorder(Color.accentColor.opacity(0.35), lineWidth: 1)
+            )
     }
 }
 
@@ -233,10 +282,12 @@ struct StudioFooterBar<Actions: View>: View {
                     .lineLimit(1)
             }
             Spacer()
-            actions()
+            StudioGlassContainer(spacing: 10) {
+                actions()
+            }
         }
         .padding(.horizontal, 24)
         .padding(.vertical, 14)
-        .background(.background)
+        .background(.bar)
     }
 }

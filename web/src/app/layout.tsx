@@ -134,6 +134,7 @@ export default function RootLayout({
                 Built for macOS 14+ · © 2026{" "}
                 <a
                   href={SITE_CONFIG.authorUrl}
+                  target="_blank"
                   rel="noopener noreferrer"
                   style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}
                 >
@@ -164,7 +165,7 @@ export default function RootLayout({
                   <Link href="/terms">Terms of Use</Link>
                 </li>
                 <li>
-                  <a href={SITE_CONFIG.githubUrl} rel="noopener noreferrer">
+                  <a href={SITE_CONFIG.githubUrl} target="_blank" rel="noopener noreferrer">
                     GitHub
                   </a>
                 </li>

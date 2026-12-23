@@ -128,7 +128,7 @@ export default function TermsPage() {
           For questions about these terms or {SITE_CONFIG.name}, visit{" "}
           <Link href="/support">Support</Link>, read the{" "}
           <Link href="/privacy">Privacy Policy</Link>, or reach out via{" "}
-          <a href={SITE_CONFIG.githubUrl} rel="noopener noreferrer">
+          <a href={SITE_CONFIG.githubUrl} target="_blank" rel="noopener noreferrer">
             GitHub
           </a>
           .

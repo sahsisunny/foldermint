@@ -152,7 +152,7 @@ export default function PrivacyPage() {
           update the effective date on this page and note it in the{" "}
           <Link href="/changelog">Changelog</Link>. Questions? Visit our{" "}
           <Link href="/support">Support page</Link> or open an issue on{" "}
-          <a href={SITE_CONFIG.githubUrl} rel="noopener noreferrer">
+          <a href={SITE_CONFIG.githubUrl} target="_blank" rel="noopener noreferrer">
             GitHub
           </a>
           .

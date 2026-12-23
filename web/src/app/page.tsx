@@ -174,6 +174,7 @@ export default function HomePage() {
           Universal binary (Apple Silicon &amp; Intel) · Native Liquid Glass on macOS 26+ · MIT License · By{" "}
           <a
             href={SITE_CONFIG.authorUrl}
+            target="_blank"
             rel="noopener noreferrer"
             style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}
           >

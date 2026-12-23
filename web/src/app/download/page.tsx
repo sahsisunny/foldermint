@@ -141,6 +141,7 @@ export default function DownloadPage() {
           <a
             href={SITE_CONFIG.githubUrl}
             className="btn btn-secondary"
+            target="_blank"
             rel="noopener noreferrer"
           >
             Source on GitHub

@@ -115,7 +115,7 @@ export default function SupportPage() {
           Open {SITE_CONFIG.name}, go to <strong>About → Copy Info</strong> to grab
           your app version, macOS version, and architecture (no folder names or paths
           are included), then submit a report on{" "}
-          <a href={`${SITE_CONFIG.githubUrl}/issues`} rel="noopener noreferrer">
+          <a href={`${SITE_CONFIG.githubUrl}/issues`} target="_blank" rel="noopener noreferrer">
             GitHub Issues
           </a>
           .

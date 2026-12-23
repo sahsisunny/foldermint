@@ -756,23 +756,35 @@ private final class NativeImagePlaygroundPresenter: NSObject, ImagePlaygroundVie
             controller.sourceImage = image
         }
 
+        #if compiler(>=6.2)
         controller.allowedGenerationStyles = [
             .illustration,
             .animation,
             .sketch,
             .emoji,
         ]
+        #else
+        controller.allowedGenerationStyles = [
+            .illustration,
+            .animation,
+            .sketch,
+        ]
+        #endif
         controller.selectedGenerationStyle = mapStyle(styleChoice)
 
+        #if compiler(>=6.2)
         if #available(macOS 26.4, *) {
             var options = ImagePlaygroundOptions()
             options.personalization = .disabled
             options.creationVariety = .low
+            #if compiler(>=6.4)
             if #available(macOS 27.0, *) {
                 options.sizeSpecification = .closest(to: CGSize(width: 1024, height: 1024))
             }
+            #endif
             controller.options = options
         }
+        #endif
 
         self.hostViewController = host
         self.activeController = controller
@@ -785,7 +797,12 @@ private final class NativeImagePlaygroundPresenter: NSObject, ImagePlaygroundVie
         case .illustration: return .illustration
         case .animation: return .animation
         case .sketch: return .sketch
-        case .emoji: return .emoji
+        case .emoji:
+            #if compiler(>=6.2)
+            return .emoji
+            #else
+            return .illustration
+            #endif
         }
     }
 

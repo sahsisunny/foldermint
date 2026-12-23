@@ -113,6 +113,37 @@ struct CustomIconCreatorSheet: View {
     }
 
     var body: some View {
+        let base = studioLayout
+            .modifier(OptionalSheetFrame(isEmbedded: isEmbedded, width: 860, height: 648))
+            .navigationTitle(existingIconToEdit == nil ? "Custom Icon Studio" : "Edit Custom Icon")
+            .onAppear {
+                if !didInitBackdrop {
+                    backdrop = colorScheme == .dark ? .dark : .light
+                    didInitBackdrop = true
+                }
+                if let sourceImageURL {
+                    loadSourceImage(from: sourceImageURL)
+                }
+                refreshPreview()
+            }
+            .onChange(of: spec.kind) { _, newKind in
+                if existingIconToEdit == nil && iconName.hasPrefix("My ") && iconName.hasSuffix(" Folder") {
+                    iconName = "My \(newKind.title) Folder"
+                }
+                if newKind == .image, sourceCGImage == nil, let url = sourceImageURL {
+                    loadSourceImage(from: url)
+                }
+                spec.resetTransform()
+                dragBaseX = 0
+                dragBaseY = 0
+                refreshPreview()
+            }
+        let withStyle = applyStyleObservers(to: base)
+        let withContent = applyContentObservers(to: withStyle)
+        return applyColorObservers(to: withContent)
+    }
+
+    private var studioLayout: some View {
         VStack(spacing: 0) {
             if !hideHeader {
                 header
@@ -130,54 +161,42 @@ struct CustomIconCreatorSheet: View {
             Divider()
             footer
         }
-        .modifier(OptionalSheetFrame(isEmbedded: isEmbedded, width: 860, height: 648))
-        .navigationTitle(existingIconToEdit == nil ? "Custom Icon Studio" : "Edit Custom Icon")
-        .onAppear {
-            if !didInitBackdrop {
-                backdrop = colorScheme == .dark ? .dark : .light
-                didInitBackdrop = true
+    }
+
+    private func applyStyleObservers<V: View>(to view: V) -> some View {
+        view
+            .onChange(of: spec.texture) { _, _ in refreshPreview() }
+            .onChange(of: spec.useGradient) { _, _ in refreshPreview() }
+            .onChange(of: spec.showPaperTab) { _, _ in refreshPreview() }
+            .onChange(of: spec.showShadow) { _, _ in refreshPreview() }
+            .onChange(of: spec.showMedallion) { _, _ in refreshPreview() }
+            .onChange(of: spec.showVignette) { _, _ in refreshPreview() }
+    }
+
+    private func applyContentObservers<V: View>(to view: V) -> some View {
+        view
+            .onChange(of: spec.symbolName) { _, _ in refreshPreview() }
+            .onChange(of: spec.emojiText) { _, _ in refreshPreview() }
+            .onChange(of: spec.monogramText) { _, _ in refreshPreview() }
+            .onChange(of: spec.monogramFont) { _, _ in refreshPreview() }
+            .onChange(of: spec.scale) { _, _ in refreshPreview() }
+            .onChange(of: spec.rotationDegrees) { _, _ in refreshPreview() }
+            .onChange(of: spec.imageMode) { _, _ in refreshPreview() }
+            .onChange(of: spec.cornerRadiusRatio) { _, _ in refreshPreview() }
+            .onChange(of: spec.badgeScale) { _, _ in refreshPreview() }
+    }
+
+    private func applyColorObservers<V: View>(to view: V) -> some View {
+        view
+            .onChange(of: primaryColor) { _, val in
+                if let h = hexFromColor(val) { spec.primaryColorHex = h; refreshPreview() }
             }
-            if let sourceImageURL {
-                loadSourceImage(from: sourceImageURL)
+            .onChange(of: secondaryColor) { _, val in
+                if let h = hexFromColor(val) { spec.secondaryColorHex = h; refreshPreview() }
             }
-            refreshPreview()
-        }
-        .onChange(of: spec.kind) { _, newKind in
-            if existingIconToEdit == nil && iconName.hasPrefix("My ") && iconName.hasSuffix(" Folder") {
-                iconName = "My \(newKind.title) Folder"
+            .onChange(of: accentColor) { _, val in
+                if let h = hexFromColor(val) { spec.accentColorHex = h; refreshPreview() }
             }
-            if newKind == .image, sourceCGImage == nil, let url = sourceImageURL {
-                loadSourceImage(from: url)
-            }
-            spec.resetTransform()
-            dragBaseX = 0
-            dragBaseY = 0
-            refreshPreview()
-        }
-        .onChange(of: spec.texture) { _, _ in refreshPreview() }
-        .onChange(of: spec.useGradient) { _, _ in refreshPreview() }
-        .onChange(of: spec.showPaperTab) { _, _ in refreshPreview() }
-        .onChange(of: spec.showShadow) { _, _ in refreshPreview() }
-        .onChange(of: spec.showMedallion) { _, _ in refreshPreview() }
-        .onChange(of: spec.showVignette) { _, _ in refreshPreview() }
-        .onChange(of: spec.symbolName) { _, _ in refreshPreview() }
-        .onChange(of: spec.emojiText) { _, _ in refreshPreview() }
-        .onChange(of: spec.monogramText) { _, _ in refreshPreview() }
-        .onChange(of: spec.monogramFont) { _, _ in refreshPreview() }
-        .onChange(of: spec.scale) { _, _ in refreshPreview() }
-        .onChange(of: spec.rotationDegrees) { _, _ in refreshPreview() }
-        .onChange(of: spec.imageMode) { _, _ in refreshPreview() }
-        .onChange(of: spec.cornerRadiusRatio) { _, _ in refreshPreview() }
-        .onChange(of: spec.badgeScale) { _, _ in refreshPreview() }
-        .onChange(of: primaryColor) { _, val in
-            if let h = hexFromColor(val) { spec.primaryColorHex = h; refreshPreview() }
-        }
-        .onChange(of: secondaryColor) { _, val in
-            if let h = hexFromColor(val) { spec.secondaryColorHex = h; refreshPreview() }
-        }
-        .onChange(of: accentColor) { _, val in
-            if let h = hexFromColor(val) { spec.accentColorHex = h; refreshPreview() }
-        }
     }
 
     private var header: some View {

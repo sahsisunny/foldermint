@@ -10,7 +10,6 @@ struct FolderMintApp: App {
     init() {
         let schema = Schema([FolderIcon.self, FolderItem.self, IconPack.self])
         let storagePaths = StoragePaths.defaultApplicationSupport()
-        StoragePaths.migrateLegacyFolderStudioStoreIfNeeded(to: storagePaths)
         try? storagePaths.ensureDirectoriesExist()
 
         let storeURL = storagePaths.rootURL.appendingPathComponent("FolderMint.store")

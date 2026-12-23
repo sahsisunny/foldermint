@@ -84,7 +84,6 @@ Open `FolderMint.xcodeproj` in Xcode and press **Run** (`⌘R`).
 - **Privacy Manifest**: Included at `FolderMint/Resources/PrivacyInfo.xcprivacy` (declares `UserDefaults` and file timestamp API usage; zero tracking or collected data).
 - **In-app Updates**: Configured to check `https://foldermint.sunnysahsi.com/update-manifest.json` (served directly by the Next.js site in `web/`). You can also switch `AppConfig.updateFeedURL` in `FolderMint/Utilities/AppConfig.swift` to a GitHub Release asset URL if preferred.
 - **Website & Utility Pages**: Hosted at `https://foldermint.sunnysahsi.com` (`/download`, `/packs`, `/changelog`, `/support`, `/privacy`, `/terms`).
-- **Legacy Migration**: Upgrading from pre-rebrand `Folder Studio` builds automatically copies existing tracked folders, backups, and custom icons from `~/Library/Application Support/Folder Studio/` into `~/Library/Application Support/FolderMint/`.
 - **Creating a Release**: See [docs/RELEASE.md](docs/RELEASE.md).
 
 ## Contributing & Security

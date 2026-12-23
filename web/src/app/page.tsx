@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CustomIconStudioDemo } from "@/components/CustomIconStudioDemo";
+import { MacOSFolderMintDemo } from "@/components/macos/MacOSFolderMintDemo";
 import { HeroIconFan } from "@/components/HeroIconFan";
 import { getCatalog, getFeaturedPacks, getHeroFanIcons } from "@/lib/catalog";
 import { FAQ_ITEMS, SITE_CONFIG } from "@/lib/site";
@@ -215,18 +215,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Live Custom Icon Studio Showcase */}
+      {/* Interactive macOS Desktop + FolderMint App */}
       <section id="studio" className="section container" aria-labelledby="studio-heading">
         <div className="section-head section-head-center">
           <p className="eyebrow">
-            <span aria-hidden="true">✦</span>
-            Custom Icon Studio
+            <span aria-hidden="true">◆</span>
+            Interactive macOS Preview
           </p>
-          <h2 id="studio-heading">Generate your own custom icon</h2>
-          <p>Symbol · Emoji · Monogram · Texture · AI</p>
+          <h2 id="studio-heading">Try FolderMint right here</h2>
+          <p>Real icons · Custom Studio · AI Generate · Live Desktop</p>
         </div>
 
-        <CustomIconStudioDemo />
+        <MacOSFolderMintDemo packs={catalog.packs} />
       </section>
 
       {/* Bento Features */}

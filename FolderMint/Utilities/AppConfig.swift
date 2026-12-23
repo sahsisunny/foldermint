@@ -4,7 +4,6 @@ enum AppConfig {
     static let appName = "FolderMint"
     static let tagline = "Make every folder yours."
     static let supportFolderName = "FolderMint"
-    static let legacySupportFolderName = "Folder Studio"
 
     static var versionString: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.0.0"
@@ -58,29 +57,6 @@ struct StoragePaths: Sendable {
         let appSupport = fm.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? fm.homeDirectoryForCurrentUser.appendingPathComponent("Library/Application Support", isDirectory: true)
         return StoragePaths(rootURL: appSupport.appendingPathComponent(AppConfig.supportFolderName, isDirectory: true))
-    }
-
-    /// One-time non-destructive migration from pre-rebrand `Folder Studio` data into `FolderMint`.
-    static func migrateLegacyFolderStudioStoreIfNeeded(to destination: StoragePaths) {
-        let fm = FileManager.default
-        guard !fm.fileExists(atPath: destination.rootURL.path) else { return }
-        let legacyRoot = destination.rootURL
-            .deletingLastPathComponent()
-            .appendingPathComponent(AppConfig.legacySupportFolderName, isDirectory: true)
-        guard fm.fileExists(atPath: legacyRoot.path) else { return }
-
-        do {
-            try fm.copyItem(at: legacyRoot, to: destination.rootURL)
-            for suffix in ["", "-shm", "-wal"] {
-                let oldStore = destination.rootURL.appendingPathComponent("FolderStudio.store\(suffix)")
-                let newStore = destination.rootURL.appendingPathComponent("FolderMint.store\(suffix)")
-                if fm.fileExists(atPath: oldStore.path) && !fm.fileExists(atPath: newStore.path) {
-                    try fm.moveItem(at: oldStore, to: newStore)
-                }
-            }
-        } catch {
-            // Never block launch if legacy data copy fails; original folder remains untouched.
-        }
     }
 
     func ensureDirectoriesExist() throws {

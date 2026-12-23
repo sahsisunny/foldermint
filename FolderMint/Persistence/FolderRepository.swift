@@ -225,7 +225,7 @@ final class FolderRepository {
         let existing = fetchFolderItems().first { $0.folderPath == path }
 
         if let existing {
-            // Preserve the original pre-Folder-Studio backup state on re-apply.
+            // Preserve the original pre-FolderMint backup state on re-apply.
             if let newBackupURL {
                 try? FileManager.default.removeItem(at: newBackupURL)
             }

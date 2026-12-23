@@ -80,7 +80,7 @@ enum CustomIconKind: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .symbol: return "SF Symbol emblem"
         case .emoji: return "Any emoji badge"
-        case .monogram: return "Text label (1–4 chars)"
+        case .monogram: return "Text label (1–5 chars)"
         case .color: return "Solid or gradient shell"
         case .image: return "PNG, JPEG, or HEIC"
         }

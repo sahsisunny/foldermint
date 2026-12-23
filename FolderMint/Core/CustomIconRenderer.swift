@@ -301,8 +301,8 @@ enum CustomIconRenderer {
                 drawMedallion(ctx, radius: r)
             }
             let raw = spec.monogramText.trimmingCharacters(in: .whitespacesAndNewlines)
-            let label = raw.isEmpty ? "FS" : String(raw.prefix(4))
-            let baseSize: CGFloat = label.count <= 2 ? 190 : (label.count == 3 ? 138 : 112)
+            let label = raw.isEmpty ? "FS" : String(raw.prefix(5))
+            let baseSize: CGFloat = label.count <= 2 ? 190 : (label.count == 3 ? 138 : (label.count == 4 ? 112 : 92))
             let nsFont: NSFont = {
                 let size = baseSize * spec.scale
                 switch spec.monogramFont {

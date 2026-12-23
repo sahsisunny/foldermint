@@ -589,15 +589,15 @@ struct CustomIconCreatorSheet: View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Label (1–4 chars)")
+                    Text("Label (1–5 chars)")
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
                     TextField("APP", text: $spec.monogramText)
                         .textFieldStyle(.roundedBorder)
                         .frame(width: 110)
                         .onChange(of: spec.monogramText) { _, newValue in
-                            if newValue.count > 4 {
-                                spec.monogramText = String(newValue.prefix(4))
+                            if newValue.count > 5 {
+                                spec.monogramText = String(newValue.prefix(5))
                             }
                         }
                 }

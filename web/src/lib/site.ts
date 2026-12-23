@@ -91,12 +91,12 @@ export const CHANGELOG_ENTRIES = [
   {
     version: "1.0.0",
     date: "2026-12-23",
-    summary: "First public open-source release of FolderMint for macOS 14+.",
+    summary: "Open-source release of FolderMint for macOS 14+.",
     sections: [
       {
         title: "Added",
         items: [
-          "Rebranded to FolderMint (com.foldermint.app) with a new macOS Light Mint Glass squircle app icon and matching emerald/teal accent palette.",
+          "Native macOS app (com.foldermint.app) with a macOS Light Mint Glass squircle app icon and matching emerald/teal accent palette.",
           "Modern native macOS 26+ Liquid Glass capsule buttons, filter bars, floating preview HUDs, and soft scroll edge effects with macOS 14–25 fallbacks.",
           "Two universal DMG editions: Slim Edition (11 MB, Minimal pack bundled with SHA-256-verified on-demand downloads) and Full Offline Edition (128 MB, all 28 packs / 320 icons pre-bundled).",
           "28 curated icon packs containing 320 unique 1024×1024 transparent icons checked for both Light and Dark desktops.",
@@ -106,13 +106,8 @@ export const CHANGELOG_ENTRIES = [
           "My Folders with macOS security-scoped bookmark tracking for moved/renamed folders, per-folder restore, and Restore All.",
           "Settings view with visual Theme preview cards, local storage sizing, developer links (sunnysahsi.com), and guarded history clearing.",
           "About page with live library stats, HTTPS update checker, system diagnostics, copy/reveal utilities, developer links, and direct links to docs, privacy, terms, and support.",
-          "Apple privacy manifest (PrivacyInfo.xcprivacy) declaring zero tracking and zero collected data, plus non-destructive legacy Folder Studio data migration.",
-        ],
-      },
-      {
-        title: "Changed",
-        items: [
-          "Removed all licensing gates, key activation, Free/Pro badges, and analytics/crash-report toggles — every icon pack and feature is free and local-only.",
+          "Apple privacy manifest (PrivacyInfo.xcprivacy) declaring zero tracking and zero collected data.",
+          "100% free, open-source (MIT), and local-only — every icon pack and feature is included with no accounts, licence keys, analytics, or crash reporting.",
         ],
       },
     ],

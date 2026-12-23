@@ -364,7 +364,7 @@ final class FolderMintTests: XCTestCase {
             spec.kind = kind
             spec.texture = tex
             spec.emojiText = "🚀"
-            spec.monogramText = "DEV"
+            spec.monogramText = "MEDIA"
             let saved = try CustomIconRenderer.saveCustomFolderPNG(
                 spec: spec,
                 outputDirectory: outDir,

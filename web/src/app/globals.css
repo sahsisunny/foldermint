@@ -3923,6 +3923,12 @@
     text-align: start;
   }
 
+  @media (max-width: 780px) {
+    .hero-macos-wrap {
+      display: none;
+    }
+  }
+
   /* Dual-row Seamless Infinite Icon Marquee */
   .marquee-section {
     display: grid;

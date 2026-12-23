@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import Link from "next/link";
+import { CursorSpotlight } from "@/components/CursorSpotlight";
+import { ScrollRevealObserver } from "@/components/ScrollRevealObserver";
+import { SiteHeader } from "@/components/SiteHeader";
 import { SITE_CONFIG } from "@/lib/site";
 import "./globals.css";
 
@@ -89,88 +92,87 @@ export default function RootLayout({
           Skip to main content
         </a>
 
-        <header className="site-header">
-          <div className="container header-inner">
-            <Link href="/" className="brand">
-              <img
-                src="/images/foldermint-icon.webp"
-                alt=""
-                width={32}
-                height={32}
-              />
-              <span>{SITE_CONFIG.name}</span>
-            </Link>
+        <div className="announce-bar" role="region" aria-label="Release announcement">
+          <a href="/#download" className="announce-link">
+            <span className="announce-dot" aria-hidden="true" />
+            <span>
+              <strong>Free &amp; MIT Open Source</strong> · v{SITE_CONFIG.version} · 320 icons · Zero subscriptions
+            </span>
+            <span className="announce-cta" aria-hidden="true">Download →</span>
+          </a>
+        </div>
 
-            <nav className="site-nav" aria-label="Primary navigation">
-              <ul>
-                <li>
-                  <Link href="/#features">Features</Link>
-                </li>
-                <li>
-                  <Link href="/packs">Icon Packs</Link>
-                </li>
-                <li>
-                  <Link href="/support">Support</Link>
-                </li>
-                <li>
-                  <Link href="/changelog">Changelog</Link>
-                </li>
-              </ul>
-            </nav>
-
-            <Link href="/download" className="btn btn-primary btn-sm">
-              Download Free
-            </Link>
-          </div>
-        </header>
+        <SiteHeader siteName={SITE_CONFIG.name} />
 
         <main id="main-content">{children}</main>
+        <ScrollRevealObserver />
+        <CursorSpotlight />
 
         <footer className="site-footer">
-          <div className="container footer-inner">
-            <div>
-              <strong>{SITE_CONFIG.name}</strong> — {SITE_CONFIG.tagline}
-              <div>
-                Built for macOS 14+ · © 2026{" "}
-                <a
-                  href={SITE_CONFIG.authorUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{ textDecoration: "underline", textUnderlineOffset: "3px" }}
-                >
-                  {SITE_CONFIG.author}
-                </a>{" "}
-                · {SITE_CONFIG.license} License
+          <div className="container">
+            <div className="footer-grid">
+              <div className="footer-brand-col">
+                <Link href="/" className="footer-brand">
+                  <img
+                    src="/images/foldermint-icon.webp"
+                    alt=""
+                    width={36}
+                    height={36}
+                  />
+                  <span>{SITE_CONFIG.name}</span>
+                </Link>
+                <p className="footer-tagline">{SITE_CONFIG.tagline}</p>
+                <span className="footer-badge">
+                  <span className="footer-status-dot" aria-hidden="true" />
+                  v{SITE_CONFIG.version} · macOS 14+ · {SITE_CONFIG.license}
+                </span>
               </div>
+
+              <nav className="footer-col" aria-label="Product">
+                <h2>Product</h2>
+                <ul>
+                  <li><Link href="/#compare">Before &amp; After</Link></li>
+                  <li><Link href="/packs">All 28 Packs</Link></li>
+                  <li><Link href="/download">Download</Link></li>
+                  <li><Link href="/changelog">Changelog</Link></li>
+                </ul>
+              </nav>
+
+              <nav className="footer-col" aria-label="Support">
+                <h2>Support</h2>
+                <ul>
+                  <li><Link href="/support">Help Center</Link></li>
+                  <li><Link href="/privacy">Privacy Policy</Link></li>
+                  <li><Link href="/terms">Terms of Use</Link></li>
+                </ul>
+              </nav>
+
+              <nav className="footer-col" aria-label="Open source">
+                <h2>Open Source</h2>
+                <ul>
+                  <li>
+                    <a href={SITE_CONFIG.githubUrl} target="_blank" rel="noopener noreferrer">
+                      GitHub ↗
+                    </a>
+                  </li>
+                  <li>
+                    <a href={`${SITE_CONFIG.githubUrl}/issues`} target="_blank" rel="noopener noreferrer">
+                      Report Issue ↗
+                    </a>
+                  </li>
+                  <li>
+                    <a href={SITE_CONFIG.authorUrl} target="_blank" rel="noopener noreferrer">
+                      {SITE_CONFIG.author} ↗
+                    </a>
+                  </li>
+                </ul>
+              </nav>
             </div>
 
-            <nav className="footer-links" aria-label="Footer navigation">
-              <ul>
-                <li>
-                  <Link href="/packs">All 28 Packs</Link>
-                </li>
-                <li>
-                  <Link href="/download">Download v{SITE_CONFIG.version}</Link>
-                </li>
-                <li>
-                  <Link href="/changelog">Changelog</Link>
-                </li>
-                <li>
-                  <Link href="/support">Support</Link>
-                </li>
-                <li>
-                  <Link href="/privacy">Privacy Policy</Link>
-                </li>
-                <li>
-                  <Link href="/terms">Terms of Use</Link>
-                </li>
-                <li>
-                  <a href={SITE_CONFIG.githubUrl} target="_blank" rel="noopener noreferrer">
-                    GitHub
-                  </a>
-                </li>
-              </ul>
-            </nav>
+            <div className="footer-bottom">
+              <span>© 2026 {SITE_CONFIG.author} · Built natively with Swift, SwiftUI &amp; AppKit</span>
+              <span>Zero tracking · Zero accounts · $0 forever</span>
+            </div>
           </div>
         </footer>
       </body>

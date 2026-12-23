@@ -37,7 +37,7 @@ export default function ChangelogPage() {
   };
 
   return (
-    <article className="container section legal-doc">
+    <div className="container section">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLd(breadcrumb) }}
@@ -53,43 +53,50 @@ export default function ChangelogPage() {
         </ol>
       </nav>
 
-      <header className="legal-header">
+      <header className="page-hero">
         <p className="eyebrow">Release History</p>
         <h1>Changelog</h1>
-        <p className="legal-lead">
-          Every public update to {SITE_CONFIG.name}, following Semantic Versioning.
-        </p>
+        <p>Every public release of {SITE_CONFIG.name}, following Semantic Versioning.</p>
       </header>
 
-      {CHANGELOG_ENTRIES.map((release) => (
-        <section key={release.version} className="release-block" aria-labelledby={`v-${release.version}`}>
-          <div className="pack-meta">
-            <h2 id={`v-${release.version}`}>v{release.version}</h2>
-            <time className="pill" dateTime={release.date}>
-              {release.date}
-            </time>
-          </div>
-          <p>{release.summary}</p>
-          {release.sections.map((group) => (
-            <div key={group.title} className="release-group">
-              <h3>{group.title}</h3>
-              <ul>
-                {group.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+      <div className="timeline-wrap">
+        {CHANGELOG_ENTRIES.map((release) => (
+          <article key={release.version} className="timeline-item" aria-labelledby={`v-${release.version}`}>
+            <span className="timeline-node" aria-hidden="true" />
+            <div className="timeline-card">
+              <div className="pack-meta">
+                <h2 id={`v-${release.version}`}>v{release.version}</h2>
+                <time className="pill pill-solid" dateTime={release.date}>
+                  {release.date}
+                </time>
+              </div>
+              <p className="timeline-summary">{release.summary}</p>
+              {release.sections.map((group) => (
+                <div key={group.title} className="release-group">
+                  <span className={`release-tag ${group.title.toLowerCase()}`}>{group.title}</span>
+                  <ul>
+                    {group.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
             </div>
-          ))}
-        </section>
-      ))}
+          </article>
+        ))}
+      </div>
 
-      <section className="legal-callout">
-        <h2>Ready to install?</h2>
-        <p>
-          Grab the latest universal DMG or verify checksums on the{" "}
-          <Link href="/download">Download page</Link>.
-        </p>
+      <section className="subpage-section narrow-col">
+        <div className="support-callout">
+          <div>
+            <h2>Ready to install v{SITE_CONFIG.version}?</h2>
+            <p>Pick Slim (11 MB) or Full Offline (128 MB) with verified SHA-256 checksums.</p>
+          </div>
+          <Link href="/download" className="btn btn-primary">
+            Go to Download →
+          </Link>
+        </div>
       </section>
-    </article>
+    </div>
   );
 }

@@ -441,7 +441,10 @@ export function MacOSFolderMintDemo({ packs }: MacOSFolderMintDemoProps) {
                 }}
                 title={`Click to select · Double-click to customise ${folder.name}`}
               >
-                <span className="macos-desktop-folder-glyph">
+                <span
+                  key={folder.applied?.id ?? "default"}
+                  className={`macos-desktop-folder-glyph macos-folder-pop ${folder.applied ? "has-ripple" : ""}`}
+                >
                   {folder.applied ? renderIconPreview(folder.applied, 56) : <DefaultMacFolder size={56} />}
                 </span>
                 <span className="macos-desktop-folder-label">{folder.name}</span>
@@ -638,7 +641,10 @@ export function MacOSFolderMintDemo({ packs }: MacOSFolderMintDemoProps) {
               )}
 
               {/* Dynamic View Body */}
-              <div className="macos-body">
+              <div
+                key={inlineRoute ? inlineRoute.type : `${section}-${selectedPackId ?? "root"}`}
+                className="macos-body macos-view-enter"
+              >
                 {/* --- INLINE: CUSTOM ICON STUDIO (exact StudioPageHeader + 2-column CustomIconCreatorSheet.swift) --- */}
                 {inlineRoute?.type === "customCreator" && (
                   <div className="macos-studio">
@@ -715,7 +721,13 @@ export function MacOSFolderMintDemo({ packs }: MacOSFolderMintDemoProps) {
                             ))}
                           </div>
 
-                          <FolderArtwork spec={spec} size={184} />
+                          <div
+                            key={`${spec.kind}-${spec.symbol}-${spec.emoji}-${spec.monogram}-${spec.monogramFont}-${spec.primaryHex}-${spec.secondaryHex}-${spec.useGradient}-${spec.texture}-${spec.accentHex}-${spec.showPaperTab}-${spec.showMedallion}-${spec.showVignette}`}
+                            className="macos-canvas-art-pop"
+                          >
+                            <FolderArtwork spec={spec} size={184} />
+                            <span className="macos-canvas-sheen" aria-hidden="true" />
+                          </div>
 
                           <span className="macos-canvas-hint">
                             <MacSFIcon name="handDraw" size={11} />
@@ -1030,6 +1042,13 @@ export function MacOSFolderMintDemo({ packs }: MacOSFolderMintDemoProps) {
                           ))}
                         </div>
 
+                        {aiGenerating && (
+                          <div className="macos-ai-generating" role="status" aria-live="polite">
+                            <span className="macos-ai-orb" aria-hidden="true" />
+                            <span>Crafting icon on-device…</span>
+                          </div>
+                        )}
+
                         <div className="macos-ai-footer">
                           <button
                             type="button"
@@ -1045,9 +1064,11 @@ export function MacOSFolderMintDemo({ packs }: MacOSFolderMintDemoProps) {
                     )}
 
                     {aiStep === 2 && aiResultIcon && (
-                      <div className="macos-ai-result">
+                      <div className="macos-ai-result macos-view-enter">
                         <div className="macos-ai-result-stage">
-                          {renderIconPreview(aiResultIcon, 160)}
+                          <div className="macos-canvas-art-pop">
+                            {renderIconPreview(aiResultIcon, 160)}
+                          </div>
                         </div>
                         <div className="macos-ai-result-info">
                           <span className="macos-pill-tag purple">{aiPreset} · Generated</span>
@@ -1073,8 +1094,10 @@ export function MacOSFolderMintDemo({ packs }: MacOSFolderMintDemoProps) {
                     )}
 
                     {aiStep === 3 && aiResultIcon && (
-                      <div className="macos-ai-done">
-                        {renderIconPreview(aiResultIcon, 118)}
+                      <div className="macos-ai-done macos-view-enter">
+                        <div className="macos-canvas-art-pop">
+                          {renderIconPreview(aiResultIcon, 118)}
+                        </div>
                         <h3>Applied on your Desktop</h3>
                         <div className="macos-footer-actions">
                           <button type="button" className="macos-glass-btn" onClick={() => setAiStep(1)}>

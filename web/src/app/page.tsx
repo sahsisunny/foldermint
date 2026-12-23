@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { BeforeAfterFinder } from "@/components/BeforeAfterFinder";
+import { IconMarquee } from "@/components/IconMarquee";
 import { MacOSFolderMintDemo } from "@/components/macos/MacOSFolderMintDemo";
-import { HeroIconFan } from "@/components/HeroIconFan";
-import { getCatalog, getFeaturedPacks, getHeroFanIcons } from "@/lib/catalog";
+import { PackStackGrid } from "@/components/PackStackGrid";
+import { getCatalog, getHeroFanIcons } from "@/lib/catalog";
 import { FAQ_ITEMS, SITE_CONFIG } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
@@ -78,8 +80,8 @@ function FeatureGlyph({ name }: { name: string }) {
 
 export default function HomePage() {
   const catalog = getCatalog();
-  const featuredPacks = getFeaturedPacks();
   const heroIcons = getHeroFanIcons();
+  const closingIcons = heroIcons.slice(0, 5);
 
   const structuredData = [
     {
@@ -143,27 +145,24 @@ export default function HomePage() {
         dangerouslySetInnerHTML={{ __html: safeJsonLd(structuredData) }}
       />
 
-      {/* Hero */}
+      {/* Hero — Meadows-grade editorial headline + live FolderMint macOS desktop front-and-center */}
       <section className="hero container" aria-labelledby="hero-heading">
         <p className="eyebrow">
           <span aria-hidden="true">✦</span>
-          Free &amp; Open Source · macOS 14+ · v{SITE_CONFIG.version}
+          macOS 14+ · Liquid Glass · v{SITE_CONFIG.version}
         </p>
 
         <h1 id="hero-heading">{SITE_CONFIG.tagline}</h1>
 
         <p className="hero-lead">
-          <strong>{catalog.totalIcons} icons</strong> across{" "}
-          <strong>{catalog.totalPacks} packs</strong>, a Custom Icon Studio, and
-          on-device AI — free for macOS.
+          <strong>{catalog.totalIcons} lossless icons</strong> across{" "}
+          <strong>{catalog.totalPacks} packs</strong>, Custom Icon Studio, and
+          on-device AI — free forever.
         </p>
 
         <div className="hero-actions">
           <a href="#download" className="btn btn-primary">
-            Download Slim ({SITE_CONFIG.editions.slim.dmgSize})
-          </a>
-          <a href={SITE_CONFIG.editions.full.downloadUrl} className="btn btn-secondary">
-            Full Offline ({SITE_CONFIG.editions.full.dmgSize})
+            Download Free ({SITE_CONFIG.editions.slim.dmgSize})
           </a>
           <Link href="/packs" className="btn btn-secondary">
             Explore {catalog.totalPacks} Packs
@@ -171,7 +170,7 @@ export default function HomePage() {
         </div>
 
         <p className="hero-meta">
-          Universal binary (Apple Silicon &amp; Intel) · Native Liquid Glass on macOS 26+ · MIT License · By{" "}
+          Apple Silicon &amp; Intel · MIT License · By{" "}
           <a
             href={SITE_CONFIG.authorUrl}
             target="_blank"
@@ -182,75 +181,61 @@ export default function HomePage() {
           </a>
         </p>
 
-        {/* Visual Showcase */}
-        <figure className="showcase" aria-label="FolderMint app icon surrounded by sample custom macOS folders">
-          <HeroIconFan icons={heroIcons} />
-          <figcaption className="showcase-caption">
-            Random picks from 28 packs · Light &amp; Dark macOS desktops
-          </figcaption>
-        </figure>
-
-        {/* Proof Strip */}
-        <div className="stats-strip" role="list" aria-label="FolderMint highlights">
-          <div className="stat-card" role="listitem">
-            <span className="stat-value">{catalog.totalIcons}</span>
-            <span className="stat-label">Lossless 1024×1024 icons</span>
-          </div>
-          <div className="stat-card" role="listitem">
-            <span className="stat-value">{catalog.totalPacks}</span>
-            <span className="stat-label">Curated theme packs</span>
-          </div>
-          <div className="stat-card" role="listitem">
-            <span className="stat-value">macOS 14+</span>
-            <span className="stat-label">Apple Silicon &amp; Intel</span>
-          </div>
-          <div className="stat-card" role="listitem">
-            <span className="stat-value">$0</span>
-            <span className="stat-label">Free &amp; MIT open source</span>
-          </div>
-          <div className="stat-card" role="listitem">
-            <span className="stat-value">0</span>
-            <span className="stat-label">Accounts or cloud tracking</span>
-          </div>
+        {/* Live Interactive macOS Desktop + FolderMint App right inside the Hero */}
+        <div id="studio" className="hero-macos-wrap" aria-label="Interactive FolderMint macOS preview">
+          <MacOSFolderMintDemo packs={catalog.packs} />
         </div>
       </section>
 
-      {/* Interactive macOS Desktop + FolderMint App */}
-      <section id="studio" className="section container" aria-labelledby="studio-heading">
+      {/* Dual-Row Seamless Infinite Icon Marquee */}
+      <IconMarquee packs={catalog.packs} />
+
+      {/* Interactive Before / After Finder Comparison Slider */}
+      <section id="compare" className="section container" aria-labelledby="compare-heading">
         <div className="section-head section-head-center">
-          <p className="eyebrow">
-            <span aria-hidden="true">◆</span>
-            Interactive macOS Preview
-          </p>
-          <h2 id="studio-heading">Try FolderMint right here</h2>
-          <p>Real icons · Custom Studio · AI Generate · Live Desktop</p>
+          <p className="eyebrow">Before &amp; After</p>
+          <h2 id="compare-heading">From plain blue to unmistakably yours.</h2>
+          <p>Drag to compare standard macOS folders with FolderMint.</p>
         </div>
 
-        <MacOSFolderMintDemo packs={catalog.packs} />
+        <BeforeAfterFinder />
       </section>
 
-      {/* Bento Features */}
+      {/* 3-Folder Fanning Pack Stacks */}
+      <section
+        id="packs"
+        className="section section-deferred container"
+        aria-labelledby="packs-heading"
+      >
+        <div className="section-head section-head-center">
+          <p className="eyebrow">{catalog.totalPacks} Theme Packs · {catalog.totalIcons} Icons</p>
+          <h2 id="packs-heading">Every style. Every pack included.</h2>
+          <p>Hover any stack to fan it open — click to browse all icons.</p>
+        </div>
+
+        <PackStackGrid packs={catalog.packs} />
+
+        <div className="section-cta-center">
+          <Link href="/packs" className="btn btn-secondary">
+            Browse all {catalog.totalPacks} packs →
+          </Link>
+        </div>
+      </section>
+
+      {/* Visual Capabilities Bento */}
       <section id="features" className="section container" aria-labelledby="features-heading">
         <div className="section-head section-head-center">
-          <h2 id="features-heading">Native, fast, local</h2>
-          <p>Everything runs on your Mac — zero clutter.</p>
+          <h2 id="features-heading">Set it once. Make every folder click.</h2>
+          <p>Native SwiftUI &amp; Liquid Glass. Runs strictly on your Mac.</p>
         </div>
 
-        <div className="bento-grid">
-          <article className="bento-card">
-            <span className="feature-icon">
-              <FeatureGlyph name="lossless" />
-            </span>
-            <h3>{catalog.totalIcons} curated icons</h3>
-            <p>{catalog.totalPacks} crisp 1024×1024 theme packs.</p>
-          </article>
-
+        <div className="bento-grid bento-editorial">
           <article className="bento-card">
             <span className="feature-icon">
               <FeatureGlyph name="studio" />
             </span>
             <h3>Custom Icon Studio</h3>
-            <p>Symbols, emoji, monograms, textures &amp; PNG/HEIC.</p>
+            <p>Symbol, Emoji, Monogram, Leather, Denim, Carbon &amp; PNG/HEIC.</p>
           </article>
 
           <article className="bento-card">
@@ -258,7 +243,7 @@ export default function HomePage() {
               <FeatureGlyph name="ai" />
             </span>
             <h3>On-device AI</h3>
-            <p>Apple Image Playground on macOS 26+.</p>
+            <p>Apple Image Playground built in on macOS 26+. Private prompts.</p>
           </article>
 
           <article className="bento-card">
@@ -266,159 +251,29 @@ export default function HomePage() {
               <FeatureGlyph name="restore" />
             </span>
             <h3>One-click restore</h3>
-            <p>Auto-backup with Restore All anytime.</p>
-          </article>
-
-          <article className="bento-card">
-            <span className="feature-icon">
-              <FeatureGlyph name="bulk" />
-            </span>
-            <h3>Bulk apply</h3>
-            <p>Drop multiple folders, apply in background.</p>
+            <p>Auto-backs up earlier icons. Restore one or Restore All anytime.</p>
           </article>
 
           <article className="bento-card">
             <span className="feature-icon">
               <FeatureGlyph name="privacy" />
             </span>
-            <h3>Private &amp; Liquid Glass</h3>
-            <p>Zero accounts, zero analytics, macOS 14+.</p>
+            <h3>Zero tracking</h3>
+            <p>No account, no cloud sync, no analytics. MIT open source.</p>
           </article>
         </div>
       </section>
 
-      {/* Featured Packs */}
-      <section
-        id="packs"
-        className="section section-deferred container"
-        aria-labelledby="packs-heading"
-      >
-        <div className="section-head section-head-split">
-          <div>
-            <h2 id="packs-heading">28 curated packs</h2>
-            <p>Built for Light &amp; Dark desktops.</p>
-          </div>
-          <Link href="/packs" className="btn btn-secondary">
-            Browse all {catalog.totalPacks} packs
-          </Link>
-        </div>
-
-        <div className="packs-grid">
-          {featuredPacks.map((pack) => (
-            <Link key={pack.id} href={`/packs/${pack.slug}`} className="pack-card">
-              <div className="pack-cover-wrap">
-                <img
-                  src={pack.cover}
-                  alt={`${pack.name} macOS folder icon pack preview`}
-                  width={640}
-                  height={384}
-                  loading="lazy"
-                />
-              </div>
-              <div className="pack-body">
-                <div className="pack-meta">
-                  <h3>{pack.name}</h3>
-                  <span className="pill">{pack.count} icons</span>
-                </div>
-                <p>{pack.description}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* 3-Step Workflow */}
-      <section className="section section-deferred container" aria-labelledby="how-heading">
-        <div className="section-head section-head-center">
-          <h2 id="how-heading">Three quick steps</h2>
-          <p>Zero guesswork. Restore anytime.</p>
-        </div>
-
-        <ol className="steps-grid">
-          <li className="step-card">
-            <span className="step-num" aria-hidden="true">1</span>
-            <h3>Pick or create</h3>
-            <p>Pack icon, Studio build, or on-device AI.</p>
-          </li>
-          <li className="step-card">
-            <span className="step-num" aria-hidden="true">2</span>
-            <h3>Drop folders</h3>
-            <p>One folder or a batch, preview Light/Dark.</p>
-          </li>
-          <li className="step-card">
-            <span className="step-num" aria-hidden="true">3</span>
-            <h3>Apply &amp; restore</h3>
-            <p>Native macOS API with automatic backups.</p>
-          </li>
-        </ol>
-      </section>
-
-      {/* Comparison Table */}
-      <section
-        id="compare"
-        className="section section-deferred container"
-        aria-labelledby="compare-heading"
-      >
-        <div className="section-head section-head-center">
-          <h2 id="compare-heading">FolderMint vs. Get Info</h2>
-          <p>Native workflow vs. manual copy-paste.</p>
-        </div>
-
-        <div className="table-wrap">
-          <table className="compare-table">
-            <caption>Comparison of customizing Finder folders with FolderMint versus manual macOS Get Info</caption>
-            <thead>
-              <tr>
-                <th scope="col">Capability</th>
-                <th scope="col" className="col-brand">FolderMint</th>
-                <th scope="col">Manual Get Info</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Curated 1024×1024 icon library</th>
-                <td className="col-brand">✓ Included ({catalog.totalIcons} icons, 28 packs)</td>
-                <td>✗ Hunt &amp; crop images yourself</td>
-              </tr>
-              <tr>
-                <th scope="row">Bulk apply to many folders</th>
-                <td className="col-brand">✓ Background queue with results</td>
-                <td>✗ One folder at a time</td>
-              </tr>
-              <tr>
-                <th scope="row">Restore earlier custom icon</th>
-                <td className="col-brand">✓ Automatic backup &amp; Restore All</td>
-                <td>✗ Lost once overwritten</td>
-              </tr>
-              <tr>
-                <th scope="row">Track moved or renamed folders</th>
-                <td className="col-brand">✓ macOS security bookmarks</td>
-                <td>✗ No history or tracking</td>
-              </tr>
-              <tr>
-                <th scope="row">Custom symbol, monogram &amp; texture studio</th>
-                <td className="col-brand">✓ Built in with live preview</td>
-                <td>✗ Requires external editor</td>
-              </tr>
-              <tr>
-                <th scope="row">On-device AI icon generation</th>
-                <td className="col-brand">✓ Apple Intelligence (macOS 26+)</td>
-                <td>✗ Not available</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      {/* Download Band */}
+      {/* Download Band — Free Forever contrast vs paid apps */}
       <section
         id="download"
         className="section section-deferred container"
         aria-labelledby="download-heading"
       >
         <div className="download-card">
-          <div className="download-card-head">
-            <h2 id="download-heading">Download v{SITE_CONFIG.version}</h2>
+          <div className="download-card-head download-head-center">
+            <p className="eyebrow">$0 · MIT Open Source</p>
+            <h2 id="download-heading">Free forever. Keep it on every Mac.</h2>
             <p>Universal DMG · Apple Silicon &amp; Intel · {SITE_CONFIG.minMacOS}+</p>
           </div>
 
@@ -509,6 +364,35 @@ export default function HomePage() {
               <p>{item.answer}</p>
             </details>
           ))}
+        </div>
+      </section>
+
+      {/* Dramatic Closing CTA Band */}
+      <section className="section container" aria-labelledby="closing-heading">
+        <div className="closing-cta">
+          <div className="closing-fan" aria-hidden="true">
+            {closingIcons.map((icon, idx) => (
+              <img
+                key={icon.id}
+                src={icon.src}
+                alt=""
+                width={84}
+                height={84}
+                loading="lazy"
+                className={`closing-icon closing-icon-${idx}`}
+              />
+            ))}
+          </div>
+          <h2 id="closing-heading">Your Mac is personal. Your folders should be too.</h2>
+          <p>{catalog.totalIcons} icons, Custom Studio, and on-device AI — free &amp; open source.</p>
+          <div className="hero-actions">
+            <a href={SITE_CONFIG.editions.slim.downloadUrl} className="btn btn-primary">
+              Download Slim ({SITE_CONFIG.editions.slim.dmgSize})
+            </a>
+            <a href={SITE_CONFIG.editions.full.downloadUrl} className="btn btn-secondary">
+              Full Offline ({SITE_CONFIG.editions.full.dmgSize})
+            </a>
+          </div>
         </div>
       </section>
     </>

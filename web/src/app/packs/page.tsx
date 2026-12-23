@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PacksExplorer } from "@/components/PacksExplorer";
 import { getAllPacks, getCatalog } from "@/lib/catalog";
 import { SITE_CONFIG } from "@/lib/site";
 
@@ -65,43 +66,24 @@ export default function PacksPage() {
         </ol>
       </nav>
 
-      <div className="section-head section-head-split">
-        <div>
-          <h1>All {catalog.totalPacks} Icon Packs</h1>
-          <p>
-            Every pack includes transparent 1024×1024 lossless WebP artwork checked
-            for both Light and Dark macOS desktops — included free in{" "}
-            {SITE_CONFIG.name} ({catalog.totalIcons} icons total).
-          </p>
-        </div>
-        <a href="/#download" className="btn btn-primary">
-          Download FolderMint Free
-        </a>
-      </div>
-
-      <div className="packs-grid">
-        {packs.map((pack, idx) => (
-          <Link key={pack.id} href={`/packs/${pack.slug}`} className="pack-card">
-            <div className="pack-cover-wrap">
-              <img
-                src={pack.cover}
-                alt={`${pack.name} macOS folder icon pack preview`}
-                width={640}
-                height={384}
-                fetchPriority={idx === 0 ? "high" : undefined}
-                loading={idx < 3 ? undefined : "lazy"}
-              />
-            </div>
-            <div className="pack-body">
-              <div className="pack-meta">
-                <h2>{pack.name}</h2>
-                <span className="pill">{pack.count} icons</span>
-              </div>
-              <p>{pack.description}</p>
-            </div>
+      <header className="page-hero">
+        <p className="eyebrow">
+          <span aria-hidden="true">✦</span>
+          {catalog.totalPacks} Packs · {catalog.totalIcons} Icons · $0 Free
+        </p>
+        <h1>All {catalog.totalPacks} Icon Packs</h1>
+        <p>
+          Lossless 1024×1024 icons crafted for Light and Dark macOS desktops.
+          Hover any stack to fan it open, or search any style below.
+        </p>
+        <div className="hero-actions">
+          <Link href="/download" className="btn btn-primary">
+            Download FolderMint Free
           </Link>
-        ))}
-      </div>
+        </div>
+      </header>
+
+      <PacksExplorer packs={packs} />
     </div>
   );
 }

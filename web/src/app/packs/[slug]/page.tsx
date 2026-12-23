@@ -45,7 +45,14 @@ export default async function PackDetailPage({ params }: PackPageProps) {
   }
 
   const allPacks = getAllPacks();
-  const related = allPacks.filter((p) => p.slug !== pack.slug).slice(0, 3);
+  const currentIdx = allPacks.findIndex((p) => p.slug === pack.slug);
+  const prevPack = currentIdx >= 0 ? allPacks[(currentIdx - 1 + allPacks.length) % allPacks.length] : null;
+  const nextPack = currentIdx >= 0 ? allPacks[(currentIdx + 1) % allPacks.length] : null;
+  const related = allPacks.filter((p) => p.slug !== pack.slug).slice(0, 4);
+
+  const fanLeft = pack.icons[0];
+  const fanCenter = pack.icons[Math.min(1, pack.icons.length - 1)];
+  const fanRight = pack.icons[Math.min(2, pack.icons.length - 1)];
 
   const jsonLd = [
     {
@@ -102,84 +109,89 @@ export default async function PackDetailPage({ params }: PackPageProps) {
         </ol>
       </nav>
 
-      <div className="download-card" style={{ marginBlockEnd: "2.75rem" }}>
-        <div>
-          <p className="eyebrow" style={{ marginBlockEnd: "0.9rem" }}>
-            {pack.count} lossless 1024×1024 icons · Free
+      <header className="pack-detail-hero">
+        <div className="pack-detail-copy">
+          <p className="eyebrow">
+            {pack.count} icons · 1024×1024 · Free
           </p>
-          <h1 style={{ fontSize: "clamp(2rem, 4vw, 3.1rem)", marginBlockEnd: "0.75rem" }}>
-            {pack.name}
-          </h1>
+          <h1>{pack.name}</h1>
           <p>{pack.description}</p>
           <div className="hero-actions" style={{ justifyContent: "flex-start" }}>
-            <a href="/#download" className="btn btn-primary">
+            <Link href="/download" className="btn btn-primary">
               Get in FolderMint Free
-            </a>
+            </Link>
             <Link href="/packs" className="btn btn-secondary">
-              All {allPacks.length} Packs
+              ← All {allPacks.length} Packs
             </Link>
           </div>
         </div>
 
-        <div className="pack-cover-wrap" style={{ borderRadius: "var(--radius-md)" }}>
-          <img
-            src={pack.cover}
-            alt={`${pack.name} folder icon collection cover`}
-            width={640}
-            height={384}
-            fetchPriority="high"
-          />
+        <div className="pack-detail-visual" aria-hidden="true">
+          <div className="pack-detail-fan">
+            {fanLeft && (
+              <img src={fanLeft.src} alt="" width={118} height={118} fetchPriority="high" className="pdf-icon pdf-left" />
+            )}
+            {fanRight && (
+              <img src={fanRight.src} alt="" width={118} height={118} fetchPriority="high" className="pdf-icon pdf-right" />
+            )}
+            {fanCenter && (
+              <img src={fanCenter.src} alt="" width={142} height={142} fetchPriority="high" className="pdf-icon pdf-center" />
+            )}
+          </div>
         </div>
-      </div>
+      </header>
 
       <section aria-labelledby="pack-icons-heading">
-        <div className="section-head">
+        <div className="section-head section-head-center">
           <h2 id="pack-icons-heading">Included icons ({pack.count})</h2>
-          <p>
-            Click any icon to inspect it in View Mode with Light, Dark, and Grid
-            backdrops plus Finder size previews.
-          </p>
+          <p>Click any folder to inspect it in Light, Dark, or Grid view.</p>
         </div>
 
         <IconGallery icons={pack.icons} packName={pack.name} />
       </section>
+
+      {prevPack && nextPack && (
+        <nav className="pack-pager" aria-label="Adjacent icon packs">
+          <Link href={`/packs/${prevPack.slug}`} className="pack-pager-link">
+            <span className="pack-pager-label">← Previous pack</span>
+            <strong>{prevPack.name}</strong>
+          </Link>
+          <Link href={`/packs/${nextPack.slug}`} className="pack-pager-link pack-pager-next">
+            <span className="pack-pager-label">Next pack →</span>
+            <strong>{nextPack.name}</strong>
+          </Link>
+        </nav>
+      )}
 
       <section
         className="section section-deferred"
         aria-labelledby="more-packs-heading"
         style={{ paddingBlockEnd: 0 }}
       >
-        <div className="section-head section-head-split">
-          <div>
-            <h2 id="more-packs-heading">More icon packs</h2>
-            <p>Explore other collections included free in FolderMint.</p>
-          </div>
-          <Link href="/packs" className="btn btn-secondary">
-            View all {allPacks.length}
-          </Link>
+        <div className="section-head section-head-center">
+          <h2 id="more-packs-heading">More packs to explore</h2>
+          <p>Every pack is included free inside FolderMint.</p>
         </div>
 
-        <div className="packs-grid">
-          {related.map((p) => (
-            <Link key={p.id} href={`/packs/${p.slug}`} className="pack-card">
-              <div className="pack-cover-wrap">
-                <img
-                  src={p.cover}
-                  alt={`${p.name} macOS folder icon pack preview`}
-                  width={640}
-                  height={384}
-                  loading="lazy"
-                />
-              </div>
-              <div className="pack-body">
-                <div className="pack-meta">
-                  <h3>{p.name}</h3>
-                  <span className="pill">{p.count} icons</span>
+        <div className="stack-grid">
+          {related.map((p) => {
+            const l = p.icons[0];
+            const c = p.icons[Math.min(1, p.icons.length - 1)];
+            const r = p.icons[Math.min(2, p.icons.length - 1)];
+            return (
+              <Link key={p.id} href={`/packs/${p.slug}`} className="stack-card">
+                <div className="stack-stage" aria-hidden="true">
+                  {l && <img src={l.src} alt="" width={92} height={92} loading="lazy" className="stack-folder stack-left" />}
+                  {r && <img src={r.src} alt="" width={92} height={92} loading="lazy" className="stack-folder stack-right" />}
+                  {c && <img src={c.src} alt="" width={104} height={104} loading="lazy" className="stack-folder stack-center" />}
                 </div>
-                <p>{p.description}</p>
-              </div>
-            </Link>
-          ))}
+                <div className="stack-meta">
+                  <h3>{p.name}</h3>
+                  <span className="pill">{p.count}</span>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </section>
     </div>

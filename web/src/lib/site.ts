@@ -7,7 +7,7 @@ export const SITE_CONFIG = {
   releaseDate: "December 23, 2026",
   dmgSize: "11 MB",
   appSize: "20 MB",
-  sha256: "ee826186d79bf626defc3e19fb61909324cc4d7777fa5db2a2070e6d951b2d56",
+  sha256: "bf05b0ba652446a50680e19f2241ed2495a31ae603de56b437665b5c528e6b5a",
   minMacOS: "macOS 14.0 (Sonoma)",
   domain: "foldermint.sunnysahsi.com",
   siteUrl: (
@@ -25,7 +25,7 @@ export const SITE_CONFIG = {
       fileName: "FolderMint-1.0.0.dmg",
       dmgSize: "11 MB",
       appSize: "20 MB",
-      sha256: "ee826186d79bf626defc3e19fb61909324cc4d7777fa5db2a2070e6d951b2d56",
+      sha256: "bf05b0ba652446a50680e19f2241ed2495a31ae603de56b437665b5c528e6b5a",
       downloadUrl:
         process.env.NEXT_PUBLIC_DOWNLOAD_URL ??
         "https://github.com/sahsisunny/foldermint/releases/latest/download/FolderMint-1.0.0.dmg",
@@ -36,7 +36,7 @@ export const SITE_CONFIG = {
       fileName: "FolderMint-1.0.0-Full.dmg",
       dmgSize: "128 MB",
       appSize: "136 MB",
-      sha256: "26ad7e472e7d646318c9a653fa59364aafafaf0ae0d01ddbc25688b4dd4842d4",
+      sha256: "1a97671a055d796400b4c7bfd863c354a480b5976cc7eb81a7e1d46d6b8e0746",
       downloadUrl:
         process.env.NEXT_PUBLIC_FULL_DOWNLOAD_URL ??
         "https://github.com/sahsisunny/foldermint/releases/latest/download/FolderMint-1.0.0-Full.dmg",

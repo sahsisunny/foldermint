@@ -1,9 +1,11 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 [build]
   command = "pnpm run build"
   publish = ".next"
 
 [build.environment]
   NODE_VERSION = "22"
-  NEXT_PUBLIC_SITE_URL = "https://foldermint.sunnysahsi.com"
-  NEXT_PUBLIC_GITHUB_URL = "https://github.com/sahsisunny/foldermint"
-  NEXT_PUBLIC_DOWNLOAD_URL = "https://github.com/sahsisunny/foldermint/releases/latest/download/FolderMint-1.0.0.dmg"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

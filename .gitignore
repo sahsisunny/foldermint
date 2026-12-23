@@ -30,6 +30,8 @@ dist/
 graphify-out/
 
 # Web (Next.js)
+.netlify/
+web/.netlify/
 web/node_modules/
 web/.next/
 web/out/

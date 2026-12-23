@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CustomIconStudioDemo } from "@/components/CustomIconStudioDemo";
 import { HeroIconFan } from "@/components/HeroIconFan";
 import { getCatalog, getFeaturedPacks, getHeroFanIcons } from "@/lib/catalog";
 import { FAQ_ITEMS, SITE_CONFIG } from "@/lib/site";
@@ -152,10 +153,9 @@ export default function HomePage() {
         <h1 id="hero-heading">{SITE_CONFIG.tagline}</h1>
 
         <p className="hero-lead">
-          Personalise Finder folders in seconds with{" "}
-          <strong>{catalog.totalIcons} lossless icons</strong> across{" "}
-          <strong>{catalog.totalPacks} curated packs</strong>, a built-in Custom
-          Icon Studio, on-device Apple Intelligence, and safe one-click restore.
+          <strong>{catalog.totalIcons} icons</strong> across{" "}
+          <strong>{catalog.totalPacks} packs</strong>, a Custom Icon Studio, and
+          on-device AI — free for macOS.
         </p>
 
         <div className="hero-actions">
@@ -186,7 +186,7 @@ export default function HomePage() {
         <figure className="showcase" aria-label="FolderMint app icon surrounded by sample custom macOS folders">
           <HeroIconFan icons={heroIcons} />
           <figcaption className="showcase-caption">
-            Native Swift, SwiftUI, and AppKit folder icons crafted for Light and Dark macOS desktops.
+            Random picks from 28 packs · Light &amp; Dark macOS desktops
           </figcaption>
         </figure>
 
@@ -215,14 +215,25 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Live Custom Icon Studio Showcase */}
+      <section id="studio" className="section container" aria-labelledby="studio-heading">
+        <div className="section-head section-head-center">
+          <p className="eyebrow">
+            <span aria-hidden="true">✦</span>
+            Custom Icon Studio
+          </p>
+          <h2 id="studio-heading">Generate your own custom icon</h2>
+          <p>Symbol · Emoji · Monogram · Texture · AI</p>
+        </div>
+
+        <CustomIconStudioDemo />
+      </section>
+
       {/* Bento Features */}
       <section id="features" className="section container" aria-labelledby="features-heading">
-        <div className="section-head">
-          <h2 id="features-heading">Built natively for a faster, cleaner Finder</h2>
-          <p>
-            Skip digging through Get Info windows or managing loose PNG files.
-            Every interaction runs locally with native macOS APIs.
-          </p>
+        <div className="section-head section-head-center">
+          <h2 id="features-heading">Native, fast, local</h2>
+          <p>Everything runs on your Mac — zero clutter.</p>
         </div>
 
         <div className="bento-grid">
@@ -230,12 +241,8 @@ export default function HomePage() {
             <span className="feature-icon">
               <FeatureGlyph name="lossless" />
             </span>
-            <h3>320 curated folder icons</h3>
-            <p>
-              Explore 28 distinct packs spanning Minimal, Gradient, Leather,
-              Denim, Developer, Festivals, Space, Nature, and more — crisp at
-              1024×1024 on both Light and Dark desktops.
-            </p>
+            <h3>{catalog.totalIcons} curated icons</h3>
+            <p>{catalog.totalPacks} crisp 1024×1024 theme packs.</p>
           </article>
 
           <article className="bento-card">
@@ -243,59 +250,39 @@ export default function HomePage() {
               <FeatureGlyph name="studio" />
             </span>
             <h3>Custom Icon Studio</h3>
-            <p>
-              Build Symbol, Emoji, Monogram, Color/Texture (Smooth, Leather, Denim,
-              Carbon), or framed Image icons (PNG, JPEG, HEIC) with drag-to-pan
-              positioning and live 32px/64px readability checks.
-            </p>
+            <p>Symbols, emoji, monograms, textures &amp; PNG/HEIC.</p>
           </article>
 
           <article className="bento-card">
             <span className="feature-icon">
               <FeatureGlyph name="ai" />
             </span>
-            <h3>On-device AI (macOS 26+)</h3>
-            <p>
-              Turn any prompt into a fresh folder icon using Apple Image Playground
-              inside a guided 3-step workflow — Describe, Customize, Apply — without
-              sending prompts to a third-party server.
-            </p>
+            <h3>On-device AI</h3>
+            <p>Apple Image Playground on macOS 26+.</p>
           </article>
 
           <article className="bento-card">
             <span className="feature-icon">
               <FeatureGlyph name="restore" />
             </span>
-            <h3>Safe backup &amp; restore</h3>
-            <p>
-              Existing custom icons are backed up automatically before applying a
-              new one. Security bookmarks track moved or renamed folders so Restore
-              and Restore All stay dependable.
-            </p>
+            <h3>One-click restore</h3>
+            <p>Auto-backup with Restore All anytime.</p>
           </article>
 
           <article className="bento-card">
             <span className="feature-icon">
               <FeatureGlyph name="bulk" />
             </span>
-            <h3>Bulk apply with progress</h3>
-            <p>
-              Drop one folder or a dozen project folders straight into FolderMint.
-              Icons apply off the main thread with clear per-folder success and
-              retry feedback.
-            </p>
+            <h3>Bulk apply</h3>
+            <p>Drop multiple folders, apply in background.</p>
           </article>
 
           <article className="bento-card">
             <span className="feature-icon">
               <FeatureGlyph name="privacy" />
             </span>
-            <h3>Private, native &amp; Liquid Glass</h3>
-            <p>
-              Crafted with modern native macOS 26+ Liquid Glass controls (clean
-              fallbacks on macOS 14–25). Zero accounts, zero analytics, and an
-              Apple Privacy Manifest declaring zero collected data.
-            </p>
+            <h3>Private &amp; Liquid Glass</h3>
+            <p>Zero accounts, zero analytics, macOS 14+.</p>
           </article>
         </div>
       </section>
@@ -308,11 +295,8 @@ export default function HomePage() {
       >
         <div className="section-head section-head-split">
           <div>
-            <h2 id="packs-heading">Curated packs for every desktop</h2>
-            <p>
-              From quiet minimal slates to tactile leather, denim, developer tools,
-              festivals, nature, space, and iconic hero armor suits.
-            </p>
+            <h2 id="packs-heading">28 curated packs</h2>
+            <p>Built for Light &amp; Dark desktops.</p>
           </div>
           <Link href="/packs" className="btn btn-secondary">
             Browse all {catalog.totalPacks} packs
@@ -345,37 +329,26 @@ export default function HomePage() {
 
       {/* 3-Step Workflow */}
       <section className="section section-deferred container" aria-labelledby="how-heading">
-        <div className="section-head">
-          <h2 id="how-heading">Personalise a folder in under a minute</h2>
-          <p>Three calm steps — zero guesswork, zero permanent changes.</p>
+        <div className="section-head section-head-center">
+          <h2 id="how-heading">Three quick steps</h2>
+          <p>Zero guesswork. Restore anytime.</p>
         </div>
 
         <ol className="steps-grid">
           <li className="step-card">
             <span className="step-num" aria-hidden="true">1</span>
-            <h3>Pick or create an icon</h3>
-            <p>
-              Browse {catalog.totalIcons} built-in icons, build a custom design in
-              Custom Icon Studio, import a PNG/JPEG/HEIC, or generate with Apple
-              Intelligence on macOS 26+.
-            </p>
+            <h3>Pick or create</h3>
+            <p>Pack icon, Studio build, or on-device AI.</p>
           </li>
           <li className="step-card">
             <span className="step-num" aria-hidden="true">2</span>
-            <h3>Preview &amp; drop folders</h3>
-            <p>
-              Drop one or many folders right into the window, zoom in to check
-              Light and Dark contrast, and swap icons quickly before committing.
-            </p>
+            <h3>Drop folders</h3>
+            <p>One folder or a batch, preview Light/Dark.</p>
           </li>
           <li className="step-card">
             <span className="step-num" aria-hidden="true">3</span>
-            <h3>Apply &amp; restore anytime</h3>
-            <p>
-              FolderMint applies icons natively via macOS APIs, keeps automatic
-              backups of earlier custom icons, and lets you restore one or all
-              folders whenever you like.
-            </p>
+            <h3>Apply &amp; restore</h3>
+            <p>Native macOS API with automatic backups.</p>
           </li>
         </ol>
       </section>
@@ -386,12 +359,9 @@ export default function HomePage() {
         className="section section-deferred container"
         aria-labelledby="compare-heading"
       >
-        <div className="section-head">
-          <h2 id="compare-heading">FolderMint vs. doing it by hand</h2>
-          <p>
-            Why macOS power users, designers, and developers swap manual Get Info
-            copy-pasting for a native utility.
-          </p>
+        <div className="section-head section-head-center">
+          <h2 id="compare-heading">FolderMint vs. Get Info</h2>
+          <p>Native workflow vs. manual copy-paste.</p>
         </div>
 
         <div className="table-wrap">
@@ -448,12 +418,8 @@ export default function HomePage() {
       >
         <div className="download-card">
           <div className="download-card-head">
-            <h2 id="download-heading">Download FolderMint v{SITE_CONFIG.version}</h2>
-            <p>
-              Choose between two universal DMG editions for Apple Silicon and Intel
-              Macs running {SITE_CONFIG.minMacOS} or later. Drag into Applications
-              and start customising right away.
-            </p>
+            <h2 id="download-heading">Download v{SITE_CONFIG.version}</h2>
+            <p>Universal DMG · Apple Silicon &amp; Intel · {SITE_CONFIG.minMacOS}+</p>
           </div>
 
           <div className="edition-grid">
@@ -531,9 +497,9 @@ export default function HomePage() {
         className="section section-deferred container"
         aria-labelledby="faq-heading"
       >
-        <div className="section-head">
+        <div className="section-head section-head-center">
           <h2 id="faq-heading">Frequently asked questions</h2>
-          <p>Quick answers about privacy, compatibility, backups, and open-source builds.</p>
+          <p>Quick answers before you install.</p>
         </div>
 
         <div className="accordion" aria-labelledby="faq-heading">

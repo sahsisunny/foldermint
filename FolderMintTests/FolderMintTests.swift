@@ -8,7 +8,7 @@ import XCTest
 
 @MainActor
 final class FolderMintTests: XCTestCase {
-    private var tempRoot: URL!
+    nonisolated(unsafe) private var tempRoot: URL!
 
     override func setUpWithError() throws {
         tempRoot = FileManager.default.temporaryDirectory

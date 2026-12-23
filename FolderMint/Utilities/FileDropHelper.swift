@@ -2,10 +2,28 @@ import Foundation
 import UniformTypeIdentifiers
 
 enum FileDropHelper {
+    private final class URLCollector: @unchecked Sendable {
+        private let lock = NSLock()
+        private var urls: [URL] = []
+
+        func append(_ url: URL) {
+            lock.lock()
+            urls.append(url)
+            lock.unlock()
+        }
+
+        func snapshotUnique() -> [URL] {
+            lock.lock()
+            let current = urls
+            lock.unlock()
+            var seen = Set<String>()
+            return current.filter { seen.insert($0.path).inserted }
+        }
+    }
+
     static func extractFileURLs(from providers: [NSItemProvider], completion: @escaping @Sendable ([URL]) -> Void) {
         let group = DispatchGroup()
-        let lock = NSLock()
-        var urls: [URL] = []
+        let collector = URLCollector()
 
         for provider in providers where provider.hasItemConformingToTypeIdentifier(UTType.fileURL.identifier) {
             group.enter()
@@ -23,18 +41,14 @@ enum FileDropHelper {
                     resolved = URL(string: path) ?? URL(fileURLWithPath: path)
                 }
                 if let resolved {
-                    lock.lock()
-                    urls.append(resolved.standardizedFileURL)
-                    lock.unlock()
+                    collector.append(resolved.standardizedFileURL)
                 }
             }
         }
 
         group.notify(queue: .main) {
             // Preserve order while deduplicating standardized paths.
-            var seen = Set<String>()
-            let unique = urls.filter { seen.insert($0.path).inserted }
-            completion(unique)
+            completion(collector.snapshotUnique())
         }
     }
 }

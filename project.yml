@@ -1,0 +1,78 @@
+name: FolderMint
+options:
+  bundleIdPrefix: com.foldermint
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+  indentWidth: 4
+  tabWidth: 4
+
+settings:
+  base:
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    CODE_SIGN_STYLE: Automatic
+    CODE_SIGN_IDENTITY: "-"
+    ENABLE_HARDENED_RUNTIME: false
+    ENABLE_STRICT_OBJC_MSGSEND: true
+    DEAD_CODE_STRIPPING: true
+    GCC_NO_COMMON_BLOCKS: true
+    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "1.0.0"
+  configs:
+    Release:
+      SWIFT_COMPILATION_MODE: wholemodule
+      SWIFT_OPTIMIZATION_LEVEL: -O
+      STRIP_INSTALLED_PRODUCT: true
+      DEBUG_INFORMATION_FORMAT: dwarf-with-dsym
+      ENABLE_NS_ASSERTIONS: false
+
+targets:
+  FolderMint:
+    type: application
+    platform: macOS
+    dependencies:
+      - sdk: ImagePlayground.framework
+        weak: true
+    sources:
+      - path: FolderMint
+        excludes:
+          - Resources/IconPacks
+          - Resources/Assets.xcassets
+          - Resources/PrivacyInfo.xcprivacy
+          - FolderMint.entitlements
+          - Info.plist
+      - path: FolderMint/Resources/Assets.xcassets
+      - path: FolderMint/Resources/PrivacyInfo.xcprivacy
+      - path: FolderMint/Resources/IconPacks
+        type: folder
+    settings:
+      base:
+        PRODUCT_NAME: "FolderMint"
+        PRODUCT_BUNDLE_IDENTIFIER: com.foldermint.app
+        INFOPLIST_FILE: FolderMint/Info.plist
+        CODE_SIGN_ENTITLEMENTS: FolderMint/FolderMint.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        COMBINE_HIDPI_IMAGES: true
+        LD_RUNPATH_SEARCH_PATHS:
+          - "$(inherited)"
+          - "@executable_path/../Frameworks"
+    scheme:
+      testTargets:
+        - FolderMintTests
+
+  FolderMintTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: FolderMintTests
+    dependencies:
+      - target: FolderMint
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.foldermint.tests
+        GENERATE_INFOPLIST_FILE: true
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/FolderMint.app/Contents/MacOS/FolderMint"
+        BUNDLE_LOADER: "$(TEST_HOST)"

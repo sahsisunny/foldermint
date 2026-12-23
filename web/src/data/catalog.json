@@ -1,0 +1,2207 @@
+{
+  "version": "1.0.0",
+  "totalPacks": 28,
+  "totalIcons": 320,
+  "packs": [
+    {
+      "id": "pack-minimal",
+      "slug": "minimal",
+      "name": "Minimal",
+      "description": "Ten calm, matte folder essentials designed for focus and legibility in light and dark mode.",
+      "cover": "/images/covers/minimal.webp",
+      "count": 10,
+      "icons": [
+        {
+          "id": "minimal-archive",
+          "name": "Archive",
+          "category": "Minimal",
+          "src": "/images/icons/minimal-archive.webp"
+        },
+        {
+          "id": "minimal-code",
+          "name": "Code",
+          "category": "Minimal",
+          "src": "/images/icons/minimal-code.webp"
+        },
+        {
+          "id": "minimal-design",
+          "name": "Design",
+          "category": "Minimal",
+          "src": "/images/icons/minimal-design.webp"
+        },
+        {
+          "id": "minimal-documents",
+          "name": "Documents",
+          "category": "Minimal",
+          "src": "/images/icons/minimal-documents.webp"
+        },
+        {
+          "id": "minimal-notes",
+          "name": "Notes",
+          "category": "Minimal",
+          "src": "/images/icons/minimal-notes.webp"
+        },
+        {
+          "id": "minimal-paper",
+          "name": "Paper",
+          "category": "Minimal",
+          "src": "/images/icons/minimal-paper.webp"
+        },
+        {
+          "id": "minimal-sage",
+          "name": "Sage",
+          "category": "Minimal",
+          "src": "/images/icons/minimal-sage.webp"
+        },
+        {
+          "id": "minimal-sandstone",
+          "name": "Sandstone",
+          "category": "Minimal",
+          "src": "/images/icons/minimal-sandstone.webp"
+        },
+        {
+          "id": "minimal-slate",
+          "name": "Slate",
+          "category": "Minimal",
+          "src": "/images/icons/minimal-slate.webp"
+        },
+        {
+          "id": "minimal-terminal",
+          "name": "Terminal",
+          "category": "Minimal",
+          "src": "/images/icons/minimal-terminal.webp"
+        }
+      ]
+    },
+    {
+      "id": "pack-gradient",
+      "slug": "gradient",
+      "name": "Gradient",
+      "description": "Luminous multi-stop gradients with crisp frosted emblems that make key projects pop.",
+      "cover": "/images/covers/gradient.webp",
+      "count": 10,
+      "icons": [
+        {
+          "id": "gradient-aurora",
+          "name": "Aurora",
+          "category": "Gradient",
+          "src": "/images/icons/gradient-aurora.webp"
+        },
+        {
+          "id": "gradient-berry",
+          "name": "Berry",
+          "category": "Gradient",
+          "src": "/images/icons/gradient-berry.webp"
+        },
+        {
+          "id": "gradient-citrus",
+          "name": "Citrus",
+          "category": "Gradient",
+          "src": "/images/icons/gradient-citrus.webp"
+        },
+        {
+          "id": "gradient-emerald",
+          "name": "Emerald",
+          "category": "Gradient",
+          "src": "/images/icons/gradient-emerald.webp"
+        },
+        {
+          "id": "gradient-lavender",
+          "name": "Lavender",
+          "category": "Gradient",
+          "src": "/images/icons/gradient-lavender.webp"
+        },
+        {
+          "id": "gradient-midnight",
+          "name": "Midnight",
+          "category": "Gradient",
+          "src": "/images/icons/gradient-midnight.webp"
+        },
+        {
+          "id": "gradient-ocean",
+          "name": "Ocean",
+          "category": "Gradient",
+          "src": "/images/icons/gradient-ocean.webp"
+        },
+        {
+          "id": "gradient-peach",
+          "name": "Peach",
+          "category": "Gradient",
+          "src": "/images/icons/gradient-peach.webp"
+        },
+        {
+          "id": "gradient-prism",
+          "name": "Prism",
+          "category": "Gradient",
+          "src": "/images/icons/gradient-prism.webp"
+        },
+        {
+          "id": "gradient-sunset",
+          "name": "Sunset",
+          "category": "Gradient",
+          "src": "/images/icons/gradient-sunset.webp"
+        }
+      ]
+    },
+    {
+      "id": "pack-aesthetic",
+      "slug": "aesthetic",
+      "name": "Aesthetic",
+      "description": "Editorial textures, glass, arches, horizons and botanical silhouettes crafted for curated desktops.",
+      "cover": "/images/covers/aesthetic.webp",
+      "count": 10,
+      "icons": [
+        {
+          "id": "aesthetic-bauhaus",
+          "name": "Bauhaus",
+          "category": "Aesthetic",
+          "src": "/images/icons/aesthetic-bauhaus.webp"
+        },
+        {
+          "id": "aesthetic-blueprint",
+          "name": "Blueprint",
+          "category": "Aesthetic",
+          "src": "/images/icons/aesthetic-blueprint.webp"
+        },
+        {
+          "id": "aesthetic-botanical",
+          "name": "Botanical",
+          "category": "Aesthetic",
+          "src": "/images/icons/aesthetic-botanical.webp"
+        },
+        {
+          "id": "aesthetic-ceramic",
+          "name": "Ceramic",
+          "category": "Aesthetic",
+          "src": "/images/icons/aesthetic-ceramic.webp"
+        },
+        {
+          "id": "aesthetic-horizon",
+          "name": "Dusk Horizon",
+          "category": "Aesthetic",
+          "src": "/images/icons/aesthetic-horizon.webp"
+        },
+        {
+          "id": "aesthetic-film",
+          "name": "Film Grain",
+          "category": "Aesthetic",
+          "src": "/images/icons/aesthetic-film.webp"
+        },
+        {
+          "id": "aesthetic-frosted",
+          "name": "Frosted Glass",
+          "category": "Aesthetic",
+          "src": "/images/icons/aesthetic-frosted.webp"
+        },
+        {
+          "id": "aesthetic-matcha",
+          "name": "Matcha Latte",
+          "category": "Aesthetic",
+          "src": "/images/icons/aesthetic-matcha.webp"
+        },
+        {
+          "id": "aesthetic-twilight",
+          "name": "Twilight",
+          "category": "Aesthetic",
+          "src": "/images/icons/aesthetic-twilight.webp"
+        },
+        {
+          "id": "aesthetic-vinyl",
+          "name": "Vinyl",
+          "category": "Aesthetic",
+          "src": "/images/icons/aesthetic-vinyl.webp"
+        }
+      ]
+    },
+    {
+      "id": "pack-leather",
+      "slug": "leather",
+      "name": "Leather",
+      "description": "Ten tactile full-grain leather folders with saddle stitching, burnished edges, and brass hardware.",
+      "cover": "/images/covers/leather.webp",
+      "count": 10,
+      "icons": [
+        {
+          "id": "leather-pebble",
+          "name": "Black Pebble",
+          "category": "Leather",
+          "src": "/images/icons/leather-pebble.webp"
+        },
+        {
+          "id": "leather-suede",
+          "name": "Caramel Suede",
+          "category": "Leather",
+          "src": "/images/icons/leather-suede.webp"
+        },
+        {
+          "id": "leather-charcoal",
+          "name": "Charcoal Folio",
+          "category": "Leather",
+          "src": "/images/icons/leather-charcoal.webp"
+        },
+        {
+          "id": "leather-cognac",
+          "name": "Cognac",
+          "category": "Leather",
+          "src": "/images/icons/leather-cognac.webp"
+        },
+        {
+          "id": "leather-parchment",
+          "name": "Cream Hide",
+          "category": "Leather",
+          "src": "/images/icons/leather-parchment.webp"
+        },
+        {
+          "id": "leather-espresso",
+          "name": "Espresso",
+          "category": "Leather",
+          "src": "/images/icons/leather-espresso.webp"
+        },
+        {
+          "id": "leather-navy",
+          "name": "Navy Grain",
+          "category": "Leather",
+          "src": "/images/icons/leather-navy.webp"
+        },
+        {
+          "id": "leather-olive",
+          "name": "Olive Hide",
+          "category": "Leather",
+          "src": "/images/icons/leather-olive.webp"
+        },
+        {
+          "id": "leather-oxblood",
+          "name": "Oxblood",
+          "category": "Leather",
+          "src": "/images/icons/leather-oxblood.webp"
+        },
+        {
+          "id": "leather-saddle",
+          "name": "Saddle",
+          "category": "Leather",
+          "src": "/images/icons/leather-saddle.webp"
+        }
+      ]
+    },
+    {
+      "id": "pack-denim",
+      "slug": "denim",
+      "name": "Denim",
+      "description": "Ten selvedge and washed denim folders crafted with twill weave, copper rivets, and contrast topstitching.",
+      "cover": "/images/covers/denim.webp",
+      "count": 10,
+      "icons": [
+        {
+          "id": "denim-sky",
+          "name": "Acid Sky",
+          "category": "Denim",
+          "src": "/images/icons/denim-sky.webp"
+        },
+        {
+          "id": "denim-black",
+          "name": "Black Selvedge",
+          "category": "Denim",
+          "src": "/images/icons/denim-black.webp"
+        },
+        {
+          "id": "denim-chambray",
+          "name": "Chambray",
+          "category": "Denim",
+          "src": "/images/icons/denim-chambray.webp"
+        },
+        {
+          "id": "denim-forest",
+          "name": "Forest Twill",
+          "category": "Denim",
+          "src": "/images/icons/denim-forest.webp"
+        },
+        {
+          "id": "denim-patch",
+          "name": "Heritage Patch",
+          "category": "Denim",
+          "src": "/images/icons/denim-patch.webp"
+        },
+        {
+          "id": "denim-midnight",
+          "name": "Midnight Rinse",
+          "category": "Denim",
+          "src": "/images/icons/denim-midnight.webp"
+        },
+        {
+          "id": "denim-raw",
+          "name": "Raw Indigo",
+          "category": "Denim",
+          "src": "/images/icons/denim-raw.webp"
+        },
+        {
+          "id": "denim-rose",
+          "name": "Rose Wash",
+          "category": "Denim",
+          "src": "/images/icons/denim-rose.webp"
+        },
+        {
+          "id": "denim-sand",
+          "name": "Sand Canvas",
+          "category": "Denim",
+          "src": "/images/icons/denim-sand.webp"
+        },
+        {
+          "id": "denim-vintage",
+          "name": "Vintage Wash",
+          "category": "Denim",
+          "src": "/images/icons/denim-vintage.webp"
+        }
+      ]
+    },
+    {
+      "id": "pack-developer",
+      "slug": "developer",
+      "name": "Developer",
+      "description": "Ten crisp workspace folders built for codebases, APIs, cloud infrastructure, mobile apps, and AI projects.",
+      "cover": "/images/covers/developer.webp",
+      "count": 10,
+      "icons": [
+        {
+          "id": "dev-ai",
+          "name": "AI & ML",
+          "category": "Developer",
+          "src": "/images/icons/dev-ai.webp"
+        },
+        {
+          "id": "dev-api",
+          "name": "API",
+          "category": "Developer",
+          "src": "/images/icons/dev-api.webp"
+        },
+        {
+          "id": "dev-backend",
+          "name": "Backend",
+          "category": "Developer",
+          "src": "/images/icons/dev-backend.webp"
+        },
+        {
+          "id": "dev-cloud",
+          "name": "Cloud",
+          "category": "Developer",
+          "src": "/images/icons/dev-cloud.webp"
+        },
+        {
+          "id": "dev-database",
+          "name": "Database",
+          "category": "Developer",
+          "src": "/images/icons/dev-database.webp"
+        },
+        {
+          "id": "dev-frontend",
+          "name": "Frontend",
+          "category": "Developer",
+          "src": "/images/icons/dev-frontend.webp"
+        },
+        {
+          "id": "dev-git",
+          "name": "Git Repos",
+          "category": "Developer",
+          "src": "/images/icons/dev-git.webp"
+        },
+        {
+          "id": "dev-mobile",
+          "name": "Mobile",
+          "category": "Developer",
+          "src": "/images/icons/dev-mobile.webp"
+        },
+        {
+          "id": "dev-security",
+          "name": "Security",
+          "category": "Developer",
+          "src": "/images/icons/dev-security.webp"
+        },
+        {
+          "id": "dev-testing",
+          "name": "Testing",
+          "category": "Developer",
+          "src": "/images/icons/dev-testing.webp"
+        }
+      ]
+    },
+    {
+      "id": "pack-festivals",
+      "slug": "festivals",
+      "name": "Festivals",
+      "description": "Ten joyful celebration folders spanning Christmas, Diwali, Holi, Eid, Lunar New Year, and seasonal moments.",
+      "cover": "/images/covers/festivals.webp",
+      "count": 10,
+      "icons": [
+        {
+          "id": "fest-celebrate",
+          "name": "Celebration",
+          "category": "Festivals",
+          "src": "/images/icons/fest-celebrate.webp"
+        },
+        {
+          "id": "fest-christmas",
+          "name": "Christmas",
+          "category": "Festivals",
+          "src": "/images/icons/fest-christmas.webp"
+        },
+        {
+          "id": "fest-diwali",
+          "name": "Diwali",
+          "category": "Festivals",
+          "src": "/images/icons/fest-diwali.webp"
+        },
+        {
+          "id": "fest-eid",
+          "name": "Eid",
+          "category": "Festivals",
+          "src": "/images/icons/fest-eid.webp"
+        },
+        {
+          "id": "fest-halloween",
+          "name": "Halloween",
+          "category": "Festivals",
+          "src": "/images/icons/fest-halloween.webp"
+        },
+        {
+          "id": "fest-hanami",
+          "name": "Hanami",
+          "category": "Festivals",
+          "src": "/images/icons/fest-hanami.webp"
+        },
+        {
+          "id": "fest-harvest",
+          "name": "Harvest",
+          "category": "Festivals",
+          "src": "/images/icons/fest-harvest.webp"
+        },
+        {
+          "id": "fest-holi",
+          "name": "Holi",
+          "category": "Festivals",
+          "src": "/images/icons/fest-holi.webp"
+        },
+        {
+          "id": "fest-lunar",
+          "name": "Lunar New Year",
+          "category": "Festivals",
+          "src": "/images/icons/fest-lunar.webp"
+        },
+        {
+          "id": "fest-newyear",
+          "name": "New Year",
+          "category": "Festivals",
+          "src": "/images/icons/fest-newyear.webp"
+        }
+      ]
+    },
+    {
+      "id": "pack-work-office",
+      "slug": "work-office",
+      "name": "Work & Office",
+      "description": "Ten sharp executive folders for finance, meetings, invoices, contracts, and daily operations.",
+      "cover": "/images/covers/work-office.webp",
+      "count": 10,
+      "icons": [
+        {
+          "id": "work-briefcase",
+          "name": "Briefcase",
+          "category": "Work & Office",
+          "src": "/images/icons/work-briefcase.webp"
+        },
+        {
+          "id": "work-clients",
+          "name": "Clients",
+          "category": "Work & Office",
+          "src": "/images/icons/work-clients.webp"
+        },
+        {
+          "id": "work-contracts",
+          "name": "Contracts",
+          "category": "Work & Office",
+          "src": "/images/icons/work-contracts.webp"
+        },
+        {
+          "id": "work-expenses",
+          "name": "Expenses",
+          "category": "Work & Office",
+          "src": "/images/icons/work-expenses.webp"
+        },
+        {
+          "id": "work-finance",
+          "name": "Finance",
+          "category": "Work & Office",
+          "src": "/images/icons/work-finance.webp"
+        },
+        {
+          "id": "work-invoices",
+          "name": "Invoices",
+          "category": "Work & Office",
+          "src": "/images/icons/work-invoices.webp"
+        },
+        {
+          "id": "work-meetings",
+          "name": "Meetings",
+          "category": "Work & Office",
+          "src": "/images/icons/work-meetings.webp"
+        },
+        {
+          "id": "work-hr",
+          "name": "People",
+          "category": "Work & Office",
+          "src": "/images/icons/work-hr.webp"
+        },
+        {
+          "id": "work-reports",
+          "name": "Reports",
+          "category": "Work & Office",
+          "src": "/images/icons/work-reports.webp"
+        },
+        {
+          "id": "work-strategy",
+          "name": "Strategy",
+          "category": "Work & Office",
+          "src": "/images/icons/work-strategy.webp"
+        }
+      ]
+    },
+    {
+      "id": "pack-student",
+      "slug": "student",
+      "name": "Student",
+      "description": "Ten friendly study folders for lectures, exams, homework, labs, textbooks, and campus life.",
+      "cover": "/images/covers/student.webp",
+      "count": 10,
+      "icons": [
+        {
+          "id": "study-notes",
+          "name": "Class Notes",
+          "category": "Student",
+          "src": "/images/icons/study-notes.webp"
+        },
+        {
+          "id": "study-exams",
+          "name": "Exams",
+          "category": "Student",
+          "src": "/images/icons/study-exams.webp"
+        },
+        {
+          "id": "study-history",
+          "name": "History",
+          "category": "Student",
+          "src": "/images/icons/study-history.webp"
+        },
+        {
+          "id": "study-assignments",
+          "name": "Homework",
+          "category": "Student",
+          "src": "/images/icons/study-assignments.webp"
+        },
+        {
+          "id": "study-lectures",
+          "name": "Lectures",
+          "category": "Student",
+          "src": "/images/icons/study-lectures.webp"
+        },
+        {
+          "id": "study-math",
+          "name": "Math",
+          "category": "Student",
+          "src": "/images/icons/study-math.webp"
+        },
+        {
+          "id": "study-planner",
+          "name": "Planner",
+          "category": "Student",
+          "src": "/images/icons/study-planner.webp"
+        },
+        {
+          "id": "study-literature",
+          "name": "Reading",
+          "category": "Student",
+          "src": "/images/icons/study-literature.webp"
+        },
+        {
+          "id": "study-science",
+          "name": "Science",
+          "category": "Student",
+          "src": "/images/icons/study-science.webp"
+        },
+        {
+          "id": "study-graduation",
+          "name": "Thesis",
+          "category": "Student",
+          "src": "/images/icons/study-graduation.webp"
+        }
+      ]
+    },
+    {
+      "id": "pack-creator",
+      "slug": "creator",
+      "name": "Creator",
+      "description": "Ten bold studio folders for video editing, podcasts, photography, thumbnails, scripts, and brand kits.",
+      "cover": "/images/covers/creator.webp",
+      "count": 10,
+      "icons": [
+        {
+          "id": "creator-analytics",
+          "name": "Analytics",
+          "category": "Creator",
+          "src": "/images/icons/creator-analytics.webp"
+        },
+        {
+          "id": "creator-assets",
+          "name": "B-Roll",
+          "category": "Creator",
+          "src": "/images/icons/creator-assets.webp"
+        },
+        {
+          "id": "creator-sponsorships",
+          "name": "Brand Deals",
+          "category": "Creator",
+          "src": "/images/icons/creator-sponsorships.webp"
+        },
+        {
+          "id": "creator-audio",
+          "name": "Podcast",
+          "category": "Creator",
+          "src": "/images/icons/creator-audio.webp"
+        },
+        {
+          "id": "creator-photo",
+          "name": "Raw Photos",
+          "category": "Creator",
+          "src": "/images/icons/creator-photo.webp"
+        },
+        {
+          "id": "creator-social",
+          "name": "Reels & Shorts",
+          "category": "Creator",
+          "src": "/images/icons/creator-social.webp"
+        },
+        {
+          "id": "creator-scripts",
+          "name": "Scripts",
+          "category": "Creator",
+          "src": "/images/icons/creator-scripts.webp"
+        },
+        {
+          "id": "creator-music",
+          "name": "Sound FX",
+          "category": "Creator",
+          "src": "/images/icons/creator-music.webp"
+        },
+        {
+          "id": "creator-thumbnails",
+          "name": "Thumbnails",
+          "category": "Creator",
+          "src": "/images/icons/creator-thumbnails.webp"
+        },
+        {
+          "id": "creator-video",
+          "name": "Video Edit",
+          "category": "Creator",
+          "src": "/images/icons/creator-video.webp"
+        }
+      ]
+    },
+    {
+      "id": "pack-indian-folk-art",
+      "slug": "indian-folk-art",
+      "name": "Indian Folk Art",
+      "description": "Ten vibrant heritage folders inspired by Warli, Madhubani, Kolam, Gond, Paisley, and block print motifs.",
+      "cover": "/images/covers/indian-folk-art.webp",
+      "count": 10,
+      "icons": [
+        {
+          "id": "folk-blockprint",
+          "name": "Block Print",
+          "category": "Indian Folk Art",
+          "src": "/images/icons/folk-blockprint.webp"
+        },
+        {
+          "id": "folk-gond",
+          "name": "Gond",
+          "category": "Indian Folk Art",
+          "src": "/images/icons/folk-gond.webp"
+        },
+        {
+          "id": "folk-kalamkari",
+          "name": "Kalamkari",
+          "category": "Indian Folk Art",
+          "src": "/images/icons/folk-kalamkari.webp"
+        },
+        {
+          "id": "folk-kolam",
+          "name": "Kolam",
+          "category": "Indian Folk Art",
+          "src": "/images/icons/folk-kolam.webp"
+        },
+        {
+          "id": "folk-pichwai",
+          "name": "Lotus Pond",
+          "category": "Indian Folk Art",
+          "src": "/images/icons/folk-pichwai.webp"
+        },
+        {
+          "id": "folk-madhubani",
+          "name": "Madhubani",
+          "category": "Indian Folk Art",
+          "src": "/images/icons/folk-madhubani.webp"
+        },
+        {
+          "id": "folk-mandala",
+          "name": "Mandala",
+          "category": "Indian Folk Art",
+          "src": "/images/icons/folk-mandala.webp"
+        },
+        {
+          "id": "folk-kutch",
+          "name": "Mirror Work",
+          "category": "Indian Folk Art",
+          "src": "/images/icons/folk-kutch.webp"
+        },
+        {
+          "id": "folk-paisley",
+          "name": "Paisley",
+          "category": "Indian Folk Art",
+          "src": "/images/icons/folk-paisley.webp"
+        },
+        {
+          "id": "folk-warli",
+          "name": "Warli",
+          "category": "Indian Folk Art",
+          "src": "/images/icons/folk-warli.webp"
+        }
+      ]
+    },
+    {
+      "id": "pack-travel-rides",
+      "slug": "travel-rides",
+      "name": "Travel & Rides",
+      "description": "Ten adventure-ready folders for road trips, flights, passports, motorcycles, trains, and itineraries.",
+      "cover": "/images/covers/travel-rides.webp",
+      "count": 10,
+      "icons": [
+        {
+          "id": "travel-camping",
+          "name": "Camping",
+          "category": "Travel & Rides",
+          "src": "/images/icons/travel-camping.webp"
+        },
+        {
+          "id": "travel-beach",
+          "name": "Coastal",
+          "category": "Travel & Rides",
+          "src": "/images/icons/travel-beach.webp"
+        },
+        {
+          "id": "travel-flights",
+          "name": "Flights",
+          "category": "Travel & Rides",
+          "src": "/images/icons/travel-flights.webp"
+        },
+        {
+          "id": "travel-luggage",
+          "name": "Luggage",
+          "category": "Travel & Rides",
+          "src": "/images/icons/travel-luggage.webp"
+        },
+        {
+          "id": "travel-maps",
+          "name": "Maps",
+          "category": "Travel & Rides",
+          "src": "/images/icons/travel-maps.webp"
+        },
+        {
+          "id": "travel-mountains",
+          "name": "Mountains",
+          "category": "Travel & Rides",
+          "src": "/images/icons/travel-mountains.webp"
+        },
+        {
+          "id": "travel-passport",
+          "name": "Passport",
+          "category": "Travel & Rides",
+          "src": "/images/icons/travel-passport.webp"
+        },
+        {
+          "id": "travel-rail",
+          "name": "Rail Pass",
+          "category": "Travel & Rides",
+          "src": "/images/icons/travel-rail.webp"
+        },
+        {
+          "id": "travel-roadtrip",
+          "name": "Road Trip",
+          "category": "Travel & Rides",
+          "src": "/images/icons/travel-roadtrip.webp"
+        },
+        {
+          "id": "travel-moto",
+          "name": "Superbike",
+          "category": "Travel & Rides",
+          "src": "/images/icons/travel-moto.webp"
+        }
+      ]
+    },
+    {
+      "id": "pack-cute-pastel",
+      "slug": "cute-pastel",
+      "name": "Cute & Pastel",
+      "description": "Ten soft, joyful pastel folders featuring clouds, bows, sparkles, berries, hearts, and cozy vibes.",
+      "cover": "/images/covers/cute-pastel.webp",
+      "count": 10,
+      "icons": [
+        {
+          "id": "pastel-strawberry",
+          "name": "Berry Milk",
+          "category": "Cute & Pastel",
+          "src": "/images/icons/pastel-strawberry.webp"
+        },
+        {
+          "id": "pastel-boba",
+          "name": "Boba Tea",
+          "category": "Cute & Pastel",
+          "src": "/images/icons/pastel-boba.webp"
+        },
+        {
+          "id": "pastel-cloud",
+          "name": "Daydream",
+          "category": "Cute & Pastel",
+          "src": "/images/icons/pastel-cloud.webp"
+        },
+        {
+          "id": "pastel-cat",
+          "name": "Kitty",
+          "category": "Cute & Pastel",
+          "src": "/images/icons/pastel-cat.webp"
+        },
+        {
+          "id": "pastel-bow",
+          "name": "Ribbon Bow",
+          "category": "Cute & Pastel",
+          "src": "/images/icons/pastel-bow.webp"
+        },
+        {
+          "id": "pastel-moon",
+          "name": "Sleepy Moon",
+          "category": "Cute & Pastel",
+          "src": "/images/icons/pastel-moon.webp"
+        },
+        {
+          "id": "pastel-tulip",
+          "name": "Soft Mint",
+          "category": "Cute & Pastel",
+          "src": "/images/icons/pastel-tulip.webp"
+        },
+        {
+          "id": "pastel-star",
+          "name": "Starlight",
+          "category": "Cute & Pastel",
+          "src": "/images/icons/pastel-star.webp"
+        },
+        {
+          "id": "pastel-heart",
+          "name": "Sweetheart",
+          "category": "Cute & Pastel",
+          "src": "/images/icons/pastel-heart.webp"
+        },
+        {
+          "id": "pastel-bear",
+          "name": "Teddy",
+          "category": "Cute & Pastel",
+          "src": "/images/icons/pastel-bear.webp"
+        }
+      ]
+    },
+    {
+      "id": "pack-style-self",
+      "slug": "style-self",
+      "name": "Style & Self",
+      "description": "Ten refined editorial folders for wardrobe, skincare, journaling, fragrance, lookbooks, and self-care.",
+      "cover": "/images/covers/style-self.webp",
+      "count": 10,
+      "icons": [
+        {
+          "id": "style-makeup",
+          "name": "Beauty",
+          "category": "Style & Self",
+          "src": "/images/icons/style-makeup.webp"
+        },
+        {
+          "id": "style-eyewear",
+          "name": "Eyewear",
+          "category": "Style & Self",
+          "src": "/images/icons/style-eyewear.webp"
+        },
+        {
+          "id": "style-perfume",
+          "name": "Fragrance",
+          "category": "Style & Self",
+          "src": "/images/icons/style-perfume.webp"
+        },
+        {
+          "id": "style-jewelry",
+          "name": "Jewelry",
+          "category": "Style & Self",
+          "src": "/images/icons/style-jewelry.webp"
+        },
+        {
+          "id": "style-journal",
+          "name": "Journal",
+          "category": "Style & Self",
+          "src": "/images/icons/style-journal.webp"
+        },
+        {
+          "id": "style-lookbook",
+          "name": "Lookbook",
+          "category": "Style & Self",
+          "src": "/images/icons/style-lookbook.webp"
+        },
+        {
+          "id": "style-capsule",
+          "name": "Monogram Silk",
+          "category": "Style & Self",
+          "src": "/images/icons/style-capsule.webp"
+        },
+        {
+          "id": "style-spa",
+          "name": "Self-Care",
+          "category": "Style & Self",
+          "src": "/images/icons/style-spa.webp"
+        },
+        {
+          "id": "style-skincare",
+          "name": "Skincare",
+          "category": "Style & Self",
+          "src": "/images/icons/style-skincare.webp"
+        },
+        {
+          "id": "style-wardrobe",
+          "name": "Wardrobe",
+          "category": "Style & Self",
+          "src": "/images/icons/style-wardrobe.webp"
+        }
+      ]
+    },
+    {
+      "id": "pack-devotion",
+      "slug": "devotion",
+      "name": "Devotion",
+      "description": "Ten serene, respectful spiritual folders for prayers, chants, sacred texts, temples, and mindfulness.",
+      "cover": "/images/covers/devotion.webp",
+      "count": 10,
+      "icons": [
+        {
+          "id": "dev-aarti",
+          "name": "Aarti Flame",
+          "category": "Devotion",
+          "src": "/images/icons/dev-aarti.webp"
+        },
+        {
+          "id": "dev-crescent",
+          "name": "Crescent Light",
+          "category": "Devotion",
+          "src": "/images/icons/dev-crescent.webp"
+        },
+        {
+          "id": "dev-dharma",
+          "name": "Dharma Wheel",
+          "category": "Devotion",
+          "src": "/images/icons/dev-dharma.webp"
+        },
+        {
+          "id": "dev-grace",
+          "name": "Grace Cross",
+          "category": "Devotion",
+          "src": "/images/icons/dev-grace.webp"
+        },
+        {
+          "id": "dev-peace",
+          "name": "Peace Dove",
+          "category": "Devotion",
+          "src": "/images/icons/dev-peace.webp"
+        },
+        {
+          "id": "dev-candle",
+          "name": "Prayer Candle",
+          "category": "Devotion",
+          "src": "/images/icons/dev-candle.webp"
+        },
+        {
+          "id": "dev-lotus",
+          "name": "Sacred Lotus",
+          "category": "Devotion",
+          "src": "/images/icons/dev-lotus.webp"
+        },
+        {
+          "id": "dev-arch",
+          "name": "Sanctuary",
+          "category": "Devotion",
+          "src": "/images/icons/dev-arch.webp"
+        },
+        {
+          "id": "dev-scripture",
+          "name": "Scripture",
+          "category": "Devotion",
+          "src": "/images/icons/dev-scripture.webp"
+        },
+        {
+          "id": "dev-bell",
+          "name": "Temple Bell",
+          "category": "Devotion",
+          "src": "/images/icons/dev-bell.webp"
+        }
+      ]
+    },
+    {
+      "id": "pack-norse-myth",
+      "slug": "norse-myth",
+      "name": "Norse Myth",
+      "description": "Ten forged, rune-carved folders inspired by frost iron, oak shields, ravens, runestones, and the World Tree.",
+      "cover": "/images/covers/norse-myth.webp",
+      "count": 10,
+      "icons": [
+        {
+          "id": "norse-hammer",
+          "name": "Forged Hammer",
+          "category": "Norse Myth",
+          "src": "/images/icons/norse-hammer.webp"
+        },
+        {
+          "id": "norse-axe",
+          "name": "Frost Axe",
+          "category": "Norse Myth",
+          "src": "/images/icons/norse-axe.webp"
+        },
+        {
+          "id": "norse-horn",
+          "name": "Mead Horn",
+          "category": "Norse Myth",
+          "src": "/images/icons/norse-horn.webp"
+        },
+        {
+          "id": "norse-aurora",
+          "name": "Nordic Sky",
+          "category": "Norse Myth",
+          "src": "/images/icons/norse-aurora.webp"
+        },
+        {
+          "id": "norse-shield",
+          "name": "Oak Shield",
+          "category": "Norse Myth",
+          "src": "/images/icons/norse-shield.webp"
+        },
+        {
+          "id": "norse-runestone",
+          "name": "Runestone",
+          "category": "Norse Myth",
+          "src": "/images/icons/norse-runestone.webp"
+        },
+        {
+          "id": "norse-raven",
+          "name": "Twin Ravens",
+          "category": "Norse Myth",
+          "src": "/images/icons/norse-raven.webp"
+        },
+        {
+          "id": "norse-knot",
+          "name": "Valkyrie Knot",
+          "category": "Norse Myth",
+          "src": "/images/icons/norse-knot.webp"
+        },
+        {
+          "id": "norse-compass",
+          "name": "Wayfinder",
+          "category": "Norse Myth",
+          "src": "/images/icons/norse-compass.webp"
+        },
+        {
+          "id": "norse-tree",
+          "name": "World Tree",
+          "category": "Norse Myth",
+          "src": "/images/icons/norse-tree.webp"
+        }
+      ]
+    },
+    {
+      "id": "pack-dark-sorcery",
+      "slug": "dark-sorcery",
+      "name": "Dark Sorcery",
+      "description": "Ten atmospheric arcane folders featuring spellbooks, runes, potions, crystals, eclipses, and shadow mist.",
+      "cover": "/images/covers/dark-sorcery.webp",
+      "count": 10,
+      "icons": [
+        {
+          "id": "sorcery-eclipse",
+          "name": "Blood Eclipse",
+          "category": "Dark Sorcery",
+          "src": "/images/icons/sorcery-eclipse.webp"
+        },
+        {
+          "id": "sorcery-ember",
+          "name": "Cinder",
+          "category": "Dark Sorcery",
+          "src": "/images/icons/sorcery-ember.webp"
+        },
+        {
+          "id": "sorcery-potion",
+          "name": "Elixir",
+          "category": "Dark Sorcery",
+          "src": "/images/icons/sorcery-potion.webp"
+        },
+        {
+          "id": "sorcery-grimoire",
+          "name": "Grimoire",
+          "category": "Dark Sorcery",
+          "src": "/images/icons/sorcery-grimoire.webp"
+        },
+        {
+          "id": "sorcery-feather",
+          "name": "Raven Quill",
+          "category": "Dark Sorcery",
+          "src": "/images/icons/sorcery-feather.webp"
+        },
+        {
+          "id": "sorcery-portal",
+          "name": "Rift",
+          "category": "Dark Sorcery",
+          "src": "/images/icons/sorcery-portal.webp"
+        },
+        {
+          "id": "sorcery-altar",
+          "name": "Rune Circle",
+          "category": "Dark Sorcery",
+          "src": "/images/icons/sorcery-altar.webp"
+        },
+        {
+          "id": "sorcery-mirror",
+          "name": "Scrying Glass",
+          "category": "Dark Sorcery",
+          "src": "/images/icons/sorcery-mirror.webp"
+        },
+        {
+          "id": "sorcery-lantern",
+          "name": "Soul Lantern",
+          "category": "Dark Sorcery",
+          "src": "/images/icons/sorcery-lantern.webp"
+        },
+        {
+          "id": "sorcery-crystal",
+          "name": "Void Crystal",
+          "category": "Dark Sorcery",
+          "src": "/images/icons/sorcery-crystal.webp"
+        }
+      ]
+    },
+    {
+      "id": "pack-night-city",
+      "slug": "night-city",
+      "name": "Night City",
+      "description": "Ten neon-lit urban folders inspired by rain-slicked rooftops, synthwave highways, transit maps, and midnight towers.",
+      "cover": "/images/covers/night-city.webp",
+      "count": 10,
+      "icons": [
+        {
+          "id": "city-bridge",
+          "name": "Harbor Bridge",
+          "category": "Night City",
+          "src": "/images/icons/city-bridge.webp"
+        },
+        {
+          "id": "city-arcade",
+          "name": "Late Arcade",
+          "category": "Night City",
+          "src": "/images/icons/city-arcade.webp"
+        },
+        {
+          "id": "city-rain",
+          "name": "Midnight Rain",
+          "category": "Night City",
+          "src": "/images/icons/city-rain.webp"
+        },
+        {
+          "id": "city-neon",
+          "name": "Neon Alley",
+          "category": "Night City",
+          "src": "/images/icons/city-neon.webp"
+        },
+        {
+          "id": "city-highway",
+          "name": "Overpass",
+          "category": "Night City",
+          "src": "/images/icons/city-highway.webp"
+        },
+        {
+          "id": "city-rooftop",
+          "name": "Penthouse",
+          "category": "Night City",
+          "src": "/images/icons/city-rooftop.webp"
+        },
+        {
+          "id": "city-beacon",
+          "name": "Radio Tower",
+          "category": "Night City",
+          "src": "/images/icons/city-beacon.webp"
+        },
+        {
+          "id": "city-skyline",
+          "name": "Skyline",
+          "category": "Night City",
+          "src": "/images/icons/city-skyline.webp"
+        },
+        {
+          "id": "city-metro",
+          "name": "Subway",
+          "category": "Night City",
+          "src": "/images/icons/city-metro.webp"
+        },
+        {
+          "id": "city-synth",
+          "name": "Synthwave",
+          "category": "Night City",
+          "src": "/images/icons/city-synth.webp"
+        }
+      ]
+    },
+    {
+      "id": "pack-nature-seasons",
+      "slug": "nature-seasons",
+      "name": "Nature & Blossom",
+      "description": "Twenty organic outdoor and botanical folders spanning seasons, forests, deserts, sakura, lotus, rose, and wildflowers.",
+      "cover": "/images/covers/nature-seasons.webp",
+      "count": 20,
+      "icons": [
+        {
+          "id": "nature-autumn",
+          "name": "Autumn",
+          "category": "Nature & Blossom",
+          "src": "/images/icons/nature-autumn.webp"
+        },
+        {
+          "id": "blossom-daisy",
+          "name": "Daisy",
+          "category": "Nature & Blossom",
+          "src": "/images/icons/blossom-daisy.webp"
+        },
+        {
+          "id": "nature-arctic",
+          "name": "Glacier",
+          "category": "Nature & Blossom",
+          "src": "/images/icons/nature-arctic.webp"
+        },
+        {
+          "id": "blossom-hibiscus",
+          "name": "Hibiscus",
+          "category": "Nature & Blossom",
+          "src": "/images/icons/blossom-hibiscus.webp"
+        },
+        {
+          "id": "blossom-lavender",
+          "name": "Lavender Bloom",
+          "category": "Nature & Blossom",
+          "src": "/images/icons/blossom-lavender.webp"
+        },
+        {
+          "id": "blossom-lotus",
+          "name": "Lotus",
+          "category": "Nature & Blossom",
+          "src": "/images/icons/blossom-lotus.webp"
+        },
+        {
+          "id": "blossom-marigold",
+          "name": "Marigold",
+          "category": "Nature & Blossom",
+          "src": "/images/icons/blossom-marigold.webp"
+        },
+        {
+          "id": "nature-meadow",
+          "name": "Meadow",
+          "category": "Nature & Blossom",
+          "src": "/images/icons/nature-meadow.webp"
+        },
+        {
+          "id": "nature-rainforest",
+          "name": "Monsoon",
+          "category": "Nature & Blossom",
+          "src": "/images/icons/nature-rainforest.webp"
+        },
+        {
+          "id": "nature-forest",
+          "name": "Pine Forest",
+          "category": "Nature & Blossom",
+          "src": "/images/icons/nature-forest.webp"
+        },
+        {
+          "id": "nature-canyon",
+          "name": "Red Canyon",
+          "category": "Nature & Blossom",
+          "src": "/images/icons/nature-canyon.webp"
+        },
+        {
+          "id": "blossom-sakura",
+          "name": "Sakura",
+          "category": "Nature & Blossom",
+          "src": "/images/icons/blossom-sakura.webp"
+        },
+        {
+          "id": "nature-desert",
+          "name": "Sand Dunes",
+          "category": "Nature & Blossom",
+          "src": "/images/icons/nature-desert.webp"
+        },
+        {
+          "id": "nature-spring",
+          "name": "Spring",
+          "category": "Nature & Blossom",
+          "src": "/images/icons/nature-spring.webp"
+        },
+        {
+          "id": "nature-summer",
+          "name": "Summer",
+          "category": "Nature & Blossom",
+          "src": "/images/icons/nature-summer.webp"
+        },
+        {
+          "id": "blossom-sunflower",
+          "name": "Sunflower",
+          "category": "Nature & Blossom",
+          "src": "/images/icons/blossom-sunflower.webp"
+        },
+        {
+          "id": "blossom-tulip",
+          "name": "Tulip",
+          "category": "Nature & Blossom",
+          "src": "/images/icons/blossom-tulip.webp"
+        },
+        {
+          "id": "blossom-rose",
+          "name": "Velvet Rose",
+          "category": "Nature & Blossom",
+          "src": "/images/icons/blossom-rose.webp"
+        },
+        {
+          "id": "nature-winter",
+          "name": "Winter",
+          "category": "Nature & Blossom",
+          "src": "/images/icons/nature-winter.webp"
+        },
+        {
+          "id": "blossom-wisteria",
+          "name": "Wisteria",
+          "category": "Nature & Blossom",
+          "src": "/images/icons/blossom-wisteria.webp"
+        }
+      ]
+    },
+    {
+      "id": "pack-retro-tech",
+      "slug": "retro-tech",
+      "name": "Retro Tech",
+      "description": "Ten nostalgic hardware folders celebrating floppy disks, CRT monitors, cassettes, pixel grids, and beige plastics.",
+      "cover": "/images/covers/retro-tech.webp",
+      "count": 10,
+      "icons": [
+        {
+          "id": "retro-gamepad",
+          "name": "8-Bit Pad",
+          "category": "Retro Tech",
+          "src": "/images/icons/retro-gamepad.webp"
+        },
+        {
+          "id": "retro-synth",
+          "name": "Analog Synth",
+          "category": "Retro Tech",
+          "src": "/images/icons/retro-synth.webp"
+        },
+        {
+          "id": "retro-crt",
+          "name": "Classic CRT",
+          "category": "Retro Tech",
+          "src": "/images/icons/retro-crt.webp"
+        },
+        {
+          "id": "retro-floppy",
+          "name": "Floppy Disk",
+          "category": "Retro Tech",
+          "src": "/images/icons/retro-floppy.webp"
+        },
+        {
+          "id": "retro-polaroid",
+          "name": "Instant Cam",
+          "category": "Retro Tech",
+          "src": "/images/icons/retro-polaroid.webp"
+        },
+        {
+          "id": "retro-vinyl",
+          "name": "LP Deck",
+          "category": "Retro Tech",
+          "src": "/images/icons/retro-vinyl.webp"
+        },
+        {
+          "id": "retro-cassette",
+          "name": "Mixtape",
+          "category": "Retro Tech",
+          "src": "/images/icons/retro-cassette.webp"
+        },
+        {
+          "id": "retro-pixel",
+          "name": "Pixel Grid",
+          "category": "Retro Tech",
+          "src": "/images/icons/retro-pixel.webp"
+        },
+        {
+          "id": "retro-dial",
+          "name": "Radio Dial",
+          "category": "Retro Tech",
+          "src": "/images/icons/retro-dial.webp"
+        },
+        {
+          "id": "retro-vhs",
+          "name": "VHS Sleeve",
+          "category": "Retro Tech",
+          "src": "/images/icons/retro-vhs.webp"
+        }
+      ]
+    },
+    {
+      "id": "pack-paper-craft",
+      "slug": "paper-craft",
+      "name": "Paper & Craft",
+      "description": "Ten tactile stationery folders made with kraft paper, washi tape, wax seals, origami folds, and grid pads.",
+      "cover": "/images/covers/paper-craft.webp",
+      "count": 10,
+      "icons": [
+        {
+          "id": "craft-corrugated",
+          "name": "Cardboard",
+          "category": "Paper & Craft",
+          "src": "/images/icons/craft-corrugated.webp"
+        },
+        {
+          "id": "craft-manila",
+          "name": "Classic Manila",
+          "category": "Paper & Craft",
+          "src": "/images/icons/craft-manila.webp"
+        },
+        {
+          "id": "craft-dot",
+          "name": "Dot Journal",
+          "category": "Paper & Craft",
+          "src": "/images/icons/craft-dot.webp"
+        },
+        {
+          "id": "craft-grid",
+          "name": "Graph Pad",
+          "category": "Paper & Craft",
+          "src": "/images/icons/craft-grid.webp"
+        },
+        {
+          "id": "craft-kraft",
+          "name": "Kraft Paper",
+          "category": "Paper & Craft",
+          "src": "/images/icons/craft-kraft.webp"
+        },
+        {
+          "id": "craft-origami",
+          "name": "Origami",
+          "category": "Paper & Craft",
+          "src": "/images/icons/craft-origami.webp"
+        },
+        {
+          "id": "craft-polaroid",
+          "name": "Scrapbook",
+          "category": "Paper & Craft",
+          "src": "/images/icons/craft-polaroid.webp"
+        },
+        {
+          "id": "craft-blueprint",
+          "name": "Tracing Paper",
+          "category": "Paper & Craft",
+          "src": "/images/icons/craft-blueprint.webp"
+        },
+        {
+          "id": "craft-washi",
+          "name": "Washi Tape",
+          "category": "Paper & Craft",
+          "src": "/images/icons/craft-washi.webp"
+        },
+        {
+          "id": "craft-waxseal",
+          "name": "Wax Seal",
+          "category": "Paper & Craft",
+          "src": "/images/icons/craft-waxseal.webp"
+        }
+      ]
+    },
+    {
+      "id": "pack-space",
+      "slug": "space",
+      "name": "Space",
+      "description": "Ten cosmic folders exploring ringed planets, nebulae, eclipses, rockets, comets, and deep starfields.",
+      "cover": "/images/covers/space.webp",
+      "count": 10,
+      "icons": [
+        {
+          "id": "space-comet",
+          "name": "Comet",
+          "category": "Space",
+          "src": "/images/icons/space-comet.webp"
+        },
+        {
+          "id": "space-rocket",
+          "name": "Launch",
+          "category": "Space",
+          "src": "/images/icons/space-rocket.webp"
+        },
+        {
+          "id": "space-moon",
+          "name": "Lunar Surface",
+          "category": "Space",
+          "src": "/images/icons/space-moon.webp"
+        },
+        {
+          "id": "space-nebula",
+          "name": "Nebula",
+          "category": "Space",
+          "src": "/images/icons/space-nebula.webp"
+        },
+        {
+          "id": "space-mars",
+          "name": "Red Planet",
+          "category": "Space",
+          "src": "/images/icons/space-mars.webp"
+        },
+        {
+          "id": "space-saturn",
+          "name": "Ringed Planet",
+          "category": "Space",
+          "src": "/images/icons/space-saturn.webp"
+        },
+        {
+          "id": "space-orbit",
+          "name": "Satellite",
+          "category": "Space",
+          "src": "/images/icons/space-orbit.webp"
+        },
+        {
+          "id": "space-blackhole",
+          "name": "Singularity",
+          "category": "Space",
+          "src": "/images/icons/space-blackhole.webp"
+        },
+        {
+          "id": "space-constellation",
+          "name": "Star Map",
+          "category": "Space",
+          "src": "/images/icons/space-constellation.webp"
+        },
+        {
+          "id": "space-supernova",
+          "name": "Supernova",
+          "category": "Space",
+          "src": "/images/icons/space-supernova.webp"
+        }
+      ]
+    },
+    {
+      "id": "pack-gaming",
+      "slug": "gaming",
+      "name": "Gaming",
+      "description": "Ten high-energy folders for PC rigs, controllers, RPGs, esports, pixel worlds, and game libraries.",
+      "cover": "/images/covers/gaming.webp",
+      "count": 10,
+      "icons": [
+        {
+          "id": "game-trophy",
+          "name": "Achievements",
+          "category": "Gaming",
+          "src": "/images/icons/game-trophy.webp"
+        },
+        {
+          "id": "game-arcade",
+          "name": "High Score",
+          "category": "Gaming",
+          "src": "/images/icons/game-arcade.webp"
+        },
+        {
+          "id": "game-rpg",
+          "name": "Quest RPG",
+          "category": "Gaming",
+          "src": "/images/icons/game-rpg.webp"
+        },
+        {
+          "id": "game-rgb",
+          "name": "RGB Rig",
+          "category": "Gaming",
+          "src": "/images/icons/game-rgb.webp"
+        },
+        {
+          "id": "game-racing",
+          "name": "Racing",
+          "category": "Gaming",
+          "src": "/images/icons/game-racing.webp"
+        },
+        {
+          "id": "game-save",
+          "name": "Save Files",
+          "category": "Gaming",
+          "src": "/images/icons/game-save.webp"
+        },
+        {
+          "id": "game-stream",
+          "name": "Streaming",
+          "category": "Gaming",
+          "src": "/images/icons/game-stream.webp"
+        },
+        {
+          "id": "game-dice",
+          "name": "Tabletop",
+          "category": "Gaming",
+          "src": "/images/icons/game-dice.webp"
+        },
+        {
+          "id": "game-fps",
+          "name": "Tactical",
+          "category": "Gaming",
+          "src": "/images/icons/game-fps.webp"
+        },
+        {
+          "id": "game-headset",
+          "name": "Voice & Team",
+          "category": "Gaming",
+          "src": "/images/icons/game-headset.webp"
+        }
+      ]
+    },
+    {
+      "id": "pack-food-kitchen",
+      "slug": "food-kitchen",
+      "name": "Food & Kitchen",
+      "description": "Ten delicious folders for recipes, meal prep, coffee notes, baking, spices, and restaurant guides.",
+      "cover": "/images/covers/food-kitchen.webp",
+      "count": 10,
+      "icons": [
+        {
+          "id": "food-baking",
+          "name": "Bakery",
+          "category": "Food & Kitchen",
+          "src": "/images/icons/food-baking.webp"
+        },
+        {
+          "id": "food-tea",
+          "name": "Chai & Tea",
+          "category": "Food & Kitchen",
+          "src": "/images/icons/food-tea.webp"
+        },
+        {
+          "id": "food-coffee",
+          "name": "Coffee",
+          "category": "Food & Kitchen",
+          "src": "/images/icons/food-coffee.webp"
+        },
+        {
+          "id": "food-dessert",
+          "name": "Desserts",
+          "category": "Food & Kitchen",
+          "src": "/images/icons/food-dessert.webp"
+        },
+        {
+          "id": "food-cocktails",
+          "name": "Drinks",
+          "category": "Food & Kitchen",
+          "src": "/images/icons/food-cocktails.webp"
+        },
+        {
+          "id": "food-salad",
+          "name": "Healthy",
+          "category": "Food & Kitchen",
+          "src": "/images/icons/food-salad.webp"
+        },
+        {
+          "id": "food-recipes",
+          "name": "Recipes",
+          "category": "Food & Kitchen",
+          "src": "/images/icons/food-recipes.webp"
+        },
+        {
+          "id": "food-spices",
+          "name": "Spices",
+          "category": "Food & Kitchen",
+          "src": "/images/icons/food-spices.webp"
+        },
+        {
+          "id": "food-sushi",
+          "name": "Sushi",
+          "category": "Food & Kitchen",
+          "src": "/images/icons/food-sushi.webp"
+        },
+        {
+          "id": "food-pizza",
+          "name": "Takeout",
+          "category": "Food & Kitchen",
+          "src": "/images/icons/food-pizza.webp"
+        }
+      ]
+    },
+    {
+      "id": "pack-fitness-sports",
+      "slug": "fitness-sports",
+      "name": "Fitness & Sports",
+      "description": "Ten energetic folders for workouts, running, cricket, football, yoga, cycling, and match highlights.",
+      "cover": "/images/covers/fitness-sports.webp",
+      "count": 10,
+      "icons": [
+        {
+          "id": "fit-cricket",
+          "name": "Cricket",
+          "category": "Fitness & Sports",
+          "src": "/images/icons/fit-cricket.webp"
+        },
+        {
+          "id": "fit-cycling",
+          "name": "Cycling",
+          "category": "Fitness & Sports",
+          "src": "/images/icons/fit-cycling.webp"
+        },
+        {
+          "id": "fit-football",
+          "name": "Football",
+          "category": "Fitness & Sports",
+          "src": "/images/icons/fit-football.webp"
+        },
+        {
+          "id": "fit-basketball",
+          "name": "Hoops",
+          "category": "Fitness & Sports",
+          "src": "/images/icons/fit-basketball.webp"
+        },
+        {
+          "id": "fit-stats",
+          "name": "PRs & Logs",
+          "category": "Fitness & Sports",
+          "src": "/images/icons/fit-stats.webp"
+        },
+        {
+          "id": "fit-running",
+          "name": "Running",
+          "category": "Fitness & Sports",
+          "src": "/images/icons/fit-running.webp"
+        },
+        {
+          "id": "fit-gym",
+          "name": "Strength",
+          "category": "Fitness & Sports",
+          "src": "/images/icons/fit-gym.webp"
+        },
+        {
+          "id": "fit-swim",
+          "name": "Swimming",
+          "category": "Fitness & Sports",
+          "src": "/images/icons/fit-swim.webp"
+        },
+        {
+          "id": "fit-tennis",
+          "name": "Tennis",
+          "category": "Fitness & Sports",
+          "src": "/images/icons/fit-tennis.webp"
+        },
+        {
+          "id": "fit-yoga",
+          "name": "Yoga",
+          "category": "Fitness & Sports",
+          "src": "/images/icons/fit-yoga.webp"
+        }
+      ]
+    },
+    {
+      "id": "pack-wedding",
+      "slug": "wedding",
+      "name": "Wedding",
+      "description": "Ten timeless keepsake folders for ceremonies, vows, photography, invites, venues, and honeymoons.",
+      "cover": "/images/covers/wedding.webp",
+      "count": 10,
+      "icons": [
+        {
+          "id": "wed-photos",
+          "name": "Album",
+          "category": "Wedding",
+          "src": "/images/icons/wed-photos.webp"
+        },
+        {
+          "id": "wed-bouquet",
+          "name": "Florals",
+          "category": "Wedding",
+          "src": "/images/icons/wed-bouquet.webp"
+        },
+        {
+          "id": "wed-guests",
+          "name": "Guest List",
+          "category": "Wedding",
+          "src": "/images/icons/wed-guests.webp"
+        },
+        {
+          "id": "wed-honeymoon",
+          "name": "Honeymoon",
+          "category": "Wedding",
+          "src": "/images/icons/wed-honeymoon.webp"
+        },
+        {
+          "id": "wed-invites",
+          "name": "Invitations",
+          "category": "Wedding",
+          "src": "/images/icons/wed-invites.webp"
+        },
+        {
+          "id": "wed-mehndi",
+          "name": "Mehndi",
+          "category": "Wedding",
+          "src": "/images/icons/wed-mehndi.webp"
+        },
+        {
+          "id": "wed-sangeet",
+          "name": "Sangeet",
+          "category": "Wedding",
+          "src": "/images/icons/wed-sangeet.webp"
+        },
+        {
+          "id": "wed-rings",
+          "name": "The Rings",
+          "category": "Wedding",
+          "src": "/images/icons/wed-rings.webp"
+        },
+        {
+          "id": "wed-venue",
+          "name": "Venue",
+          "category": "Wedding",
+          "src": "/images/icons/wed-venue.webp"
+        },
+        {
+          "id": "wed-vows",
+          "name": "Vows",
+          "category": "Wedding",
+          "src": "/images/icons/wed-vows.webp"
+        }
+      ]
+    },
+    {
+      "id": "pack-legends-one",
+      "slug": "legends-one",
+      "name": "Marvel",
+      "description": "Twenty-five hero folders uniting Iron Man, Captain America, Thor, Hulk, Spider-Man, Wolverine, Deadpool, and cosmic icons.",
+      "cover": "/images/covers/legends-one.webp",
+      "count": 25,
+      "icons": [
+        {
+          "id": "legend-quantum-shrink",
+          "name": "Ant-Man",
+          "category": "Marvel",
+          "src": "/images/icons/legend-quantum-shrink.webp"
+        },
+        {
+          "id": "heroic-prism",
+          "name": "Bifrost",
+          "category": "Marvel",
+          "src": "/images/icons/heroic-prism.webp"
+        },
+        {
+          "id": "legend-panther-claws",
+          "name": "Black Panther",
+          "category": "Marvel",
+          "src": "/images/icons/legend-panther-claws.webp"
+        },
+        {
+          "id": "legend-widow-sting",
+          "name": "Black Widow",
+          "category": "Marvel",
+          "src": "/images/icons/legend-widow-sting.webp"
+        },
+        {
+          "id": "legend-valor-star",
+          "name": "Captain America",
+          "category": "Marvel",
+          "src": "/images/icons/legend-valor-star.webp"
+        },
+        {
+          "id": "legend-cosmic-burst",
+          "name": "Captain Marvel",
+          "category": "Marvel",
+          "src": "/images/icons/legend-cosmic-burst.webp"
+        },
+        {
+          "id": "legend-tactical-duo",
+          "name": "Deadpool",
+          "category": "Marvel",
+          "src": "/images/icons/legend-tactical-duo.webp"
+        },
+        {
+          "id": "legend-arcane-ring",
+          "name": "Doctor Strange",
+          "category": "Marvel",
+          "src": "/images/icons/legend-arcane-ring.webp"
+        },
+        {
+          "id": "legend-sky-wings",
+          "name": "Falcon",
+          "category": "Marvel",
+          "src": "/images/icons/legend-sky-wings.webp"
+        },
+        {
+          "id": "legend-archer-mark",
+          "name": "Hawkeye",
+          "category": "Marvel",
+          "src": "/images/icons/legend-archer-mark.webp"
+        },
+        {
+          "id": "legend-gamma-smash",
+          "name": "Hulk",
+          "category": "Marvel",
+          "src": "/images/icons/legend-gamma-smash.webp"
+        },
+        {
+          "id": "legend-crimson-armor",
+          "name": "Iron Man",
+          "category": "Marvel",
+          "src": "/images/icons/legend-crimson-armor.webp"
+        },
+        {
+          "id": "heroic-obsidian",
+          "name": "Night Sentinel",
+          "category": "Marvel",
+          "src": "/images/icons/heroic-obsidian.webp"
+        },
+        {
+          "id": "heroic-emerald",
+          "name": "Ranger Crest",
+          "category": "Marvel",
+          "src": "/images/icons/heroic-emerald.webp"
+        },
+        {
+          "id": "legend-chaos-hex",
+          "name": "Scarlet Witch",
+          "category": "Marvel",
+          "src": "/images/icons/legend-chaos-hex.webp"
+        },
+        {
+          "id": "legend-ten-rings",
+          "name": "Shang-Chi",
+          "category": "Marvel",
+          "src": "/images/icons/legend-ten-rings.webp"
+        },
+        {
+          "id": "heroic-solar",
+          "name": "Solar Crest",
+          "category": "Marvel",
+          "src": "/images/icons/heroic-solar.webp"
+        },
+        {
+          "id": "legend-scarlet-web",
+          "name": "Spider-Man",
+          "category": "Marvel",
+          "src": "/images/icons/legend-scarlet-web.webp"
+        },
+        {
+          "id": "legend-star-outlaw",
+          "name": "Star-Lord",
+          "category": "Marvel",
+          "src": "/images/icons/legend-star-outlaw.webp"
+        },
+        {
+          "id": "heroic-thunder",
+          "name": "Storm Surge",
+          "category": "Marvel",
+          "src": "/images/icons/heroic-thunder.webp"
+        },
+        {
+          "id": "legend-storm-hammer",
+          "name": "Thor",
+          "category": "Marvel",
+          "src": "/images/icons/legend-storm-hammer.webp"
+        },
+        {
+          "id": "legend-solar-synth",
+          "name": "Vision",
+          "category": "Marvel",
+          "src": "/images/icons/legend-solar-synth.webp"
+        },
+        {
+          "id": "legend-amber-wings",
+          "name": "Wasp",
+          "category": "Marvel",
+          "src": "/images/icons/legend-amber-wings.webp"
+        },
+        {
+          "id": "legend-winter-arm",
+          "name": "Winter Soldier",
+          "category": "Marvel",
+          "src": "/images/icons/legend-winter-arm.webp"
+        },
+        {
+          "id": "legend-adamantium",
+          "name": "Wolverine",
+          "category": "Marvel",
+          "src": "/images/icons/legend-adamantium.webp"
+        }
+      ]
+    },
+    {
+      "id": "pack-iron-man-suits",
+      "slug": "iron-man-suits",
+      "name": "Iron Man Suits",
+      "description": "Twenty-five armor folders spanning Mark I to Mark LXXXV, Hulkbuster, Starboost, Stealth Carbon, Cobalt, and Tactical HUD.",
+      "cover": "/images/covers/iron-man-suits.webp",
+      "count": 25,
+      "icons": [
+        {
+          "id": "armor-cobalt",
+          "name": "Cobalt Armor",
+          "category": "Iron Man Suits",
+          "src": "/images/icons/armor-cobalt.webp"
+        },
+        {
+          "id": "im-mark-1",
+          "name": "Mark I",
+          "category": "Iron Man Suits",
+          "src": "/images/icons/im-mark-1.webp"
+        },
+        {
+          "id": "im-mark-2",
+          "name": "Mark II",
+          "category": "Iron Man Suits",
+          "src": "/images/icons/im-mark-2.webp"
+        },
+        {
+          "id": "im-mark-3",
+          "name": "Mark III",
+          "category": "Iron Man Suits",
+          "src": "/images/icons/im-mark-3.webp"
+        },
+        {
+          "id": "im-mark-4",
+          "name": "Mark IV",
+          "category": "Iron Man Suits",
+          "src": "/images/icons/im-mark-4.webp"
+        },
+        {
+          "id": "im-mark-50",
+          "name": "Mark L Bleeding Edge",
+          "category": "Iron Man Suits",
+          "src": "/images/icons/im-mark-50.webp"
+        },
+        {
+          "id": "im-mark-85",
+          "name": "Mark LXXXV",
+          "category": "Iron Man Suits",
+          "src": "/images/icons/im-mark-85.webp"
+        },
+        {
+          "id": "im-mark-5",
+          "name": "Mark V",
+          "category": "Iron Man Suits",
+          "src": "/images/icons/im-mark-5.webp"
+        },
+        {
+          "id": "im-mark-6",
+          "name": "Mark VI",
+          "category": "Iron Man Suits",
+          "src": "/images/icons/im-mark-6.webp"
+        },
+        {
+          "id": "im-mark-7",
+          "name": "Mark VII",
+          "category": "Iron Man Suits",
+          "src": "/images/icons/im-mark-7.webp"
+        },
+        {
+          "id": "im-mark-41",
+          "name": "Mark XLI Bones",
+          "category": "Iron Man Suits",
+          "src": "/images/icons/im-mark-41.webp"
+        },
+        {
+          "id": "im-mark-42",
+          "name": "Mark XLII",
+          "category": "Iron Man Suits",
+          "src": "/images/icons/im-mark-42.webp"
+        },
+        {
+          "id": "im-mark-43",
+          "name": "Mark XLIII",
+          "category": "Iron Man Suits",
+          "src": "/images/icons/im-mark-43.webp"
+        },
+        {
+          "id": "im-mark-44",
+          "name": "Mark XLIV Hulkbuster",
+          "category": "Iron Man Suits",
+          "src": "/images/icons/im-mark-44.webp"
+        },
+        {
+          "id": "im-mark-46",
+          "name": "Mark XLVI",
+          "category": "Iron Man Suits",
+          "src": "/images/icons/im-mark-46.webp"
+        },
+        {
+          "id": "im-mark-17",
+          "name": "Mark XVII Heartbreaker",
+          "category": "Iron Man Suits",
+          "src": "/images/icons/im-mark-17.webp"
+        },
+        {
+          "id": "im-mark-21",
+          "name": "Mark XXI Midas",
+          "category": "Iron Man Suits",
+          "src": "/images/icons/im-mark-21.webp"
+        },
+        {
+          "id": "im-mark-33",
+          "name": "Mark XXXIII Silver Centurion",
+          "category": "Iron Man Suits",
+          "src": "/images/icons/im-mark-33.webp"
+        },
+        {
+          "id": "im-mark-39",
+          "name": "Mark XXXIX Starboost",
+          "category": "Iron Man Suits",
+          "src": "/images/icons/im-mark-39.webp"
+        },
+        {
+          "id": "im-mark-35",
+          "name": "Mark XXXV Red Snapper",
+          "category": "Iron Man Suits",
+          "src": "/images/icons/im-mark-35.webp"
+        },
+        {
+          "id": "im-mark-38",
+          "name": "Mark XXXVIII Igor",
+          "category": "Iron Man Suits",
+          "src": "/images/icons/im-mark-38.webp"
+        },
+        {
+          "id": "armor-plasma",
+          "name": "Plasma Core",
+          "category": "Iron Man Suits",
+          "src": "/images/icons/armor-plasma.webp"
+        },
+        {
+          "id": "armor-copper",
+          "name": "Prototype Copper",
+          "category": "Iron Man Suits",
+          "src": "/images/icons/armor-copper.webp"
+        },
+        {
+          "id": "armor-stealth",
+          "name": "Stealth Carbon",
+          "category": "Iron Man Suits",
+          "src": "/images/icons/armor-stealth.webp"
+        },
+        {
+          "id": "armor-hud",
+          "name": "Tactical HUD",
+          "category": "Iron Man Suits",
+          "src": "/images/icons/armor-hud.webp"
+        }
+      ]
+    }
+  ]
+}

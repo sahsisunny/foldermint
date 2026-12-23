@@ -1,0 +1,38 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+
+# Xcode & SwiftPM
+DerivedData/
+build/
+dist/
+*.xcresult
+*.xcuserdatad/
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.dmg
+*.dmg.sha256
+*.zip
+
+# Local / Scratch
+.env
+*.p12
+*.cer
+*.mobileprovision
+
+# Graphify
+graphify-out/
+
+# Web (Next.js)
+web/node_modules/
+web/.next/
+web/out/
+web/next-env.d.ts
+web/*.tsbuildinfo
+web/.env*.local

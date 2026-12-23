@@ -1,0 +1,81 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      arch:
+        description: "Build architecture (universal, arm64, or x86_64)"
+        required: false
+        default: "universal"
+        type: choice
+        options:
+          - universal
+          - arm64
+          - x86_64
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build, Package & Publish Release
+    runs-on: macos-15
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew list xcodegen >/dev/null 2>&1 || brew install xcodegen
+
+      - name: Verify tag matches MARKETING_VERSION
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          PROJECT_VERSION="$(awk -F'"' '/MARKETING_VERSION:/ { print $2; exit }' project.yml)"
+          echo "Tag: $TAG_VERSION | project.yml: $PROJECT_VERSION"
+          if [ "$TAG_VERSION" != "$PROJECT_VERSION" ]; then
+            echo "Tag version ($TAG_VERSION) does not match MARKETING_VERSION ($PROJECT_VERSION)."
+            exit 1
+          fi
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Run test suite
+        run: |
+          xcodebuild test \
+            -project FolderMint.xcodeproj \
+            -scheme FolderMint \
+            -destination 'platform=macOS' \
+            -derivedDataPath DerivedData \
+            CODE_SIGN_IDENTITY='-' \
+            CODE_SIGNING_ALLOWED=YES
+
+      - name: Build ad-hoc signed DMG, checksum & update manifest
+        env:
+          GITHUB_REPO: ${{ github.repository }}
+        run: |
+          chmod +x scripts/build_release.sh
+          ./scripts/build_release.sh --arch "${{ inputs.arch || 'universal' }}"
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: foldermint-release
+          path: dist/*
+          retention-days: 14
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dist/*.dmg
+            dist/*.dmg.sha256
+            dist/update-manifest.json

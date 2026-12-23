@@ -1,0 +1,7 @@
+FolderMint/Resources/IconPacks/**/*.webp
+web/public/images/
+FolderMint/Resources/Assets.xcassets/
+dist/
+web/.next/
+web/node_modules/
+graphify-out/

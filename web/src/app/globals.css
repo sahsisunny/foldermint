@@ -376,13 +376,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: clamp(0.6rem, 2vw, 1.65rem);
+    gap: clamp(0.6rem, 1.8vw, 1.4rem);
     flex-wrap: nowrap;
   }
 
   .showcase-center {
     flex: 0 0 auto;
-    inline-size: clamp(128px, 18vw, 200px);
+    inline-size: clamp(120px, 15vw, 180px);
     block-size: auto;
     filter: drop-shadow(var(--shadow-icon));
     z-index: 3;
@@ -391,38 +391,26 @@
   .showcase-orbit {
     display: flex;
     align-items: center;
-    gap: clamp(0.45rem, 1.4vw, 1.1rem);
-  }
-
-  .showcase-mini-btn {
-    border: 0;
-    background: transparent;
-    padding: 0;
-    cursor: zoom-in;
-    border-radius: 18px;
-    transition: transform 0.22s ease;
-  }
-
-  .showcase-mini-btn:nth-child(odd) {
-    transform: translateY(10px);
-  }
-
-  .showcase-mini-btn:nth-child(even) {
-    transform: translateY(-10px);
-  }
-
-  .showcase-mini-btn:hover {
-    transform: translateY(-6px) scale(1.06);
+    gap: clamp(0.4rem, 1.2vw, 0.9rem);
   }
 
   .showcase-mini {
-    inline-size: clamp(58px, 9vw, 108px);
+    flex: 0 0 auto;
+    inline-size: clamp(52px, 7.2vw, 96px);
     block-size: auto;
     filter: drop-shadow(0 12px 20px rgba(7, 45, 41, 0.22));
   }
 
+  .showcase-mini:nth-child(odd) {
+    transform: translateY(10px);
+  }
+
+  .showcase-mini:nth-child(even) {
+    transform: translateY(-10px);
+  }
+
   @media (max-width: 720px) {
-    .showcase-mini-btn:nth-child(n + 3) {
+    .showcase-mini:nth-child(n + 3) {
       display: none;
     }
   }
@@ -1137,6 +1125,15 @@
     max-inline-size: 760px;
     display: grid;
     gap: 0.75rem;
+  }
+
+  #faq .section-head {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  #faq .accordion {
+    margin-inline: auto;
   }
 
   .accordion details {

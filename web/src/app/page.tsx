@@ -186,7 +186,7 @@ export default function HomePage() {
         <figure className="showcase" aria-label="FolderMint app icon surrounded by sample custom macOS folders">
           <HeroIconFan icons={heroIcons} />
           <figcaption className="showcase-caption">
-            Click any folder icon to inspect it in full view — native Swift, SwiftUI, and AppKit for Light and Dark macOS desktops.
+            Native Swift, SwiftUI, and AppKit folder icons crafted for Light and Dark macOS desktops.
           </figcaption>
         </figure>
 

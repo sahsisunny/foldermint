@@ -55,19 +55,30 @@ export function getFeaturedPacks(): WebPack[] {
   return picked.length >= 6 ? picked : catalog.packs.slice(0, 9);
 }
 
-export function getHeroFanIcons(): WebIcon[] {
-  const wanted = [
-    "minimal-slate",
-    "gradient-aurora",
-    "leather-charcoal",
-    "denim-sky",
-    "dev-cloud",
-    "space-saturn",
-    "aesthetic-matcha",
-    "fest-diwali",
-  ];
-  const all = catalog.packs.flatMap((p) => p.icons);
-  const byId = new Map(all.map((i) => [i.id, i]));
-  const picked = wanted.map((id) => byId.get(id)).filter((i): i is WebIcon => Boolean(i));
-  return picked.length >= 6 ? picked : all.slice(0, 8);
+function shuffle<T>(items: readonly T[]): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+export function getHeroFanIcons(count = 8): WebIcon[] {
+  const packsWithIcons = catalog.packs.filter((p) => p.icons.length > 0);
+  const pickedPacks = shuffle(packsWithIcons).slice(0, count);
+  const pickedIcons = pickedPacks.map((pack) => {
+    const index = Math.floor(Math.random() * pack.icons.length);
+    return pack.icons[index];
+  });
+
+  if (pickedIcons.length >= count) {
+    return pickedIcons;
+  }
+
+  const usedIds = new Set(pickedIcons.map((i) => i.id));
+  const remaining = shuffle(
+    catalog.packs.flatMap((p) => p.icons).filter((i) => !usedIds.has(i.id)),
+  );
+  return [...pickedIcons, ...remaining.slice(0, count - pickedIcons.length)];
 }

@@ -3,6 +3,7 @@
 .AppleDouble
 .LSOverride
 Icon?
+!web/public/images/icons/
 
 # Xcode & SwiftPM
 DerivedData/

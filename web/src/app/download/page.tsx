@@ -190,16 +190,6 @@ export default function DownloadPage() {
           </li>
         </ul>
       </section>
-
-      <section>
-        <h2>Upgrading from Folder Studio</h2>
-        <p>
-          If you tested an earlier <em>Folder Studio</em> build, {SITE_CONFIG.name}{" "}
-          automatically copies your existing tracked folders, icon backups, and custom
-          imports from <code>~/Library/Application Support/Folder Studio/</code> into{" "}
-          <code>~/Library/Application Support/FolderMint/</code> on first launch.
-        </p>
-      </section>
     </article>
   );
 }

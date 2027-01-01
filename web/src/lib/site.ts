@@ -1,13 +1,25 @@
+import catalogData from "@/data/catalog.json";
+
+const CATALOG_TOTAL_PACKS = catalogData.totalPacks;
+const CATALOG_TOTAL_ICONS = catalogData.totalIcons;
+
+/**
+ * Static site identity and offline/fallback defaults.
+ * Live release metadata (version, date, sizes, SHA-256, download URLs, and notes)
+ * is loaded dynamically from GitHub Releases in `src/lib/releases.ts`.
+ */
 export const SITE_CONFIG = {
   name: "FolderMint",
   tagline: "Make every folder yours.",
   description:
-    "Free, open-source native macOS app with Liquid Glass controls to customise Finder folders with 320 lossless icons across 28 packs, Custom Icon Studio, on-device Apple Intelligence, and safe backup & restore.",
-  version: "1.0.0",
-  releaseDate: "December 23, 2026",
-  dmgSize: "11 MB",
-  appSize: "20 MB",
-  sha256: "bf05b0ba652446a50680e19f2241ed2495a31ae603de56b437665b5c528e6b5a",
+    `Free, open-source native macOS app with Liquid Glass controls, Bulk AI Sort for first-level folders, ${CATALOG_TOTAL_ICONS} lossless icons across ${CATALOG_TOTAL_PACKS} packs (with #tag search), Custom Icon Studio, on-device Apple Intelligence, and safe backup & restore.`,
+  version: "1.1.0",
+  releaseDate: "January 1, 2027",
+  totalPacks: CATALOG_TOTAL_PACKS,
+  totalIcons: CATALOG_TOTAL_ICONS,
+  dmgSize: "28 MB",
+  appSize: "42 MB",
+  sha256: "66f8773faa70b648e889fe210647a275617bfc3ca6ad7b49a3c043e956d85fd6",
   minMacOS: "macOS 14.0 (Sonoma)",
   domain: "foldermint.sunnysahsi.com",
   siteUrl: (
@@ -17,29 +29,29 @@ export const SITE_CONFIG = {
     process.env.NEXT_PUBLIC_GITHUB_URL ?? "https://github.com/sahsisunny/foldermint",
   downloadUrl:
     process.env.NEXT_PUBLIC_DOWNLOAD_URL ??
-    "https://github.com/sahsisunny/foldermint/releases/latest/download/FolderMint-1.0.0.dmg",
+    "https://github.com/sahsisunny/foldermint/releases/latest/download/FolderMint-1.1.0.dmg",
   editions: {
     slim: {
       label: "Slim Edition",
       badge: "Recommended",
-      fileName: "FolderMint-1.0.0.dmg",
-      dmgSize: "11 MB",
-      appSize: "20 MB",
-      sha256: "bf05b0ba652446a50680e19f2241ed2495a31ae603de56b437665b5c528e6b5a",
+      fileName: "FolderMint-1.1.0.dmg",
+      dmgSize: "28 MB",
+      appSize: "42 MB",
+      sha256: "66f8773faa70b648e889fe210647a275617bfc3ca6ad7b49a3c043e956d85fd6",
       downloadUrl:
         process.env.NEXT_PUBLIC_DOWNLOAD_URL ??
-        "https://github.com/sahsisunny/foldermint/releases/latest/download/FolderMint-1.0.0.dmg",
+        "https://github.com/sahsisunny/foldermint/releases/latest/download/FolderMint-1.1.0.dmg",
     },
     full: {
       label: "Full Offline Edition",
-      badge: "All 28 packs",
-      fileName: "FolderMint-1.0.0-Full.dmg",
-      dmgSize: "128 MB",
-      appSize: "136 MB",
-      sha256: "1a97671a055d796400b4c7bfd863c354a480b5976cc7eb81a7e1d46d6b8e0746",
+      badge: `All ${CATALOG_TOTAL_PACKS} packs`,
+      fileName: "FolderMint-1.1.0-Full.dmg",
+      dmgSize: "144 MB",
+      appSize: "158 MB",
+      sha256: "167fdc1dd82dda9475c6253681bbdb1e7ca6c98290d2e8d0ebd661aaea59fc18",
       downloadUrl:
         process.env.NEXT_PUBLIC_FULL_DOWNLOAD_URL ??
-        "https://github.com/sahsisunny/foldermint/releases/latest/download/FolderMint-1.0.0-Full.dmg",
+        "https://github.com/sahsisunny/foldermint/releases/latest/download/FolderMint-1.1.0-Full.dmg",
     },
   },
   author: "Sunny Sahsi",
@@ -53,12 +65,17 @@ export const FAQ_ITEMS = [
   {
     question: "Which DMG should I download — Slim or Full Offline?",
     answer:
-      "Most people should pick the Slim Edition (11 MB). It ships with the Minimal pack built in plus crisp previews of all 28 packs, and downloads any other pack on demand inside the app with SHA-256 verification. Pick the Full Offline Edition (128 MB) if you want all 28 packs (320 lossless icons) pre-bundled with zero extra downloads.",
+      "Most people should pick the Slim Edition (28 MB). It ships with both Minimal and Folder Types (60 icons) built in plus crisp previews of all 29 packs, and downloads any other pack on demand inside the app with SHA-256 verification. Pick the Full Offline Edition (144 MB) if you want all 29 packs (370 lossless icons) pre-bundled with zero extra downloads.",
+  },
+  {
+    question: "How does Bulk AI Sort work — does it touch nested folders?",
+    answer:
+      "Never. Bulk AI Sort scans only immediate first-level subfolders of the parent folder you pick (skipping nested folders, hidden items, packages like .app/.xcodeproj, and symlinks). On macOS 26+ it uses on-device Apple Intelligence; on macOS 14–25 or if AI is off it falls back to folder-name-first Smart Rules. Everything runs in the background with live sidebar progress and full backup/restore support.",
   },
   {
     question: "Is FolderMint really free?",
     answer:
-      "Yes. All 28 icon packs (320 icons), Custom Icon Studio, PNG/JPEG/HEIC image import, and on-device Apple Intelligence generation are 100% free and MIT open source — with no accounts, licence keys, or subscriptions.",
+      "Yes. All 29 icon packs (370 icons), Bulk AI Sort, Custom Icon Studio, PNG/JPEG/HEIC image import, and on-device Apple Intelligence generation are 100% free and MIT open source — with no accounts, licence keys, or subscriptions.",
   },
   {
     question: "Does FolderMint touch or modify the files inside my folders?",
@@ -73,7 +90,7 @@ export const FAQ_ITEMS = [
   {
     question: "What macOS versions and Macs are supported?",
     answer:
-      "FolderMint ships as a universal binary for both Apple Silicon (arm64) and Intel (x86_64) Macs running macOS 14.0 (Sonoma) or later, with native Liquid Glass controls and on-device Apple Intelligence generation (Image Playground) on macOS 26+.",
+      "FolderMint ships as a universal binary for both Apple Silicon (arm64) and Intel (x86_64) Macs running macOS 14.0 (Sonoma) or later, with native Liquid Glass controls and on-device Apple Intelligence (Image Playground + Foundation Models sorting) on macOS 26+.",
   },
   {
     question: "Does any data leave my Mac?",
@@ -88,6 +105,31 @@ export const FAQ_ITEMS = [
 ] as const;
 
 export const CHANGELOG_ENTRIES = [
+  {
+    version: "1.1.0",
+    date: "2027-01-01",
+    summary:
+      "Bulk AI Sort for first-level folders, 50 new bundled Folder Types icons, semantic #tag search, background tasks, and honest byte/count progress.",
+    sections: [
+      {
+        title: "Added",
+        items: [
+          "Bulk AI Sort (first-level subfolders only): pick or drop a parent folder to immediately list all applicable direct subfolders (ignoring nested folders, hidden items, packages, and symlinks) and classify them with on-device Apple Intelligence (macOS 26+) or folder-name-first Smart Rules (macOS 14+).",
+          "New Folder Types icon pack with 50 real 1024×1024 lossless WebP icons bundled offline in both Slim and Full Offline editions — bringing the catalog to 29 packs / 370 icons.",
+          "Semantic #tag search across all 370 catalog icons, clickable #tag chips in the Related Icon Picker, and one-click ↻ shuffle buttons to cycle to a different related icon (skipping sibling duplicates in the same category).",
+          "Large visual Step 2 Review grid with 104×104 icon preview cards, hover Change Icon | ↻ controls, category headers mirroring active icons, and a large-icon List view toggle.",
+          "Persistent background BulkSortSession so scanning, AI classification, pack downloads, and apply runs continue uninterrupted when switching pages, with live sidebar spinners/progress bars and Ready / Done badges.",
+          "Real byte-level download progress (received / total) in PackDownloadManager and exact folder counts (completed / total) during AI analysis and apply — no estimated or scaled percentages.",
+        ],
+      },
+      {
+        title: "Fixed",
+        items: [
+          "Dual-edition release packaging (scripts/build_release.sh) now includes newly bundled packs (Folder Types) and full catalog tags inside the Full Offline Edition DMG.",
+        ],
+      },
+    ],
+  },
   {
     version: "1.0.0",
     date: "2026-12-23",

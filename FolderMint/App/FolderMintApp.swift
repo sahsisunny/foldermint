@@ -56,6 +56,11 @@ struct FolderMintApp: App {
                     appState.presentPreview(for: icon, preselectedFolders: urls)
                 }
                 .keyboardShortcut("o", modifiers: [.command])
+
+                Button("Bulk AI Sort (First-Level Folders)…") {
+                    appState.presentBulkCategorize()
+                }
+                .keyboardShortcut("b", modifiers: [.command, .shift])
             }
 
             CommandGroup(after: .appSettings) {

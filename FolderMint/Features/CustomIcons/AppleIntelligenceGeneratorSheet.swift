@@ -164,17 +164,7 @@ struct AppleIntelligenceGeneratorSheet: View {
                 badgeIcon: "apple.intelligence",
                 badgeGradient: [.purple, .indigo, .cyan],
                 pillText: "On-device · macOS 26+",
-                pillTint: .purple,
-                showBackButton: true,
-                onBack: {
-                    if currentStep > 1 {
-                        withAnimation(.easeInOut(duration: 0.2)) {
-                            currentStep -= 1
-                        }
-                    } else {
-                        closeView()
-                    }
-                }
+                pillTint: .purple
             )
 
             Divider()

@@ -14,8 +14,14 @@ enum PackDownloadState: Equatable, Sendable {
 @Observable
 final class PackDownloadManager {
     private(set) var states: [String: PackDownloadState] = [:]
+    private(set) var bytesReceivedByPack: [String: Int64] = [:]
+    private(set) var totalBytesByPack: [String: Int64] = [:]
     private(set) var isBulkDownloading = false
     private(set) var bulkProgress: Double = 0
+    private(set) var bulkBytesReceived: Int64 = 0
+    private(set) var bulkTotalBytes: Int64 = 0
+    private(set) var bulkCompletedPacks: Int = 0
+    private(set) var bulkTotalPacks: Int = 0
     private(set) var bulkStatusText: String? = nil
 
     private let storagePaths: StoragePaths
@@ -68,7 +74,10 @@ final class PackDownloadManager {
     }
 
     @discardableResult
-    func downloadPack(_ pack: IconPack) async -> Bool {
+    func downloadPack(
+        _ pack: IconPack,
+        onBytes: (@MainActor (_ received: Int64, _ expected: Int64) -> Void)? = nil
+    ) async -> Bool {
         if pack.isBundled { return true }
         if isPackExtractedOnDisk(pack) {
             states[pack.id] = .downloaded
@@ -79,7 +88,10 @@ final class PackDownloadManager {
             return false
         }
 
-        states[pack.id] = .downloading(progress: 0.02)
+        let catalogExpected = Int64(pack.downloadSizeBytes ?? 0)
+        bytesReceivedByPack[pack.id] = 0
+        totalBytesByPack[pack.id] = catalogExpected
+        states[pack.id] = .downloading(progress: 0.0)
         let targetDir = extractedDirectory(for: pack)
         let fm = FileManager.default
         let tempZip = fm.temporaryDirectory.appendingPathComponent("foldermint-\(pack.id)-\(UUID().uuidString).zip")
@@ -92,35 +104,52 @@ final class PackDownloadManager {
             let (bytes, response) = try await URLSession.shared.bytes(for: request)
             guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
                 states[pack.id] = .failed("GitHub returned HTTP \((response as? HTTPURLResponse)?.statusCode ?? 0).")
+                bytesReceivedByPack.removeValue(forKey: pack.id)
+                totalBytesByPack.removeValue(forKey: pack.id)
                 return false
             }
 
-            let expected = max(response.expectedContentLength, Int64(pack.downloadSizeBytes ?? 0))
+            let expected = max(response.expectedContentLength > 0 ? response.expectedContentLength : 0, catalogExpected)
+            totalBytesByPack[pack.id] = expected
             var data = Data()
             if expected > 0 { data.reserveCapacity(Int(min(expected, 64 * 1024 * 1024))) }
 
-            var lastReported = 0.0
+            var lastReportedBytes: Int64 = 0
+            let reportIntervalBytes: Int64 = 32 * 1024
             for try await byte in bytes {
                 data.append(byte)
-                if expected > 0 {
-                    let frac = min(0.92, Double(data.count) / Double(expected) * 0.92)
-                    if frac - lastReported >= 0.03 {
-                        lastReported = frac
-                        states[pack.id] = .downloading(progress: frac)
+                let received = Int64(data.count)
+                if received - lastReportedBytes >= reportIntervalBytes {
+                    lastReportedBytes = received
+                    bytesReceivedByPack[pack.id] = received
+                    if expected > 0 {
+                        let actualFraction = min(1.0, Double(received) / Double(expected))
+                        states[pack.id] = .downloading(progress: actualFraction)
                     }
+                    onBytes?(received, expected)
                 }
             }
+
+            let finalReceived = Int64(data.count)
+            let finalTotal = max(expected, finalReceived)
+            bytesReceivedByPack[pack.id] = finalReceived
+            totalBytesByPack[pack.id] = finalTotal
+            if finalTotal > 0 {
+                states[pack.id] = .downloading(progress: Double(finalReceived) / Double(finalTotal))
+            }
+            onBytes?(finalReceived, finalTotal)
 
             // Verify SHA-256 checksum when provided by catalog.json
             if let expectedSHA = pack.sha256?.lowercased(), !expectedSHA.isEmpty {
                 let actualSHA = SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
                 guard actualSHA == expectedSHA else {
                     states[pack.id] = .failed("Checksum mismatch — please retry download.")
+                    bytesReceivedByPack.removeValue(forKey: pack.id)
+                    totalBytesByPack.removeValue(forKey: pack.id)
                     return false
                 }
             }
 
-            states[pack.id] = .downloading(progress: 0.95)
             try data.write(to: tempZip, options: .atomic)
 
             // Unzip safely into DownloadedPacks/<slug>/
@@ -140,6 +169,8 @@ final class PackDownloadManager {
 
             guard status == 0 else {
                 states[pack.id] = .failed("Couldn’t extract \(pack.name) archive.")
+                bytesReceivedByPack.removeValue(forKey: pack.id)
+                totalBytesByPack.removeValue(forKey: pack.id)
                 return false
             }
 
@@ -147,9 +178,13 @@ final class PackDownloadManager {
                 try fm.removeItem(at: targetDir)
             }
             try fm.moveItem(at: staging, to: targetDir)
+            bytesReceivedByPack.removeValue(forKey: pack.id)
+            totalBytesByPack.removeValue(forKey: pack.id)
             states[pack.id] = .downloaded
             return true
         } catch {
+            bytesReceivedByPack.removeValue(forKey: pack.id)
+            totalBytesByPack.removeValue(forKey: pack.id)
             states[pack.id] = .failed("Download failed: \(error.localizedDescription)")
             return false
         }
@@ -192,33 +227,60 @@ final class PackDownloadManager {
 
         isBulkDownloading = true
         bulkProgress = 0
+        bulkCompletedPacks = 0
+        bulkTotalPacks = queue.count
+        bulkBytesReceived = 0
+        bulkTotalBytes = queue.reduce(Int64(0)) { $0 + Int64($1.downloadSizeBytes ?? 0) }
         bulkStatusText = "Preparing \(queue.count) packs…"
 
         bulkTask = Task { @MainActor in
             var okCount = 0
             var failCount = 0
-            let total = Double(queue.count)
+            var completedBytes: Int64 = 0
 
             for (index, pack) in queue.enumerated() {
                 if Task.isCancelled { break }
+                let packExpectedFallback = Int64(pack.downloadSizeBytes ?? 0)
+                var lastPackBytes: Int64 = 0
                 bulkStatusText = "Downloading \(pack.name) (\(index + 1) of \(queue.count))…"
-                bulkProgress = Double(index) / total
 
-                let ok = await downloadPack(pack)
+                let ok = await downloadPack(pack) { [weak self] received, expected in
+                    guard let self else { return }
+                    lastPackBytes = received
+                    let currentTotal = completedBytes + received
+                    self.bulkBytesReceived = currentTotal
+                    let effectiveTotal = max(self.bulkTotalBytes, currentTotal + max(0, expected - received))
+                    self.bulkTotalBytes = effectiveTotal
+                    if effectiveTotal > 0 {
+                        self.bulkProgress = min(1.0, Double(currentTotal) / Double(effectiveTotal))
+                    }
+                }
                 if Task.isCancelled { break }
+                let actualPackBytes = lastPackBytes > 0 ? lastPackBytes : packExpectedFallback
+                completedBytes += actualPackBytes
+                self.bulkBytesReceived = completedBytes
+                self.bulkCompletedPacks = index + 1
+                if self.bulkTotalBytes > 0 {
+                    self.bulkProgress = min(1.0, Double(completedBytes) / Double(self.bulkTotalBytes))
+                } else {
+                    self.bulkProgress = Double(index + 1) / Double(max(1, queue.count))
+                }
                 if ok {
                     okCount += 1
                     onPackFinished()
                 } else {
                     failCount += 1
                 }
-                bulkProgress = Double(index + 1) / total
             }
 
             let wasCancelled = Task.isCancelled
             isBulkDownloading = false
             bulkStatusText = nil
             bulkProgress = 0
+            bulkBytesReceived = 0
+            bulkTotalBytes = 0
+            bulkCompletedPacks = 0
+            bulkTotalPacks = 0
             bulkTask = nil
             if !wasCancelled {
                 onComplete(okCount, failCount)
@@ -232,6 +294,10 @@ final class PackDownloadManager {
         isBulkDownloading = false
         bulkStatusText = nil
         bulkProgress = 0
+        bulkBytesReceived = 0
+        bulkTotalBytes = 0
+        bulkCompletedPacks = 0
+        bulkTotalPacks = 0
     }
 
     func removeAllDownloads(packs: [IconPack]) {

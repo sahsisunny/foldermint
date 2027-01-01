@@ -130,7 +130,7 @@ export default function PrivacyPage() {
             (fetches <code>https://{SITE_CONFIG.domain}/update-manifest.json</code>) or
             downloading an optional pack from GitHub Releases in the{" "}
             <strong>Slim Edition</strong>. The <strong>Full Offline Edition</strong>{" "}
-            bundles all 28 packs locally.
+            bundles all {SITE_CONFIG.totalPacks} packs locally.
           </p>
         </section>
 

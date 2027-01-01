@@ -26,6 +26,7 @@ final class AppState {
     var preselectedFoldersForPreview: [SelectedFolder] = []
     var targetItemToReplace: FolderItem? = nil
     var pendingCustomImageEditor: CustomImageEditorPayload? = nil
+    var pendingBulkParentFolder: URL? = nil
 
     // Feedback banners / alerts
     var alertTitle: String? = nil
@@ -41,6 +42,7 @@ final class AppState {
     let updateManager: UpdateManager
     let appearanceManager: AppearanceManager
     let packDownloadManager: PackDownloadManager
+    let bulkSort = BulkSortSession()
 
     private let defaults: UserDefaults
 
@@ -106,11 +108,13 @@ final class AppState {
 
     var filteredIcons: [FolderIcon] {
         let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        let normalizedQuery = query.hasPrefix("#") ? String(query.dropFirst()) : query
         return icons.filter { icon in
             let matchesCategory = selectedCategory == "All" || icon.category == selectedCategory
-            let matchesQuery = query.isEmpty
-                || icon.name.lowercased().contains(query)
-                || icon.category.lowercased().contains(query)
+            let matchesQuery = normalizedQuery.isEmpty
+                || icon.name.lowercased().contains(normalizedQuery)
+                || icon.category.lowercased().contains(normalizedQuery)
+                || icon.tags.contains(where: { $0.contains(normalizedQuery) })
             return matchesCategory && matchesQuery
         }
     }
@@ -271,6 +275,228 @@ final class AppState {
 
     func presentAIGenerator() {
         activeInlineRoute = .aiGenerator
+    }
+
+    // MARK: - Live Sidebar Progress Helpers
+
+    var activeDownloadingPacks: [(pack: IconPack, progress: Double)] {
+        packs.compactMap { pack in
+            if case .downloading(let progress) = packDownloadManager.state(for: pack) {
+                return (pack, progress)
+            }
+            return nil
+        }
+    }
+
+    var isAnyPackDownloading: Bool {
+        packDownloadManager.isBulkDownloading || !activeDownloadingPacks.isEmpty
+    }
+
+    var activePackDownloadProgress: Double? {
+        if packDownloadManager.isBulkDownloading {
+            let total = packDownloadManager.bulkTotalBytes
+            guard total > 0 else { return nil }
+            return min(1.0, Double(packDownloadManager.bulkBytesReceived) / Double(total))
+        }
+        let active = activeDownloadingPacks
+        guard !active.isEmpty else { return nil }
+        var totalReceived: Int64 = 0
+        var totalExpected: Int64 = 0
+        for entry in active {
+            totalReceived += packDownloadManager.bytesReceivedByPack[entry.pack.id] ?? 0
+            totalExpected += packDownloadManager.totalBytesByPack[entry.pack.id] ?? Int64(entry.pack.downloadSizeBytes ?? 0)
+        }
+        guard totalExpected > 0 else { return nil }
+        return min(1.0, Double(totalReceived) / Double(totalExpected))
+    }
+
+    var activePackDownloadLabel: String? {
+        guard isAnyPackDownloading else { return nil }
+        if let progress = activePackDownloadProgress {
+            return "\(Int((min(1.0, max(0.0, progress)) * 100).rounded()))%"
+        }
+        if packDownloadManager.isBulkDownloading, packDownloadManager.bulkTotalPacks > 0 {
+            return "\(packDownloadManager.bulkCompletedPacks)/\(packDownloadManager.bulkTotalPacks)"
+        }
+        return "DL"
+    }
+
+    var activePackDownloadHelpText: String? {
+        if packDownloadManager.isBulkDownloading {
+            let rec = packDownloadManager.bulkBytesReceived
+            let tot = packDownloadManager.bulkTotalBytes
+            let base = packDownloadManager.bulkStatusText ?? "Downloading icon packs…"
+            if tot > 0 {
+                return "\(base) · \(PackDownloadManager.formatBytes(rec)) / \(PackDownloadManager.formatBytes(tot))"
+            }
+            return base
+        }
+        let active = activeDownloadingPacks
+        guard let first = active.first else { return nil }
+        if active.count == 1 {
+            let rec = packDownloadManager.bytesReceivedByPack[first.pack.id] ?? 0
+            let tot = packDownloadManager.totalBytesByPack[first.pack.id] ?? Int64(first.pack.downloadSizeBytes ?? 0)
+            if tot > 0 {
+                let pct = Int((min(1.0, Double(rec) / Double(tot)) * 100).rounded())
+                return "Downloading \(first.pack.name) · \(PackDownloadManager.formatBytes(rec)) / \(PackDownloadManager.formatBytes(tot)) (\(pct)%)"
+            }
+            return "Downloading \(first.pack.name)…"
+        }
+        return "Downloading \(active.count) icon packs…"
+    }
+
+    func presentBulkCategorize(parentFolder: URL? = nil) {
+        if let parentFolder {
+            bulkSort.selectParentFolder(parentFolder)
+        }
+        bulkSort.markViewed()
+        activeInlineRoute = .bulkCategorize
+    }
+
+    func bulkIconCandidates() -> [BulkIconCandidate] {
+        icons.map { icon in
+            BulkIconCandidate(
+                id: icon.id,
+                name: icon.name,
+                category: icon.category,
+                packID: icon.packID,
+                tags: icon.tags,
+                isImported: icon.isImported,
+                isLocallyAvailable: !needsDownload(for: icon)
+            )
+        }
+    }
+
+    func missingPacks(for iconIDs: [String]) -> [IconPack] {
+        var seen = Set<String>()
+        var missing: [IconPack] = []
+        for id in iconIDs {
+            guard let icon = iconRecord(for: id), needsDownload(for: icon), let p = pack(for: icon) else {
+                continue
+            }
+            if seen.insert(p.id).inserted {
+                missing.append(p)
+            }
+        }
+        return missing
+    }
+
+    func downloadPacks(
+        _ targetPacks: [IconPack],
+        onProgress: @escaping @MainActor (_ bytesReceived: Int64, _ bytesTotal: Int64, _ completedPacks: Int, _ totalPacks: Int, _ status: String) -> Void
+    ) async -> (succeeded: Int, failed: Int) {
+        var okCount = 0
+        var failCount = 0
+        var completedBytes: Int64 = 0
+        var totalExpectedBytes: Int64 = targetPacks.reduce(Int64(0)) { $0 + Int64($1.downloadSizeBytes ?? 0) }
+        let totalPacks = targetPacks.count
+
+        for (index, pack) in targetPacks.enumerated() {
+            let fallbackExpected = Int64(pack.downloadSizeBytes ?? 0)
+            var lastPackBytes: Int64 = 0
+            let status = "Downloading \(pack.name) (\(index + 1) of \(totalPacks))…"
+            onProgress(completedBytes, totalExpectedBytes, index, totalPacks, status)
+
+            let ok = await packDownloadManager.downloadPack(pack) { received, expected in
+                lastPackBytes = received
+                let currentTotal = completedBytes + received
+                totalExpectedBytes = max(totalExpectedBytes, currentTotal + max(0, expected - received))
+                onProgress(currentTotal, totalExpectedBytes, index, totalPacks, status)
+            }
+            completedBytes += (lastPackBytes > 0 ? lastPackBytes : fallbackExpected)
+            if ok {
+                okCount += 1
+            } else {
+                failCount += 1
+            }
+            onProgress(completedBytes, max(totalExpectedBytes, completedBytes), index + 1, totalPacks, status)
+        }
+        ThumbnailCache.shared.clearAll()
+        reloadAll()
+        return (okCount, failCount)
+    }
+
+    struct BulkApplyRequest: Sendable {
+        let folder: SelectedFolder
+        let iconID: String?
+        let iconURL: URL
+        let iconName: String
+    }
+
+    func applyBulkPlan(
+        _ requests: [BulkApplyRequest],
+        onProgress: @escaping @MainActor (_ completed: Int, _ total: Int, _ status: String) -> Void
+    ) async -> [FolderActionResult] {
+        var results: [FolderActionResult] = []
+        results.reserveCapacity(requests.count)
+
+        let backupsDir = repository.storagePaths.backupsURL
+        let mgr = iconManager
+        let fm = folderManager
+        let repo = repository
+        let total = requests.count
+
+        for (index, req) in requests.enumerated() {
+            onProgress(
+                index,
+                total,
+                "Applying “\(req.iconName)” to \(req.folder.name) (\(index + 1)/\(total))…"
+            )
+
+            if !req.folder.isValid {
+                results.append(
+                    FolderActionResult(
+                        folderName: req.folder.name,
+                        folderPath: req.folder.path,
+                        succeeded: false,
+                        message: req.folder.validationMessage ?? "Invalid folder location."
+                    )
+                )
+                onProgress(index + 1, total, "Processed \(index + 1)/\(total) folders")
+                continue
+            }
+
+            do {
+                let targetURL = req.folder.url
+                let iconURL = req.iconURL
+                let backup = try await Task.detached(priority: .userInitiated) {
+                    try mgr.applyIcon(from: iconURL, to: targetURL, backupsDirectory: backupsDir)
+                }.value
+                let bookmark = fm.makeBookmark(for: targetURL)
+                let matchedIcon = iconRecord(for: req.iconID)
+                _ = repo.recordSuccessfulBulkApply(
+                    folderURL: targetURL,
+                    bookmark: bookmark,
+                    appliedIcon: matchedIcon,
+                    resolvedIconURL: iconURL,
+                    hadPreviousCustomIcon: backup.hadPreviousCustomIcon,
+                    newBackupURL: backup.previousBackupURL
+                )
+                results.append(
+                    FolderActionResult(
+                        folderName: req.folder.name,
+                        folderPath: req.folder.path,
+                        succeeded: true,
+                        message: "Applied “\(req.iconName)”."
+                    )
+                )
+            } catch {
+                results.append(
+                    FolderActionResult(
+                        folderName: req.folder.name,
+                        folderPath: req.folder.path,
+                        succeeded: false,
+                        message: error.localizedDescription
+                    )
+                )
+            }
+
+            onProgress(index + 1, total, "Applied \(index + 1)/\(total) folders")
+            await Task.yield()
+        }
+
+        reloadAll()
+        return results
     }
 
     func openChooseFoldersPage() {

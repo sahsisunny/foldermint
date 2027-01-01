@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		11A7277081EFB52853E7E55E /* FolderCategorizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75146D62F0419A7E0CBCCECD /* FolderCategorizer.swift */; };
 		162D5EB5777B758A03D2B981 /* DomainTypes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B43FA97A163AB16675716B0 /* DomainTypes.swift */; };
 		27022456B5EF0A5BDCB1DFFC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 45C2FA3978426C3C4F685BBD /* Assets.xcassets */; };
 		3FCEB6A2F5CF6066AD2D9C89 /* CustomIconCreatorSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 518C58E324D480481A65D41B /* CustomIconCreatorSheet.swift */; };
@@ -25,6 +26,7 @@
 		71EFB95D31D9A439BE9E34DB /* MyFoldersView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DB1DD5F5581C2C1081BD3DA /* MyFoldersView.swift */; };
 		7B7BD605D368039F113005FB /* AppearanceManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D6F6F0D00D4FADFF7B47E47 /* AppearanceManager.swift */; };
 		7D8346A157BA376E821B22E7 /* CustomIconsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6430AD02AED9318BB16EBE5D /* CustomIconsView.swift */; };
+		80F4315DC88FA67AF019C1A1 /* BulkCategorizeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 863A6167DC6BC93FA31AB7C2 /* BulkCategorizeView.swift */; };
 		83276AFD01F7F826D86827A0 /* BrowseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F47EEC0699A30562EC9CD56C /* BrowseView.swift */; };
 		8AFDEEA155C056792D74C25F /* ViewModifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CEB79AC4FC476EE2AC6E2F3 /* ViewModifiers.swift */; };
 		9621FAE760AB1555634C8E0E /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8638B9DDBC77A63C41DD5160 /* SettingsView.swift */; };
@@ -42,6 +44,7 @@
 		CCB79817872C9711611C1270 /* FolderIcon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41B0A29285987BF4D6EE879D /* FolderIcon.swift */; };
 		D12514B96CDD816E47BDF56B /* FolderItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 085E23774C1F76C768901CD9 /* FolderItem.swift */; };
 		D24B3EBF46C9DB02FD87F524 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED2CF3D2E4C865AC2C6E3236 /* OnboardingView.swift */; };
+		D3AE44837EC13EBEB3425DB3 /* BulkSortSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2691E391C5FA4DCBA7CA0128 /* BulkSortSession.swift */; };
 		D85A4D299BDD61D06329B467 /* IconManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D4A07434180C86E396BA235 /* IconManager.swift */; };
 		D9396BE41713CEF3EB4828A5 /* ThumbnailCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 504D871AB48EAD2B420FB69F /* ThumbnailCache.swift */; };
 		E1130DC6D8B228129DABA969 /* FavoritesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABB75454EC6606002B3A5E2C /* FavoritesView.swift */; };
@@ -63,6 +66,7 @@
 		085E23774C1F76C768901CD9 /* FolderItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderItem.swift; sourceTree = "<group>"; };
 		10E2421B62B6390E915887AF /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
 		23B0866B7D5566E70C435F72 /* IconCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconCardView.swift; sourceTree = "<group>"; };
+		2691E391C5FA4DCBA7CA0128 /* BulkSortSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BulkSortSession.swift; sourceTree = "<group>"; };
 		28477A1C06493567528748ED /* ImagePlayground.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ImagePlayground.framework; path = System/Library/Frameworks/ImagePlayground.framework; sourceTree = SDKROOT; };
 		372B292C1DE44E9B3BC4F194 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
 		3B176B23AA4307FE4FFCA005 /* PermissionManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionManager.swift; sourceTree = "<group>"; };
@@ -77,8 +81,10 @@
 		6430AD02AED9318BB16EBE5D /* CustomIconsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomIconsView.swift; sourceTree = "<group>"; };
 		696DF7B531B8A6719EF53340 /* FolderMint.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FolderMint.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6DB1DD5F5581C2C1081BD3DA /* MyFoldersView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MyFoldersView.swift; sourceTree = "<group>"; };
+		75146D62F0419A7E0CBCCECD /* FolderCategorizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FolderCategorizer.swift; sourceTree = "<group>"; };
 		7DB719956F8C8379B19057CF /* RecentlyUsedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecentlyUsedView.swift; sourceTree = "<group>"; };
 		8638B9DDBC77A63C41DD5160 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		863A6167DC6BC93FA31AB7C2 /* BulkCategorizeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BulkCategorizeView.swift; sourceTree = "<group>"; };
 		886B02B6D6527F2CB7C656B0 /* UpdateManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateManager.swift; sourceTree = "<group>"; };
 		8914EBBDBC2F62EC6C4F24A9 /* IconPacksView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconPacksView.swift; sourceTree = "<group>"; };
 		8CEB79AC4FC476EE2AC6E2F3 /* ViewModifiers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewModifiers.swift; sourceTree = "<group>"; };
@@ -152,6 +158,7 @@
 			isa = PBXGroup;
 			children = (
 				372B292C1DE44E9B3BC4F194 /* AppState.swift */,
+				2691E391C5FA4DCBA7CA0128 /* BulkSortSession.swift */,
 				4DFC4B2D15A6FBDC517B3030 /* FolderMintApp.swift */,
 			);
 			path = App;
@@ -249,6 +256,14 @@
 			path = CustomIcons;
 			sourceTree = "<group>";
 		};
+		C1B894E74142F5D8F39C7DC8 /* BulkAI */ = {
+			isa = PBXGroup;
+			children = (
+				863A6167DC6BC93FA31AB7C2 /* BulkCategorizeView.swift */,
+			);
+			path = BulkAI;
+			sourceTree = "<group>";
+		};
 		C236CDCE18C25DB3118A4B0C /* Browse */ = {
 			isa = PBXGroup;
 			children = (
@@ -262,6 +277,7 @@
 			children = (
 				B5350F2F788FA69E3D0FA11D /* CustomIconRenderer.swift */,
 				AC3CA17DE34F3CEDB153F82D /* CustomImageComposer.swift */,
+				75146D62F0419A7E0CBCCECD /* FolderCategorizer.swift */,
 				F2D13905FFC3D9BD66EA344A /* FolderManager.swift */,
 				9D4A07434180C86E396BA235 /* IconManager.swift */,
 				F76E041CB064DE26410FE4DB /* ImageProcessor.swift */,
@@ -307,6 +323,7 @@
 			children = (
 				583BE5A4DF8CD43DF42F1A76 /* About */,
 				C236CDCE18C25DB3118A4B0C /* Browse */,
+				C1B894E74142F5D8F39C7DC8 /* BulkAI */,
 				B1DA226480DEFD3EDDFE3972 /* CustomIcons */,
 				297E54B125904AAE1D83A84E /* Favorites */,
 				AC6629A8114F0FE7E4373E4C /* IconPacks */,
@@ -444,6 +461,8 @@
 				A86BC06DF25848C9045654DE /* AppleIntelligenceGeneratorSheet.swift in Sources */,
 				663A23BAA3815A7333009F6C /* ApplyPreviewSheet.swift in Sources */,
 				83276AFD01F7F826D86827A0 /* BrowseView.swift in Sources */,
+				80F4315DC88FA67AF019C1A1 /* BulkCategorizeView.swift in Sources */,
+				D3AE44837EC13EBEB3425DB3 /* BulkSortSession.swift in Sources */,
 				5DF3140D723D231224DB00DF /* ContentView.swift in Sources */,
 				3FCEB6A2F5CF6066AD2D9C89 /* CustomIconCreatorSheet.swift in Sources */,
 				51FF0F4D97EF655757F62A87 /* CustomIconRenderer.swift in Sources */,
@@ -452,6 +471,7 @@
 				162D5EB5777B758A03D2B981 /* DomainTypes.swift in Sources */,
 				E1130DC6D8B228129DABA969 /* FavoritesView.swift in Sources */,
 				71CF6C47166D4E0866FC469D /* FileDropHelper.swift in Sources */,
+				11A7277081EFB52853E7E55E /* FolderCategorizer.swift in Sources */,
 				CCB79817872C9711611C1270 /* FolderIcon.swift in Sources */,
 				D12514B96CDD816E47BDF56B /* FolderItem.swift in Sources */,
 				B4F7805EE343CB1D936A5E8A /* FolderManager.swift in Sources */,
@@ -530,7 +550,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_HARDENED_RUNTIME = NO;
@@ -545,7 +565,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -594,7 +614,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COPY_PHASE_STRIP = NO;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEAD_CODE_STRIPPING = YES;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_HARDENED_RUNTIME = NO;
@@ -615,7 +635,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
-				MARKETING_VERSION = 1.0.0;
+				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;

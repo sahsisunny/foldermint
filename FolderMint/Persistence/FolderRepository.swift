@@ -67,6 +67,7 @@ final class FolderRepository {
                 existing.category = icon.category
                 existing.imagePath = icon.imagePath
                 existing.previewImagePath = icon.previewImagePath
+                existing.tags = icon.tags ?? []
                 existing.packID = icon.packID
                 existing.pack = pack
             } else {
@@ -76,6 +77,7 @@ final class FolderRepository {
                     category: icon.category,
                     imagePath: icon.imagePath,
                     previewImagePath: icon.previewImagePath,
+                    tags: icon.tags ?? [],
                     isFavorite: false,
                     isImported: false,
                     createdAt: Date(),
@@ -221,6 +223,45 @@ final class FolderRepository {
         hadPreviousCustomIcon: Bool,
         newBackupURL: URL?
     ) -> FolderItem {
+        recordSuccessfulApplyRecord(
+            folderURL: folderURL,
+            bookmark: bookmark,
+            appliedIconID: appliedIcon.id,
+            appliedIcon: appliedIcon,
+            resolvedIconURL: resolvedIconURL,
+            hadPreviousCustomIcon: hadPreviousCustomIcon,
+            newBackupURL: newBackupURL
+        )
+    }
+
+    func recordSuccessfulBulkApply(
+        folderURL: URL,
+        bookmark: Data?,
+        appliedIcon: FolderIcon?,
+        resolvedIconURL: URL,
+        hadPreviousCustomIcon: Bool,
+        newBackupURL: URL?
+    ) -> FolderItem {
+        recordSuccessfulApplyRecord(
+            folderURL: folderURL,
+            bookmark: bookmark,
+            appliedIconID: appliedIcon?.id,
+            appliedIcon: appliedIcon,
+            resolvedIconURL: resolvedIconURL,
+            hadPreviousCustomIcon: hadPreviousCustomIcon,
+            newBackupURL: newBackupURL
+        )
+    }
+
+    private func recordSuccessfulApplyRecord(
+        folderURL: URL,
+        bookmark: Data?,
+        appliedIconID: String?,
+        appliedIcon: FolderIcon?,
+        resolvedIconURL: URL,
+        hadPreviousCustomIcon: Bool,
+        newBackupURL: URL?
+    ) -> FolderItem {
         let path = folderURL.standardizedFileURL.path
         let existing = fetchFolderItems().first { $0.folderPath == path }
 
@@ -232,12 +273,12 @@ final class FolderRepository {
             existing.folderName = folderURL.lastPathComponent
             existing.folderPath = path
             existing.bookmark = bookmark ?? existing.bookmark
-            existing.appliedIconID = appliedIcon.id
+            existing.appliedIconID = appliedIconID
             existing.appliedImagePath = resolvedIconURL.path
             existing.customizedAt = Date()
             existing.status = .active
             existing.lastError = nil
-            appliedIcon.lastUsedAt = Date()
+            appliedIcon?.lastUsedAt = Date()
             try? modelContext.save()
             return existing
         } else {
@@ -245,7 +286,7 @@ final class FolderRepository {
                 folderName: folderURL.lastPathComponent,
                 folderPath: path,
                 bookmark: bookmark,
-                appliedIconID: appliedIcon.id,
+                appliedIconID: appliedIconID,
                 appliedImagePath: resolvedIconURL.path,
                 previousIconPath: newBackupURL?.path,
                 hadPreviousCustomIcon: hadPreviousCustomIcon,
@@ -254,7 +295,7 @@ final class FolderRepository {
                 lastError: nil
             )
             modelContext.insert(item)
-            appliedIcon.lastUsedAt = Date()
+            appliedIcon?.lastUsedAt = Date()
             try? modelContext.save()
             return item
         }

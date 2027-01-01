@@ -48,6 +48,7 @@ interface DesktopFolder {
 
 interface MacOSFolderMintDemoProps {
   packs: WebPack[];
+  version?: string;
 }
 
 const LIBRARY_ITEMS: { id: SidebarSection; title: string; icon: SFIconName }[] = [
@@ -94,7 +95,7 @@ function renderIconPreview(icon: AppIcon, size: number) {
   return <FolderArtwork spec={icon.spec} size={size} />;
 }
 
-export function MacOSFolderMintDemo({ packs }: MacOSFolderMintDemoProps) {
+export function MacOSFolderMintDemo({ packs, version = "1.1.0" }: MacOSFolderMintDemoProps) {
   const allPackIcons = useMemo<AppIcon[]>(
     () =>
       packs.flatMap((p) =>
@@ -563,7 +564,7 @@ export function MacOSFolderMintDemo({ packs }: MacOSFolderMintDemoProps) {
                 >
                   <span className="macos-nav-glyph"><MacSFIcon name="about" size={14} /></span>
                   <span className="macos-nav-label">About</span>
-                  <span className="macos-nav-version">v1.0.0</span>
+                  <span className="macos-nav-version">v{version}</span>
                 </button>
               </div>
             </aside>
@@ -1542,7 +1543,7 @@ export function MacOSFolderMintDemo({ packs }: MacOSFolderMintDemoProps) {
                     <h3>FolderMint</h3>
                     <p>Make every folder yours.</p>
                     <div className="macos-chip-wrap" style={{ justifyContent: "center" }}>
-                      <span className="macos-pill-tag green">Version 1.0.0</span>
+                      <span className="macos-pill-tag green">Version {version}</span>
                       <span className="macos-pill-tag">{packs.length} Packs</span>
                       <span className="macos-pill-tag">{allPackIcons.length} Icons</span>
                       <span className="macos-pill-tag">MIT Open Source</span>

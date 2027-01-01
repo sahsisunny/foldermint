@@ -214,14 +214,14 @@ final class FolderMintTests: XCTestCase {
         repo.seedBundledCatalogIfNeeded()
         let firstIcons = repo.fetchIcons()
         let firstPacks = repo.fetchPacks()
-        XCTAssertEqual(firstPacks.count, 28)
-        XCTAssertEqual(firstIcons.count, 320)
+        XCTAssertEqual(firstPacks.count, 29)
+        XCTAssertEqual(firstIcons.count, 370)
 
         // Toggle favorite and re-seed — favorites must persist.
         let slate = try XCTUnwrap(firstIcons.first(where: { $0.id == "minimal-slate" }))
         repo.toggleFavorite(slate)
         repo.seedBundledCatalogIfNeeded()
-        XCTAssertEqual(repo.fetchIcons().count, 320)
+        XCTAssertEqual(repo.fetchIcons().count, 370)
         XCTAssertTrue(repo.fetchFavorites().contains(where: { $0.id == "minimal-slate" }))
 
         // Apply twice to the same folder; second apply must preserve original hadPreviousCustomIcon == false!
@@ -270,8 +270,20 @@ final class FolderMintTests: XCTestCase {
 
         let packs = repo.fetchPacks()
         let icons = repo.fetchIcons()
-        XCTAssertEqual(packs.count, 28)
-        XCTAssertEqual(icons.count, 320)
+        XCTAssertEqual(packs.count, 29)
+        XCTAssertEqual(icons.count, 370)
+
+        let ftPack = try XCTUnwrap(packs.first(where: { $0.id == "pack-folder-types" }))
+        XCTAssertTrue(ftPack.isBundled)
+        let ftIcons = icons.filter { $0.packID == "pack-folder-types" }
+        XCTAssertEqual(ftIcons.count, 50)
+        for ft in ftIcons {
+            let ftURL = try XCTUnwrap(storage.resolveIconURL(imagePath: ft.imagePath, isImported: false), "Missing bundled Folder Types icon: \(ft.id)")
+            let img = try XCTUnwrap(ImageProcessor().loadFullImage(from: ftURL), "Failed decode: \(ft.id)")
+            let rep = try XCTUnwrap(img.representations.first)
+            XCTAssertEqual(rep.pixelsWide, 1024)
+            XCTAssertEqual(rep.pixelsHigh, 1024)
+        }
 
         let packsByID = Dictionary(uniqueKeysWithValues: packs.map { ($0.id, $0) })
         let processor = ImageProcessor()
@@ -469,5 +481,297 @@ final class FolderMintTests: XCTestCase {
         XCTAssertNil(window.appearance)
         XCTAssertEqual(window.effectiveAppearance.bestMatch(from: [.aqua, .darkAqua]), systemMatch)
         XCTAssertEqual(observedScheme, expectedSystemScheme)
+    }
+
+    // MARK: - Bulk AI Categorization (First-Level Only)
+
+    func testScanFirstLevelSubfoldersIgnoresNestedPackagesHiddenFilesAndSymlinks() throws {
+        let fm = FileManager.default
+        let parent = tempRoot.appendingPathComponent("Workspace", isDirectory: true)
+        let alpha = parent.appendingPathComponent("Alpha", isDirectory: true)
+        let nested = alpha.appendingPathComponent("NestedChild", isDirectory: true)
+        let beta = parent.appendingPathComponent("Beta", isDirectory: true)
+        let hiddenDir = parent.appendingPathComponent(".hidden", isDirectory: true)
+        let appBundle = parent.appendingPathComponent("Sample.app", isDirectory: true)
+        let xcodeProj = parent.appendingPathComponent("Demo.xcodeproj", isDirectory: true)
+        let outside = tempRoot.appendingPathComponent("Outside", isDirectory: true)
+        let symlink = parent.appendingPathComponent("LinkedFolder")
+        let regularFile = parent.appendingPathComponent("notes.txt")
+
+        for dir in [alpha, nested, beta, hiddenDir, appBundle, xcodeProj, outside] {
+            try fm.createDirectory(at: dir, withIntermediateDirectories: true)
+        }
+        try fm.createSymbolicLink(at: symlink, withDestinationURL: outside)
+        try "hello".write(to: regularFile, atomically: true, encoding: .utf8)
+
+        // Direct file in Alpha vs nested file ONLY inside Alpha/NestedChild; numeric extension ".1" is ignored.
+        try "print(1)".write(to: alpha.appendingPathComponent("main.swift"), atomically: true, encoding: .utf8)
+        try "ver".write(to: alpha.appendingPathComponent("tool.1"), atomically: true, encoding: .utf8)
+        try "deep".write(to: nested.appendingPathComponent("secret.mp4"), atomically: true, encoding: .utf8)
+
+        let scanned = try FolderCategorizer.scanFirstLevelSubfolders(in: parent)
+        XCTAssertEqual(scanned.map(\.name), ["Alpha", "Beta"])
+
+        let alphaSnap = try XCTUnwrap(scanned.first(where: { $0.name == "Alpha" }))
+        // Alpha contains main.swift + tool.1 + NestedChild (3 direct entries), ignoring ".1" and nested ".mp4".
+        XCTAssertEqual(alphaSnap.directItemCount, 3)
+        XCTAssertEqual(alphaSnap.topExtensions, ["swift"])
+        XCTAssertFalse(alphaSnap.topExtensions.contains("mp4"))
+        XCTAssertFalse(alphaSnap.topExtensions.contains("1"))
+        XCTAssertFalse(alphaSnap.hasExistingCustomIcon)
+        XCTAssertTrue(alphaSnap.isValid)
+    }
+
+    func testSmartRulesClassifiesByNameContentsAndWordBoundaries() {
+        func makeSnap(name: String, exts: [String] = [], files: [String] = []) -> FirstLevelFolderSnapshot {
+            FirstLevelFolderSnapshot(
+                id: "/tmp/\(name)",
+                url: URL(fileURLWithPath: "/tmp/\(name)"),
+                name: name,
+                directItemCount: max(exts.count, files.count),
+                topExtensions: exts,
+                sampleFileNames: files,
+                hasExistingCustomIcon: false,
+                isValid: true,
+                validationMessage: nil
+            )
+        }
+
+        // Name-based classification (source == .folderName)
+        let invoices = FolderCategorizer.classifyWithRules(makeSnap(name: "Invoices"))
+        XCTAssertEqual(invoices.category, .finance)
+        XCTAssertEqual(invoices.source, .folderName)
+        XCTAssertEqual(FolderCategorizer.classifyWithRules(makeSnap(name: "Vacation Photos")).category, .photos)
+        XCTAssertEqual(FolderCategorizer.classifyWithRules(makeSnap(name: "Podcasts")).category, .audio)
+        XCTAssertEqual(FolderCategorizer.classifyWithRules(makeSnap(name: "Recipes")).category, .food)
+        XCTAssertEqual(FolderCategorizer.classifyWithRules(makeSnap(name: "Workouts")).category, .fitness)
+        XCTAssertEqual(FolderCategorizer.classifyWithRules(makeSnap(name: "University Notes")).category, .study)
+        XCTAssertEqual(FolderCategorizer.classifyWithRules(makeSnap(name: "Old Backups")).category, .archive)
+        XCTAssertEqual(FolderCategorizer.classifyWithRules(makeSnap(name: "Installers", exts: ["dmg"])).category, .archive)
+        XCTAssertEqual(FolderCategorizer.classifyWithRules(makeSnap(name: "coverage-dashboard", exts: ["css", "html", "js"])).category, .developer)
+        XCTAssertEqual(FolderCategorizer.classifyWithRules(makeSnap(name: "shadi-invites")).category, .personal)
+        XCTAssertEqual(FolderCategorizer.classifyWithRules(makeSnap(name: "Client Contracts")).category, .work)
+        XCTAssertEqual(FolderCategorizer.classifyWithRules(makeSnap(name: "Art")).category, .design)
+
+        // Word-boundary safety: "Party" must NOT match "Art" (.design)
+        XCTAssertEqual(FolderCategorizer.classifyWithRules(makeSnap(name: "Party")).category, .personal)
+
+        // Direct first-level contents classification for generic folder names
+        XCTAssertEqual(
+            FolderCategorizer.classifyWithRules(makeSnap(name: "ProjectX", exts: ["swift", "json"], files: ["Package.swift", "main.swift"])).category,
+            .developer
+        )
+        let stuffVideo = FolderCategorizer.classifyWithRules(makeSnap(name: "Stuff", exts: ["mp4", "mov"]))
+        XCTAssertEqual(stuffVideo.category, .video)
+        XCTAssertEqual(stuffVideo.source, .smartRules)
+        XCTAssertEqual(
+            FolderCategorizer.classifyWithRules(makeSnap(name: "Folder1", exts: ["mp3", "flac"])).category,
+            .audio
+        )
+        XCTAssertEqual(
+            FolderCategorizer.classifyWithRules(makeSnap(name: "Misc")).category,
+            .archive
+        )
+        XCTAssertEqual(
+            FolderCategorizer.classifyWithRules(makeSnap(name: "Zzz")).category,
+            .other
+        )
+    }
+
+    func testBulkIconMatchingRespectsAvailabilityAndCategoryRendererProduces1024PNG() throws {
+        let candidates: [BulkIconCandidate] = [
+            BulkIconCandidate(id: "minimal-code", name: "Code", category: "Minimal", packID: "pack-minimal", isImported: false, isLocallyAvailable: true),
+            BulkIconCandidate(id: "minimal-archive", name: "Archive", category: "Minimal", packID: "pack-minimal", isImported: false, isLocallyAvailable: true),
+            BulkIconCandidate(id: "work-invoices", name: "Invoices", category: "Work & Office", packID: "pack-work-office", isImported: false, isLocallyAvailable: false),
+            BulkIconCandidate(id: "food-recipes", name: "Recipes", category: "Food & Kitchen", packID: "pack-food-kitchen", isImported: false, isLocallyAvailable: false),
+            BulkIconCandidate(id: "creator-video", name: "Video Edit", category: "Creator", packID: "pack-creator", isImported: false, isLocallyAvailable: false),
+            BulkIconCandidate(id: "creator-photo", name: "Raw Photos", category: "Creator", packID: "pack-creator", isImported: false, isLocallyAvailable: false),
+        ]
+
+        // Available-only mode must NOT pick remote undownloaded icons.
+        XCTAssertNil(FolderCategorizer.assignIconID(for: .finance, folderName: "Invoices", candidates: candidates, availableOnly: true))
+        XCTAssertNil(FolderCategorizer.assignIconID(for: .food, folderName: "Recipes", candidates: candidates, availableOnly: true))
+        XCTAssertEqual(FolderCategorizer.assignIconID(for: .developer, folderName: "MyApp", candidates: candidates, availableOnly: true), "minimal-code")
+
+        // Full-catalog mode picks exact folder name match and correct photo icon (not video clapperboard).
+        XCTAssertEqual(FolderCategorizer.assignIconID(for: .finance, folderName: "Invoices", candidates: candidates, availableOnly: false), "work-invoices")
+        XCTAssertEqual(FolderCategorizer.assignIconID(for: .food, folderName: "Recipes", candidates: candidates, availableOnly: false), "food-recipes")
+        XCTAssertEqual(FolderCategorizer.assignIconID(for: .photos, folderName: "Screenshots", candidates: candidates, availableOnly: false), "creator-photo")
+
+        // Every preferredIconID across all categories must exist in the bundled catalog.json.
+        let container = try makeInMemoryContainer()
+        let storage = StoragePaths(rootURL: tempRoot.appendingPathComponent("AppSupportPreferredIDs", isDirectory: true))
+        let repo = FolderRepository(modelContext: container.mainContext, storagePaths: storage)
+        repo.seedBundledCatalogIfNeeded()
+        let allCatalogIDs = Set(repo.fetchIcons().map(\.id))
+        for category in BulkFolderCategory.allCases {
+            for iconID in category.preferredIconIDs {
+                XCTAssertTrue(allCatalogIDs.contains(iconID), "Missing catalog icon ID '\(iconID)' for category \(category.rawValue)")
+            }
+        }
+
+        // Cohesive category renderer outputs a valid 1024x1024 PNG and reuses cached file.
+        let outDir = tempRoot.appendingPathComponent("BulkCategoryIcons", isDirectory: true)
+        let url1 = try FolderCategorizer.ensureCategoryIconPNG(category: .developer, texture: .smooth, outputDirectory: outDir)
+        let url2 = try FolderCategorizer.ensureCategoryIconPNG(category: .developer, texture: .smooth, outputDirectory: outDir)
+        XCTAssertEqual(url1.path, url2.path)
+        XCTAssertTrue(FileManager.default.fileExists(atPath: url1.path))
+        let image = try XCTUnwrap(NSImage(contentsOf: url1))
+        XCTAssertEqual(Int(image.size.width), 1024)
+        XCTAssertEqual(Int(image.size.height), 1024)
+    }
+
+    func testBulkApplyRecordSupportsNilIconIDAndKeepsBackupSafety() throws {
+        let container = try makeInMemoryContainer()
+        let storage = StoragePaths(rootURL: tempRoot.appendingPathComponent("AppSupportBulk", isDirectory: true))
+        let repo = FolderRepository(modelContext: container.mainContext, storagePaths: storage)
+        let folder = tempRoot.appendingPathComponent("DevFolder", isDirectory: true)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+
+        let iconURL = try FolderCategorizer.ensureCategoryIconPNG(category: .developer, texture: .leather, outputDirectory: storage.bulkCategoryIconsURL)
+        let item = repo.recordSuccessfulBulkApply(
+            folderURL: folder,
+            bookmark: nil,
+            appliedIcon: nil,
+            resolvedIconURL: iconURL,
+            hadPreviousCustomIcon: false,
+            newBackupURL: nil
+        )
+        XCTAssertNil(item.appliedIconID)
+        XCTAssertEqual(item.appliedImagePath, iconURL.path)
+        XCTAssertFalse(item.hadPreviousCustomIcon)
+        XCTAssertEqual(repo.fetchFolderItems().count, 1)
+    }
+
+    func testIconPresetsAreValidHaveTagsAndEveryCatalogIconIsTagged() throws {
+        // 40-60 curated presets with unique IDs, tags, and real macOS SF Symbols.
+        let presets = FolderCategorizer.iconPresets
+        XCTAssertGreaterThanOrEqual(presets.count, 40)
+        XCTAssertEqual(Set(presets.map(\.id)).count, presets.count, "Duplicate preset IDs found")
+        for preset in presets {
+            XCTAssertFalse(preset.tags.isEmpty, "Preset \(preset.id) is missing tags")
+            XCTAssertNotNil(
+                NSImage(systemSymbolName: preset.sfSymbol, accessibilityDescription: nil),
+                "Invalid SF Symbol '\(preset.sfSymbol)' on preset \(preset.id)"
+            )
+        }
+
+        // Folder-specific preset selection
+        XCTAssertEqual(FolderCategorizer.assignPresetID(for: .archive, folderName: "Installers", extensions: ["dmg"]), "preset-arch-installers")
+        XCTAssertEqual(FolderCategorizer.assignPresetID(for: .archive, folderName: "slackdump_macOS_x86_64", extensions: []), "preset-arch-backup")
+        XCTAssertEqual(FolderCategorizer.assignPresetID(for: .photos, folderName: "Screenshots", extensions: ["png"]), "preset-photos-screenshots")
+        XCTAssertEqual(FolderCategorizer.assignPresetID(for: .developer, folderName: "coverage-dashboard", extensions: ["css", "html", "js"]), "preset-dev-web")
+        XCTAssertEqual(FolderCategorizer.assignPresetID(for: .finance, folderName: "Invoices", extensions: ["pdf"]), "preset-fin-invoices")
+        XCTAssertEqual(FolderCategorizer.assignPresetID(for: .personal, folderName: "shadi-invites", extensions: []), "preset-personal-events")
+
+        // Every bundled/remote catalog icon carries semantic tags and related lookup ranks Finance icons first.
+        let container = try makeInMemoryContainer()
+        let storage = StoragePaths(rootURL: tempRoot.appendingPathComponent("AppSupportTags", isDirectory: true))
+        let repo = FolderRepository(modelContext: container.mainContext, storagePaths: storage)
+        repo.seedBundledCatalogIfNeeded()
+        let icons = repo.fetchIcons()
+        XCTAssertEqual(icons.count, 370)
+        for icon in icons {
+            XCTAssertFalse(icon.tags.isEmpty, "Catalog icon \(icon.id) is missing tags")
+        }
+
+        let candidates = icons.map {
+            BulkIconCandidate(
+                id: $0.id,
+                name: $0.name,
+                category: $0.category,
+                packID: $0.packID,
+                tags: $0.tags,
+                isImported: $0.isImported,
+                isLocallyAvailable: true
+            )
+        }
+        // Real bundled Folder Types icons match accurately by folder type, name, tags, and compound name.
+        XCTAssertEqual(FolderCategorizer.assignIconID(for: .archive, folderName: "Installers", candidates: candidates, availableOnly: true), "ft-installers")
+        XCTAssertEqual(FolderCategorizer.assignIconID(for: .archive, folderName: "Archives", candidates: candidates, availableOnly: true), "ft-archives")
+        XCTAssertEqual(FolderCategorizer.assignIconID(for: .archive, folderName: "slackdump_macOS_x86_64", candidates: candidates, availableOnly: true), "ft-backups")
+        XCTAssertEqual(FolderCategorizer.assignIconID(for: .photos, folderName: "Screenshots", candidates: candidates, availableOnly: true), "ft-screenshots")
+        XCTAssertEqual(FolderCategorizer.assignIconID(for: .developer, folderName: "coverage-dashboard", candidates: candidates, availableOnly: true), "ft-web-dashboard")
+        XCTAssertEqual(FolderCategorizer.assignIconID(for: .finance, folderName: "Invoices", candidates: candidates, availableOnly: true), "ft-invoices")
+        XCTAssertEqual(FolderCategorizer.assignIconID(for: .personal, folderName: "shadi-invites", candidates: candidates, availableOnly: true), "ft-events")
+
+        let relatedFinance = FolderCategorizer.relatedLibraryIconIDs(for: .finance, folderName: "Finance", candidates: candidates)
+        XCTAssertTrue(relatedFinance.prefix(6).contains("ft-finance"))
+        XCTAssertTrue(relatedFinance.prefix(6).contains("ft-invoices"))
+        XCTAssertTrue(relatedFinance.prefix(6).contains("work-finance"))
+        XCTAssertFalse(relatedFinance.prefix(6).contains("ft-gaming"))
+
+        // Preset PNG renders at 1024x1024.
+        let installerPreset = try XCTUnwrap(FolderCategorizer.preset(for: "preset-arch-installers"))
+        let presetURL = try FolderCategorizer.ensurePresetIconPNG(preset: installerPreset, texture: .smooth, outputDirectory: storage.bulkCategoryIconsURL)
+        let img = try XCTUnwrap(NSImage(contentsOf: presetURL))
+        XCTAssertEqual(Int(img.size.width), 1024)
+        XCTAssertEqual(Int(img.size.height), 1024)
+    }
+
+    func testBulkSortSessionRunsInBackgroundAndSetsUnreadReadyBadge() async throws {
+        let fm = FileManager.default
+        let parent = tempRoot.appendingPathComponent("BgParent", isDirectory: true)
+        let invoices = parent.appendingPathComponent("Invoices", isDirectory: true)
+        let photos = parent.appendingPathComponent("Photos", isDirectory: true)
+        try fm.createDirectory(at: invoices, withIntermediateDirectories: true)
+        try fm.createDirectory(at: photos, withIntermediateDirectories: true)
+
+        let container = try makeInMemoryContainer()
+        let storage = StoragePaths(rootURL: tempRoot.appendingPathComponent("AppSupportBg", isDirectory: true))
+        let repo = FolderRepository(modelContext: container.mainContext, storagePaths: storage)
+        let appState = AppState(repository: repo)
+
+        let session = appState.bulkSort
+        session.preferAppleIntelligence = false
+        session.markHidden()
+        session.selectParentFolder(parent)
+
+        // Wait for background preview scan to finish.
+        for _ in 0..<40 where session.isPreviewScanning {
+            try await Task.sleep(for: .milliseconds(25))
+        }
+        XCTAssertFalse(session.isPreviewScanning)
+        XCTAssertEqual(session.scannedSnapshots.map(\.name), ["Invoices", "Photos"])
+
+        session.startScanAndClassify(appState: appState)
+        for _ in 0..<40 where session.isAnalyzing {
+            try await Task.sleep(for: .milliseconds(25))
+        }
+        XCTAssertFalse(session.isAnalyzing)
+        XCTAssertEqual(session.analyzeCompletedCount, 2)
+        XCTAssertEqual(session.analyzeTotalCount, 2)
+        XCTAssertEqual(session.analyzeProgress, 1.0)
+        XCTAssertEqual(session.currentStep, 2)
+        XCTAssertEqual(session.planItems.count, 2)
+        XCTAssertTrue(session.hasReadyReview)
+        XCTAssertEqual(session.sidebarBadgeText, "Ready")
+
+        // Verify zero fake progress while count is 0 during an active phase.
+        session.isAnalyzing = true
+        session.analyzeCompletedCount = 0
+        session.analyzeTotalCount = 10
+        XCTAssertNil(session.sidebarProgressValue)
+        XCTAssertEqual(session.sidebarBadgeText, "0/10")
+        session.analyzeCompletedCount = 4
+        XCTAssertEqual(session.sidebarProgressValue, 0.4)
+        XCTAssertEqual(session.sidebarBadgeText, "4/10")
+        session.isAnalyzing = false
+
+        session.markViewed()
+        XCTAssertFalse(session.hasReadyReview)
+        XCTAssertNil(session.sidebarBadgeText)
+
+        // Quick-cycling a related icon chooses a different related choice and skips sibling icon duplicates.
+        let photosItem = try XCTUnwrap(session.planItems.first(where: { $0.snapshot.name == "Photos" }))
+        let beforeChoice = session.effectiveIconChoice(for: photosItem)
+        let cycled = try XCTUnwrap(session.cycleRelatedIcon(for: photosItem.id, appState: appState))
+        XCTAssertNotEqual(cycled, beforeChoice)
+        XCTAssertTrue(session.relatedIconChoices(for: photosItem, appState: appState).contains(cycled))
+
+        session.resetForAnotherFolder()
+        XCTAssertNil(session.parentFolderURL)
+        XCTAssertTrue(session.planItems.isEmpty)
+        XCTAssertEqual(session.currentStep, 1)
     }
 }

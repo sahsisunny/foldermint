@@ -56,7 +56,7 @@ export function IconMarquee({ packs }: IconMarqueeProps) {
   );
 
   return (
-    <section className="marquee-section" aria-label="Sample icons across all 28 packs">
+    <section className="marquee-section" aria-label={`Sample icons across all ${packs.length} packs`}>
       {renderTrack(rowA, "left")}
       {renderTrack(rowB, "right", true)}
     </section>

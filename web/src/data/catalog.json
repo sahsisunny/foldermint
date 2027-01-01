@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0",
-  "totalPacks": 28,
-  "totalIcons": 320,
+  "version": "1.1.0",
+  "totalPacks": 29,
+  "totalIcons": 370,
   "packs": [
     {
       "id": "pack-minimal",
@@ -70,6 +70,316 @@
           "name": "Terminal",
           "category": "Minimal",
           "src": "/images/icons/minimal-terminal.webp"
+        }
+      ]
+    },
+    {
+      "id": "pack-folder-types",
+      "slug": "folder-types",
+      "name": "Folder Types",
+      "description": "Fifty ready-to-use, tagged icons for everyday macOS folder types — built for instant offline bulk sorting.",
+      "cover": "/images/covers/folder-types.webp",
+      "count": 50,
+      "icons": [
+        {
+          "id": "ft-code",
+          "name": "Code",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-code.webp"
+        },
+        {
+          "id": "ft-git",
+          "name": "Git Repos",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-git.webp"
+        },
+        {
+          "id": "ft-terminal",
+          "name": "Terminal",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-terminal.webp"
+        },
+        {
+          "id": "ft-web-dashboard",
+          "name": "Web & Dashboard",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-web-dashboard.webp"
+        },
+        {
+          "id": "ft-database",
+          "name": "Database",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-database.webp"
+        },
+        {
+          "id": "ft-ai-ml",
+          "name": "AI & ML",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-ai-ml.webp"
+        },
+        {
+          "id": "ft-design",
+          "name": "Design",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-design.webp"
+        },
+        {
+          "id": "ft-ui-mockups",
+          "name": "UI & Mockups",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-ui-mockups.webp"
+        },
+        {
+          "id": "ft-branding",
+          "name": "Brand & Logos",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-branding.webp"
+        },
+        {
+          "id": "ft-fonts-assets",
+          "name": "Fonts & Assets",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-fonts-assets.webp"
+        },
+        {
+          "id": "ft-photos",
+          "name": "Photos",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-photos.webp"
+        },
+        {
+          "id": "ft-camera-raw",
+          "name": "Camera & RAW",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-camera-raw.webp"
+        },
+        {
+          "id": "ft-screenshots",
+          "name": "Screenshots",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-screenshots.webp"
+        },
+        {
+          "id": "ft-videos",
+          "name": "Videos",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-videos.webp"
+        },
+        {
+          "id": "ft-video-edit",
+          "name": "Video Edit",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-video-edit.webp"
+        },
+        {
+          "id": "ft-recordings",
+          "name": "Recordings",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-recordings.webp"
+        },
+        {
+          "id": "ft-music",
+          "name": "Music",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-music.webp"
+        },
+        {
+          "id": "ft-podcasts",
+          "name": "Podcasts",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-podcasts.webp"
+        },
+        {
+          "id": "ft-audio-sfx",
+          "name": "Audio & SFX",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-audio-sfx.webp"
+        },
+        {
+          "id": "ft-documents",
+          "name": "Documents",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-documents.webp"
+        },
+        {
+          "id": "ft-notes",
+          "name": "Notes",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-notes.webp"
+        },
+        {
+          "id": "ft-guides",
+          "name": "Guides & IDs",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-guides.webp"
+        },
+        {
+          "id": "ft-spreadsheets",
+          "name": "Spreadsheets",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-spreadsheets.webp"
+        },
+        {
+          "id": "ft-finance",
+          "name": "Finance",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-finance.webp"
+        },
+        {
+          "id": "ft-invoices",
+          "name": "Invoices",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-invoices.webp"
+        },
+        {
+          "id": "ft-taxes",
+          "name": "Taxes & Payslips",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-taxes.webp"
+        },
+        {
+          "id": "ft-investments",
+          "name": "Investments",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-investments.webp"
+        },
+        {
+          "id": "ft-work",
+          "name": "Work & Office",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-work.webp"
+        },
+        {
+          "id": "ft-clients",
+          "name": "Clients",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-clients.webp"
+        },
+        {
+          "id": "ft-meetings",
+          "name": "Meetings",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-meetings.webp"
+        },
+        {
+          "id": "ft-contracts",
+          "name": "Contracts",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-contracts.webp"
+        },
+        {
+          "id": "ft-books",
+          "name": "Books",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-books.webp"
+        },
+        {
+          "id": "ft-courses",
+          "name": "Courses",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-courses.webp"
+        },
+        {
+          "id": "ft-research",
+          "name": "Research & Lab",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-research.webp"
+        },
+        {
+          "id": "ft-archives",
+          "name": "Archives",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-archives.webp"
+        },
+        {
+          "id": "ft-zips",
+          "name": "Zips & Bundles",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-zips.webp"
+        },
+        {
+          "id": "ft-installers",
+          "name": "Installers",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-installers.webp"
+        },
+        {
+          "id": "ft-backups",
+          "name": "Backups & Dumps",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-backups.webp"
+        },
+        {
+          "id": "ft-downloads",
+          "name": "Downloads",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-downloads.webp"
+        },
+        {
+          "id": "ft-travel",
+          "name": "Travel",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-travel.webp"
+        },
+        {
+          "id": "ft-maps",
+          "name": "Maps & Visa",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-maps.webp"
+        },
+        {
+          "id": "ft-gaming",
+          "name": "Gaming",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-gaming.webp"
+        },
+        {
+          "id": "ft-saves-mods",
+          "name": "Saves & Mods",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-saves-mods.webp"
+        },
+        {
+          "id": "ft-recipes",
+          "name": "Recipes",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-recipes.webp"
+        },
+        {
+          "id": "ft-coffee-tea",
+          "name": "Coffee & Tea",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-coffee-tea.webp"
+        },
+        {
+          "id": "ft-fitness",
+          "name": "Fitness",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-fitness.webp"
+        },
+        {
+          "id": "ft-health",
+          "name": "Health",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-health.webp"
+        },
+        {
+          "id": "ft-home",
+          "name": "Personal & Home",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-home.webp"
+        },
+        {
+          "id": "ft-events",
+          "name": "Wedding & Events",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-events.webp"
+        },
+        {
+          "id": "ft-important",
+          "name": "Important",
+          "category": "Folder Types",
+          "src": "/images/icons/ft-important.webp"
         }
       ]
     },

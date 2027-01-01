@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { SITE_CONFIG } from "@/lib/site";
 
 export default function NotFound() {
   return (
@@ -15,14 +16,14 @@ export default function NotFound() {
       <p className="eyebrow">404 · Folder Not Found</p>
       <h1 id="not-found-heading">Nothing inside this folder.</h1>
       <p className="hero-lead">
-        Head back home or browse all 28 free macOS folder icon packs.
+        Head back home or browse all {SITE_CONFIG.totalPacks} free macOS folder icon packs.
       </p>
       <div className="hero-actions">
         <Link href="/" className="btn btn-primary">
           Back Home
         </Link>
         <Link href="/packs" className="btn btn-secondary">
-          Explore 28 Packs
+          Explore {SITE_CONFIG.totalPacks} Packs
         </Link>
       </div>
     </section>

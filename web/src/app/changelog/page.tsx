@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CHANGELOG_ENTRIES, SITE_CONFIG } from "@/lib/site";
+import { getLatestRelease, getReleaseHistory } from "@/lib/releases";
+import { SITE_CONFIG } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
@@ -21,7 +22,12 @@ function safeJsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
-export default function ChangelogPage() {
+export default async function ChangelogPage() {
+  const [entries, latest] = await Promise.all([
+    getReleaseHistory(),
+    getLatestRelease(),
+  ]);
+
   const breadcrumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -56,11 +62,11 @@ export default function ChangelogPage() {
       <header className="page-hero">
         <p className="eyebrow">Release History</p>
         <h1>Changelog</h1>
-        <p>Every public release of {SITE_CONFIG.name}, following Semantic Versioning.</p>
+        <p>Every public release of {SITE_CONFIG.name}, synced with GitHub Releases.</p>
       </header>
 
       <div className="timeline-wrap">
-        {CHANGELOG_ENTRIES.map((release) => (
+        {entries.map((release) => (
           <article key={release.version} className="timeline-item" aria-labelledby={`v-${release.version}`}>
             <span className="timeline-node" aria-hidden="true" />
             <div className="timeline-card">
@@ -69,6 +75,16 @@ export default function ChangelogPage() {
                 <time className="pill pill-solid" dateTime={release.date}>
                   {release.date}
                 </time>
+                {release.htmlUrl && (
+                  <a
+                    href={release.htmlUrl}
+                    className="pill"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub ↗
+                  </a>
+                )}
               </div>
               <p className="timeline-summary">{release.summary}</p>
               {release.sections.map((group) => (
@@ -89,8 +105,10 @@ export default function ChangelogPage() {
       <section className="subpage-section narrow-col">
         <div className="support-callout">
           <div>
-            <h2>Ready to install v{SITE_CONFIG.version}?</h2>
-            <p>Pick Slim (11 MB) or Full Offline (128 MB) with verified SHA-256 checksums.</p>
+            <h2>Ready to install v{latest.version}?</h2>
+            <p>
+              Pick Slim ({latest.editions.slim.dmgSize}) or Full Offline ({latest.editions.full.dmgSize}) with verified SHA-256 checksums.
+            </p>
           </div>
           <Link href="/download" className="btn btn-primary">
             Go to Download →

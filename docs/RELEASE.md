@@ -15,10 +15,12 @@ This guide covers cutting a production **FolderMint** release locally or through
    ./scripts/build_release.sh
    ```
 4. **Verify artifacts in `dist/`**:
-   - `FolderMint-<version>.dmg`
+   - `FolderMint-<version>.dmg` (Slim Edition — Minimal + Folder Types bundled; 27 packs downloadable on demand)
    - `FolderMint-<version>.dmg.sha256`
+   - `FolderMint-<version>-Full.dmg` (Full Offline Edition — all 29 packs / 370 icons bundled offline)
+   - `FolderMint-<version>-Full.dmg.sha256`
    - `update-manifest.json`
-   - Mount the DMG, drag `FolderMint.app` to a test folder, confirm launch, check icon appearance, and test applying/restoring a folder icon.
+   - Mount both DMGs, drag `FolderMint.app` to a test folder, confirm launch, check icon appearance, and test applying/restoring a folder icon.
 5. **Commit, tag, and push**:
    ```bash
    git add -A

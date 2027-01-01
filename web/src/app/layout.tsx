@@ -4,6 +4,8 @@ import Link from "next/link";
 import { CursorSpotlight } from "@/components/CursorSpotlight";
 import { ScrollRevealObserver } from "@/components/ScrollRevealObserver";
 import { SiteHeader } from "@/components/SiteHeader";
+import { getCatalog } from "@/lib/catalog";
+import { getLatestRelease } from "@/lib/releases";
 import { SITE_CONFIG } from "@/lib/site";
 import "./globals.css";
 
@@ -80,11 +82,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const [release, catalog] = await Promise.all([
+    getLatestRelease(),
+    Promise.resolve(getCatalog()),
+  ]);
+
   return (
     <html lang="en" className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}>
       <body>
@@ -96,7 +103,7 @@ export default function RootLayout({
           <a href="/#download" className="announce-link">
             <span className="announce-dot" aria-hidden="true" />
             <span>
-              <strong>Free &amp; MIT Open Source</strong> · v{SITE_CONFIG.version} · 320 icons · Zero subscriptions
+              <strong>Free &amp; MIT Open Source</strong> · v{release.version} · {catalog.totalIcons} icons · Zero subscriptions
             </span>
             <span className="announce-cta" aria-hidden="true">Download →</span>
           </a>
@@ -124,7 +131,7 @@ export default function RootLayout({
                 <p className="footer-tagline">{SITE_CONFIG.tagline}</p>
                 <span className="footer-badge">
                   <span className="footer-status-dot" aria-hidden="true" />
-                  v{SITE_CONFIG.version} · macOS 14+ · {SITE_CONFIG.license}
+                  v{release.version} · macOS 14+ · {SITE_CONFIG.license}
                 </span>
               </div>
 
@@ -132,7 +139,7 @@ export default function RootLayout({
                 <h2>Product</h2>
                 <ul>
                   <li><Link href="/#compare">Before &amp; After</Link></li>
-                  <li><Link href="/packs">All 28 Packs</Link></li>
+                  <li><Link href="/packs">All {catalog.totalPacks} Packs</Link></li>
                   <li><Link href="/download">Download</Link></li>
                   <li><Link href="/changelog">Changelog</Link></li>
                 </ul>

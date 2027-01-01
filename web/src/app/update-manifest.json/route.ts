@@ -1,27 +1,33 @@
 import { NextResponse } from "next/server";
-import { SITE_CONFIG } from "@/lib/site";
+import { getLatestRelease } from "@/lib/releases";
 
 export const dynamic = "force-dynamic";
 
-export function GET() {
+export async function GET() {
+  const release = await getLatestRelease();
+  const { slim, full } = release.editions;
+
   return NextResponse.json(
     {
-      version: SITE_CONFIG.version,
-      notes: `FolderMint v${SITE_CONFIG.version} — visit ${SITE_CONFIG.siteUrl}/changelog for release notes.`,
-      downloadURL: SITE_CONFIG.downloadUrl,
-      sha256: SITE_CONFIG.sha256,
+      version: release.version,
+      notes: release.notes,
+      downloadURL: slim.downloadUrl,
+      sha256: slim.sha256,
+      source: release.isLive ? "github-releases" : "fallback",
       editions: {
         slim: {
-          fileName: SITE_CONFIG.editions.slim.fileName,
-          downloadURL: SITE_CONFIG.editions.slim.downloadUrl,
-          sha256: SITE_CONFIG.editions.slim.sha256,
-          size: SITE_CONFIG.editions.slim.dmgSize,
+          fileName: slim.fileName,
+          downloadURL: slim.downloadUrl,
+          sha256: slim.sha256,
+          size: slim.dmgSize,
+          ...(slim.sizeBytes ? { sizeBytes: slim.sizeBytes } : {}),
         },
         full: {
-          fileName: SITE_CONFIG.editions.full.fileName,
-          downloadURL: SITE_CONFIG.editions.full.downloadUrl,
-          sha256: SITE_CONFIG.editions.full.sha256,
-          size: SITE_CONFIG.editions.full.dmgSize,
+          fileName: full.fileName,
+          downloadURL: full.downloadUrl,
+          sha256: full.sha256,
+          size: full.dmgSize,
+          ...(full.sizeBytes ? { sizeBytes: full.sizeBytes } : {}),
         },
       },
     },

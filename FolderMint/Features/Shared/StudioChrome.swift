@@ -8,23 +8,10 @@ struct StudioPageHeader<Trailing: View>: View {
     let badgeGradient: [Color]
     var pillText: String? = nil
     var pillTint: Color = .purple
-    var showBackButton: Bool = true
-    var onBack: (() -> Void)? = nil
     @ViewBuilder var trailing: () -> Trailing
 
     var body: some View {
         HStack(spacing: 14) {
-            if showBackButton, let onBack {
-                Button(action: onBack) {
-                    Image(systemName: "chevron.left")
-                        .font(.system(size: 13, weight: .semibold))
-                        .frame(width: 18, height: 18)
-                }
-                .studioGlassCircleButton()
-                .help("Back")
-                .keyboardShortcut(.cancelAction)
-            }
-
             ZStack {
                 RoundedRectangle(cornerRadius: 11, style: .continuous)
                     .fill(
@@ -70,9 +57,7 @@ extension StudioPageHeader where Trailing == EmptyView {
         badgeIcon: String,
         badgeGradient: [Color],
         pillText: String? = nil,
-        pillTint: Color = .purple,
-        showBackButton: Bool = true,
-        onBack: (() -> Void)? = nil
+        pillTint: Color = .purple
     ) {
         self.init(
             title: title,
@@ -81,8 +66,6 @@ extension StudioPageHeader where Trailing == EmptyView {
             badgeGradient: badgeGradient,
             pillText: pillText,
             pillTint: pillTint,
-            showBackButton: showBackButton,
-            onBack: onBack,
             trailing: { EmptyView() }
         )
     }

@@ -3,6 +3,19 @@
 All notable changes to **FolderMint** are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2027-01-01
+
+### Added
+- **Bulk AI Sort (first-level subfolders only)** — select or drop a parent folder to immediately list all applicable direct child folders (never recursing into nested folders, hidden items, packages, or symlinks), classify them by type with on-device **Apple Intelligence** (`FoundationModels`, macOS 26+) or folder-name-first **Smart Rules** fallback (macOS 14+), and preview/apply safely.
+- **Folder Types icon pack (50 new bundled lossless 1024×1024 WebP icons)** — brings the catalog to **29 packs / 370 icons**, available offline in both **Slim** and **Full Offline** editions across Browse, Icon Packs, Favourites, Preview & Apply, and Bulk AI Sort.
+- **Semantic `#tag` search & Related Icon Picker** — added semantic tags to all 370 catalog icons, clickable `#tag` chips, **Related Library Icons** ranking, and a one-click **`↻` shuffle related icon** button on review cards and list rows (automatically skipping icons already used by sibling folders in the same category).
+- **Large visual Step 2 Review grid** — responsive `104×104` icon preview cards with hover **Change Icon | `↻`** controls, category group headers mirroring active icons, and a large-icon List view toggle.
+- **Persistent background tasks & real progress indicators** — Bulk AI Sort scans, AI classification, pack downloads, and apply runs continue uninterrupted when switching pages via `BulkSortSession`, with live sidebar progress spinners/bars and unread **Ready** / **Done** badges.
+- **Honest byte & count progress** — replaced scaled percentages with real byte-level download progress (`received / total`) in `PackDownloadManager` and real folder counts (`completed / total`) during analysis and apply.
+
+### Fixed
+- Dual-edition release script (`scripts/build_release.sh`) now preserves newly added bundled packs (`FolderTypes/`) and full `catalog.json` tags inside the **Full Offline Edition** DMG.
+
 ## [1.0.0] - 2026-12-23
 
 ### Added

@@ -43,6 +43,7 @@ struct StoragePaths: Sendable {
     let importsURL: URL
     let thumbnailsURL: URL
     let downloadedPacksURL: URL
+    let bulkCategoryIconsURL: URL
 
     init(rootURL: URL) {
         self.rootURL = rootURL
@@ -50,6 +51,7 @@ struct StoragePaths: Sendable {
         self.importsURL = rootURL.appendingPathComponent("Imports", isDirectory: true)
         self.thumbnailsURL = rootURL.appendingPathComponent("Thumbnails", isDirectory: true)
         self.downloadedPacksURL = rootURL.appendingPathComponent("DownloadedPacks", isDirectory: true)
+        self.bulkCategoryIconsURL = rootURL.appendingPathComponent("BulkCategoryIcons", isDirectory: true)
     }
 
     static func defaultApplicationSupport() -> StoragePaths {
@@ -61,7 +63,7 @@ struct StoragePaths: Sendable {
 
     func ensureDirectoriesExist() throws {
         let fm = FileManager.default
-        for dir in [rootURL, backupsURL, importsURL, thumbnailsURL, downloadedPacksURL] {
+        for dir in [rootURL, backupsURL, importsURL, thumbnailsURL, downloadedPacksURL, bulkCategoryIconsURL] {
             if !fm.fileExists(atPath: dir.path) {
                 try fm.createDirectory(at: dir, withIntermediateDirectories: true)
             }

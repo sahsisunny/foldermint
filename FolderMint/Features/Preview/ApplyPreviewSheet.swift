@@ -71,9 +71,7 @@ struct ApplyPreviewSheet: View {
                     title: results == nil ? "Preview & Apply" : "Results",
                     subtitle: "\(selectedIcon.name) · \(selectedIcon.category) — preview changes before touching any folder.",
                     badgeIcon: results == nil ? "folder.badge.plus" : "checkmark.seal.fill",
-                    badgeGradient: results == nil ? [.blue, .indigo] : [.green, .teal],
-                    showBackButton: results == nil,
-                    onBack: { closeView() }
+                    badgeGradient: results == nil ? [.blue, .indigo] : [.green, .teal]
                 ) {
                     Button {
                         appState.toggleFavorite(selectedIcon)

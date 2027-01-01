@@ -209,9 +209,7 @@ struct CustomIconCreatorSheet: View {
                 badgeIcon: spec.kind == .image ? "photo.badge.plus" : "wand.and.stars",
                 badgeGradient: spec.kind == .image ? [.pink, .purple] : [.indigo, .blue],
                 pillText: subtypeOverride == "AI" ? "AI Artwork" : nil,
-                pillTint: .purple,
-                showBackButton: true,
-                onBack: { closeView() }
+                pillTint: .purple
             ) {
                 if spec.kind == .image {
                     Button(sourceCGImage == nil ? "Choose Image…" : "Replace Image…") {

@@ -44,7 +44,7 @@ struct BrowseView: View {
         }
         .studioSoftScrollEdgeEffect(for: [.top, .bottom])
         .navigationTitle("Browse")
-        .searchable(text: $state.searchText, placement: .toolbar, prompt: "Search icons or styles")
+        .searchable(text: $state.searchText, placement: .toolbar, prompt: "Search icons, styles, or #tags")
     }
 
     private var headerSection: some View {

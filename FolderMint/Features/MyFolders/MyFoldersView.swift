@@ -168,7 +168,7 @@ struct MyFoldersView: View {
                     }
                 }
 
-                Text(item.folderPath)
+                Text(abbreviatePath(item.folderPath))
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
@@ -183,59 +183,94 @@ struct MyFoldersView: View {
 
             Spacer(minLength: 12)
 
-            HStack(spacing: 8) {
-                StudioGlassContainer(spacing: 6) {
-                    HStack(spacing: 6) {
-                        if item.status == .missing {
-                            Button("Locate…") {
-                                appState.relocateItem(item)
-                            }
-                            .studioGlassButton()
-                        } else {
+            StudioGlassContainer(spacing: 8) {
+                HStack(spacing: 8) {
+                    if item.status == .missing {
+                        Button {
+                            appState.relocateItem(item)
+                        } label: {
+                            Label("Locate…", systemImage: "folder.badge.questionmark")
+                                .font(.caption.weight(.medium))
+                        }
+                        .studioGlassProminentButton()
+                        .controlSize(.regular)
+                    } else {
+                        Button {
+                            appState.revealFolder(item)
+                        } label: {
+                            Label("Finder", systemImage: "arrow.up.forward.app")
+                                .font(.caption.weight(.medium))
+                        }
+                        .studioGlassButton()
+                        .controlSize(.regular)
+                        .help("Reveal in Finder")
+
+                        Button {
+                            appState.presentChangeIcon(for: item)
+                        } label: {
+                            Label("Change", systemImage: "paintbrush")
+                                .font(.caption.weight(.medium))
+                        }
+                        .studioGlassButton()
+                        .controlSize(.regular)
+                        .help("Choose a different icon")
+
+                        Button {
+                            itemPendingRestore = item
+                        } label: {
+                            Label(
+                                item.status == .failedRestore ? "Retry Restore" : "Restore",
+                                systemImage: "arrow.uturn.backward"
+                            )
+                            .font(.caption.weight(.medium))
+                        }
+                        .studioGlassButton()
+                        .controlSize(.regular)
+                        .tint(item.status == .failedRestore ? .red : nil)
+                        .help(item.hadPreviousCustomIcon ? "Restore backed-up custom icon" : "Restore default macOS folder icon")
+                    }
+
+                    Menu {
+                        if item.status != .missing {
                             Button {
                                 appState.revealFolder(item)
                             } label: {
-                                Image(systemName: "magnifyingglass")
+                                Label("Reveal in Finder", systemImage: "arrow.up.forward.app")
                             }
-                            .studioGlassCircleButton()
-                            .help("Reveal in Finder")
-
-                            Button("Change") {
-                                appState.presentChangeIcon(for: item)
+                            Button {
+                                appState.relocateItem(item)
+                            } label: {
+                                Label("Locate Moved Folder…", systemImage: "folder.badge.questionmark")
                             }
-                            .studioGlassButton()
-
-                            Button(item.status == .failedRestore ? "Retry Restore" : "Restore") {
-                                itemPendingRestore = item
-                            }
-                            .studioGlassButton()
-                            .tint(item.status == .failedRestore ? .red : nil)
+                            Divider()
                         }
+                        Button(role: .destructive) {
+                            itemPendingRemove = item
+                        } label: {
+                            Label("Remove Record", systemImage: "trash")
+                        }
+                    } label: {
+                        Image(systemName: "ellipsis")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(.secondary)
+                            .frame(width: 28, height: 28)
+                            .contentShape(Circle())
                     }
+                    .menuStyle(.borderlessButton)
+                    .menuIndicator(.hidden)
+                    .frame(width: 28, height: 28)
+                    .studioGlassSurface(in: Circle(), interactive: true)
+                    .help("More actions")
                 }
-
-                Menu {
-                    if item.status != .missing {
-                        Button("Reveal in Finder") {
-                            appState.revealFolder(item)
-                        }
-                        Button("Locate Moved Folder…") {
-                            appState.relocateItem(item)
-                        }
-                    }
-                    Button("Remove Record", role: .destructive) {
-                        itemPendingRemove = item
-                    }
-                } label: {
-                    Image(systemName: "ellipsis.circle")
-                }
-                .menuStyle(.borderlessButton)
-                .frame(width: 24)
             }
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 12)
         .studioCard(cornerRadius: 14)
+    }
+
+    private func abbreviatePath(_ path: String) -> String {
+        path.replacingOccurrences(of: FileManager.default.homeDirectoryForCurrentUser.path, with: "~")
     }
 
     private func statusBadge(for status: FolderItemStatus) -> some View {

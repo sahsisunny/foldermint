@@ -12,7 +12,8 @@ A free, open-source, native macOS app (`Swift 6`, `SwiftUI`, `AppKit`, `SwiftDat
 
 ## Features
 
-- **28 curated packs · 320 lossless icons** — stored as transparent `1024×1024` lossless WebP assets (bit-for-bit identical to the original masters, ~46% smaller app bundle) with light & dark readability checked.
+- **29 curated packs · 370 lossless icons** — includes **Minimal** and **Folder Types** (50 everyday folder-type icons) bundled offline in both editions, stored as transparent `1024×1024` lossless WebP assets with semantic `#tag` search and light/dark readability checked.
+- **Bulk AI Sort (first-level only)** — pick or drop a parent folder to preview applicable direct subfolders, categorize them on-device with Apple Intelligence (`FoundationModels`, macOS 26+) or folder-name-first Smart Rules (macOS 14+), review in a spacious card grid with one-click related-icon shuffling, and apply in the background with real progress indicators.
 - **Custom Icon Studio** — design **Symbol**, **Emoji**, **Monogram**, **Color / Texture** (Smooth, Leather, Denim, Carbon), and **Image** (PNG, JPEG, HEIC) folder icons with live drag-to-pan framing and 32px/64px Finder previews.
 - **On-device AI generation (macOS 26+)** — generate prompt-based folder icons locally using Apple Image Playground without leaving your Mac.
 - **Bulk apply & smart tracking** — drop one or many folders, preview with pinch/button zoom, apply in the background with per-folder results, and track moved or renamed folders with macOS security bookmarks.

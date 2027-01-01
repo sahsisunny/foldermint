@@ -62,6 +62,10 @@ struct ContentView: View {
                     appState.openChooseFoldersPage()
                 }
 
+                sidebarActionRow(id: "bulkCategorize", title: "Bulk AI Sort", symbol: "sparkles.rectangle.stack", tint: .teal) {
+                    appState.presentBulkCategorize()
+                }
+
                 sidebarActionRow(id: "aiGenerate", title: "AI Generate", symbol: "apple.intelligence", tint: .purple) {
                     appState.presentAIGenerator()
                 }
@@ -95,42 +99,62 @@ struct ContentView: View {
     private func sidebarLibraryRow(_ section: SidebarSection) -> some View {
         let isActive = appState.activeInlineRoute == nil && appState.selectedSection == section
         let count = sidebarBadgeCount(for: section)
+        let isPackDownloading = section == .iconPacks && appState.isAnyPackDownloading
+        let dlProgress = isPackDownloading ? appState.activePackDownloadProgress : nil
+        let dlLabel = isPackDownloading ? appState.activePackDownloadLabel : nil
+
         return Button {
             appState.selectedSection = section
             appState.closeInlineRoute()
         } label: {
-            HStack(spacing: 8) {
-                Image(systemName: section.symbolName)
-                    .font(.system(size: 14, weight: isActive ? .semibold : .regular))
-                    .foregroundStyle(Color.accentColor)
-                    .frame(width: 20)
-                Text(section.title)
-                    .font(.callout.weight(isActive ? .semibold : .regular))
-                    .foregroundStyle(.primary)
-                    .lineLimit(1)
-                Spacer(minLength: 4)
-                if count > 0 {
-                    Text("\(count)")
-                        .font(.caption2.monospacedDigit())
-                        .foregroundStyle(isActive ? Color.accentColor : .secondary)
-                        .padding(.horizontal, 6)
-                        .padding(.vertical, 1)
-                        .background(
-                            Capsule(style: .continuous)
-                                .fill(isActive ? Color.accentColor.opacity(0.18) : Color.primary.opacity(0.08))
+            VStack(spacing: 4) {
+                HStack(spacing: 8) {
+                    Image(systemName: section.symbolName)
+                        .font(.system(size: 14, weight: isActive ? .semibold : .regular))
+                        .foregroundStyle(Color.accentColor)
+                        .frame(width: 20)
+                    Text(section.title)
+                        .font(.callout.weight(isActive ? .semibold : .regular))
+                        .foregroundStyle(.primary)
+                        .lineLimit(1)
+                    Spacer(minLength: 4)
+                    if isPackDownloading {
+                        SidebarTaskProgressPill(
+                            text: dlLabel ?? "DL",
+                            tint: .teal
                         )
+                    } else if count > 0 {
+                        Text("\(count)")
+                            .font(.caption2.monospacedDigit())
+                            .foregroundStyle(isActive ? Color.accentColor : .secondary)
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 1)
+                            .background(
+                                Capsule(style: .continuous)
+                                    .fill(isActive ? Color.accentColor.opacity(0.18) : Color.primary.opacity(0.08))
+                            )
+                    }
+                }
+                if isPackDownloading, let dlProgress {
+                    ProgressView(value: min(1.0, max(0.0, dlProgress)))
+                        .progressViewStyle(.linear)
+                        .tint(.teal)
+                        .scaleEffect(x: 1, y: 0.65, anchor: .center)
+                        .padding(.leading, 28)
+                        .padding(.trailing, 2)
                 }
             }
             .padding(.horizontal, 8)
             .padding(.vertical, 5)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(
-                Capsule(style: .continuous)
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
                     .fill(isActive ? Color.accentColor.opacity(0.14) : Color.clear)
             )
-            .contentShape(Capsule(style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
         .buttonStyle(.plain)
+        .help(isPackDownloading ? (appState.activePackDownloadHelpText ?? "Downloading icon packs…") : section.title)
     }
 
     private func sidebarBadgeCount(for section: SidebarSection) -> Int {
@@ -181,28 +205,71 @@ struct ContentView: View {
 
     private func sidebarActionRow(id: String, title: String, symbol: String, tint: Color, action: @escaping () -> Void) -> some View {
         let isActive = appState.activeInlineRoute?.sidebarActionID == id
+        let isBulkRow = id == "bulkCategorize"
+        let bulkBusy = isBulkRow && appState.bulkSort.isBusy
+        let bulkBadge = isBulkRow ? appState.bulkSort.sidebarBadgeText : nil
+        let bulkProgress = isBulkRow ? appState.bulkSort.sidebarProgressValue : nil
+        let bulkHelp = isBulkRow ? appState.bulkSort.sidebarHelpText : nil
+        let badgeTint: Color = {
+            if isBulkRow {
+                if appState.bulkSort.isAnalyzing { return .purple }
+                if appState.bulkSort.isDownloadingPacks { return .teal }
+                if appState.bulkSort.isApplying { return .blue }
+                if appState.bulkSort.hasUnreadResults { return .green }
+                if appState.bulkSort.hasReadyReview { return .teal }
+            }
+            return tint
+        }()
+
         return Button(action: action) {
-            HStack(spacing: 8) {
-                Image(systemName: symbol)
-                    .font(.system(size: 14, weight: isActive ? .semibold : .regular))
-                    .foregroundStyle(tint)
-                    .frame(width: 20)
-                Text(title)
-                    .font(.callout.weight(isActive ? .semibold : .regular))
-                    .foregroundStyle(.primary)
-                    .lineLimit(1)
-                Spacer(minLength: 4)
+            VStack(spacing: 4) {
+                HStack(spacing: 8) {
+                    Image(systemName: symbol)
+                        .font(.system(size: 14, weight: isActive ? .semibold : .regular))
+                        .foregroundStyle(tint)
+                        .frame(width: 20)
+                    Text(title)
+                        .font(.callout.weight(isActive ? .semibold : .regular))
+                        .foregroundStyle(.primary)
+                        .lineLimit(1)
+                    Spacer(minLength: 4)
+                    if bulkBusy, let bulkBadge {
+                        SidebarTaskProgressPill(
+                            text: bulkBadge,
+                            tint: badgeTint
+                        )
+                    } else if let bulkBadge {
+                        Text(bulkBadge)
+                            .font(.system(size: 10, weight: .semibold))
+                            .foregroundStyle(badgeTint)
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 2)
+                            .background(
+                                Capsule(style: .continuous)
+                                    .fill(badgeTint.opacity(0.16))
+                            )
+                    }
+                }
+                if bulkBusy, let bulkProgress {
+                    ProgressView(value: bulkProgress)
+                        .progressViewStyle(.linear)
+                        .tint(badgeTint)
+                        .scaleEffect(x: 1, y: 0.65, anchor: .center)
+                        .padding(.leading, 28)
+                        .padding(.trailing, 2)
+                }
             }
             .padding(.horizontal, 8)
             .padding(.vertical, 5)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(
-                Capsule(style: .continuous)
+                RoundedRectangle(cornerRadius: 12, style: .continuous)
                     .fill(isActive ? tint.opacity(0.16) : Color.clear)
             )
-            .contentShape(Capsule(style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
         }
         .buttonStyle(.plain)
+        .help(bulkHelp ?? title)
     }
 
     @ViewBuilder
@@ -230,6 +297,12 @@ struct ContentView: View {
                 .id(route.id)
             case .aiGenerator:
                 AppleIntelligenceGeneratorSheet(
+                    isEmbedded: true,
+                    onClose: { appState.closeInlineRoute() }
+                )
+                .id(route.id)
+            case .bulkCategorize:
+                BulkCategorizeView(
                     isEmbedded: true,
                     onClose: { appState.closeInlineRoute() }
                 )
@@ -291,5 +364,29 @@ struct ContentView: View {
             )
         }
         .allowsHitTesting(false)
+    }
+}
+
+private struct SidebarTaskProgressPill: View {
+    let text: String
+    let tint: Color
+
+    var body: some View {
+        HStack(spacing: 4) {
+            ProgressView()
+                .controlSize(.mini)
+                .tint(tint)
+                .scaleEffect(0.72)
+                .frame(width: 11, height: 11)
+            Text(text)
+                .font(.system(size: 10, weight: .semibold).monospacedDigit())
+                .foregroundStyle(tint)
+        }
+        .padding(.horizontal, 6)
+        .padding(.vertical, 2)
+        .background(
+            Capsule(style: .continuous)
+                .fill(tint.opacity(0.14))
+        )
     }
 }

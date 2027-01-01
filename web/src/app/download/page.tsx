@@ -1,31 +1,44 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CopyButton } from "@/components/CopyButton";
+import { getCatalog } from "@/lib/catalog";
+import { getLatestRelease } from "@/lib/releases";
 import { SITE_CONFIG } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: `Download v${SITE_CONFIG.version} for macOS`,
-  description: `Download FolderMint v${SITE_CONFIG.version} free universal DMG for Apple Silicon and Intel Macs running macOS 14.0+ with SHA-256 checksum and install guide.`,
-  alternates: { canonical: "/download" },
-  openGraph: {
-    title: `Download FolderMint v${SITE_CONFIG.version} — Free macOS DMG`,
-    description:
-      "Universal binary for Apple Silicon & Intel Macs running macOS 14.0 (Sonoma) or later. Free & MIT open source.",
-    url: `${SITE_CONFIG.siteUrl}/download`,
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const release = await getLatestRelease();
+  return {
+    title: `Download v${release.version} for macOS`,
+    description: `Download FolderMint v${release.version} free universal DMG for Apple Silicon and Intel Macs running macOS 14.0+ with SHA-256 checksum and install guide.`,
+    alternates: { canonical: "/download" },
+    openGraph: {
+      title: `Download FolderMint v${release.version} — Free macOS DMG`,
+      description:
+        "Universal binary for Apple Silicon & Intel Macs running macOS 14.0 (Sonoma) or later. Free & MIT open source.",
+      url: `${SITE_CONFIG.siteUrl}/download`,
+    },
+  };
+}
 
 function safeJsonLd(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
-export default function DownloadPage() {
+export default async function DownloadPage() {
+  const [release, catalog] = await Promise.all([
+    getLatestRelease(),
+    Promise.resolve(getCatalog()),
+  ]);
+
+  const slim = release.editions.slim;
+  const full = release.editions.full;
+
   const gatekeeperCmd = `xattr -dr com.apple.quarantine /Applications/FolderMint.app`;
   const buildCmd = `brew install xcodegen\nxcodegen generate\nxcodebuild test -project FolderMint.xcodeproj -scheme FolderMint -destination 'platform=macOS'\n./scripts/build_release.sh --edition both`;
-  const slimShaCmd = `shasum -a 256 ${SITE_CONFIG.editions.slim.fileName}`;
-  const fullShaCmd = `shasum -a 256 ${SITE_CONFIG.editions.full.fileName}`;
+  const slimShaCmd = `shasum -a 256 ${slim.fileName}`;
+  const fullShaCmd = `shasum -a 256 ${full.fileName}`;
 
   const jsonLd = [
     {
@@ -45,11 +58,11 @@ export default function DownloadPage() {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       name: SITE_CONFIG.name,
-      softwareVersion: SITE_CONFIG.version,
+      softwareVersion: release.version,
       operatingSystem: "macOS 14.0+",
       applicationCategory: "UtilitiesApplication",
-      fileSize: SITE_CONFIG.dmgSize,
-      downloadUrl: SITE_CONFIG.downloadUrl,
+      fileSize: slim.dmgSize,
+      downloadUrl: slim.downloadUrl,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     },
   ];
@@ -82,7 +95,7 @@ export default function DownloadPage() {
             className="page-hero-icon"
           />
         </div>
-        <p className="eyebrow">Release v{SITE_CONFIG.version} · {SITE_CONFIG.releaseDate}</p>
+        <p className="eyebrow">Release v{release.version} · {release.releaseDate}</p>
         <h1>Download {SITE_CONFIG.name}</h1>
         <p>
           Universal binary for Apple Silicon (<code>arm64</code>) &amp; Intel (
@@ -93,12 +106,12 @@ export default function DownloadPage() {
             Release Notes
           </Link>
           <a
-            href={SITE_CONFIG.githubUrl}
+            href={release.htmlUrl}
             className="btn btn-secondary btn-sm"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Source on GitHub
+            View on GitHub Releases
           </a>
         </div>
       </header>
@@ -107,20 +120,20 @@ export default function DownloadPage() {
         <div className="edition-grid">
           <article className="edition-card edition-card-featured">
             <header>
-              <h2>{SITE_CONFIG.editions.slim.label}</h2>
-              <span className="pill pill-solid">{SITE_CONFIG.editions.slim.badge}</span>
+              <h2>{slim.label}</h2>
+              <span className="pill pill-solid">{slim.badge}</span>
             </header>
             <span className="edition-size">
-              {SITE_CONFIG.editions.slim.fileName} · {SITE_CONFIG.editions.slim.dmgSize}
+              {slim.fileName} · {slim.dmgSize}
             </span>
             <ul className="edition-list">
-              <li>Smallest download — Minimal pack bundled + all 28 previews</li>
-              <li>Download extra packs on demand (SHA-256 verified)</li>
-              <li>Includes Custom Icon Studio, AI (macOS 26+) &amp; backups</li>
+              <li>Smallest download — Minimal &amp; Folder Types bundled (60 icons)</li>
+              <li>All {catalog.totalPacks} previews + on-demand packs (SHA-256 verified)</li>
+              <li>Includes Bulk AI Sort, Custom Icon Studio, AI (macOS 26+) &amp; backups</li>
             </ul>
             <footer>
-              <a href={SITE_CONFIG.editions.slim.downloadUrl} className="btn btn-primary">
-                Download Slim DMG ({SITE_CONFIG.editions.slim.dmgSize})
+              <a href={slim.downloadUrl} className="btn btn-primary">
+                Download Slim DMG ({slim.dmgSize})
               </a>
               <div className="code-panel">
                 <figure>
@@ -129,7 +142,7 @@ export default function DownloadPage() {
                     <CopyButton text={slimShaCmd} />
                   </figcaption>
                   <pre role="region" aria-labelledby="dl-sha-slim" tabIndex={0}>
-                    <code>{`${slimShaCmd}\n# ${SITE_CONFIG.editions.slim.sha256}`}</code>
+                    <code>{slim.sha256 ? `${slimShaCmd}\n# ${slim.sha256}` : slimShaCmd}</code>
                   </pre>
                 </figure>
               </div>
@@ -138,20 +151,20 @@ export default function DownloadPage() {
 
           <article className="edition-card">
             <header>
-              <h2>{SITE_CONFIG.editions.full.label}</h2>
-              <span className="pill">{SITE_CONFIG.editions.full.badge}</span>
+              <h2>{full.label}</h2>
+              <span className="pill">{full.badge}</span>
             </header>
             <span className="edition-size">
-              {SITE_CONFIG.editions.full.fileName} · {SITE_CONFIG.editions.full.dmgSize}
+              {full.fileName} · {full.dmgSize}
             </span>
             <ul className="edition-list">
-              <li>All 28 packs (320 lossless 1024×1024 icons) bundled</li>
+              <li>All {catalog.totalPacks} packs ({catalog.totalIcons} lossless 1024×1024 icons) bundled</li>
               <li>100% offline — zero extra downloads needed</li>
               <li>Ideal for archival, lab Macs, or metered networks</li>
             </ul>
             <footer>
-              <a href={SITE_CONFIG.editions.full.downloadUrl} className="btn btn-secondary">
-                Download Full Offline DMG ({SITE_CONFIG.editions.full.dmgSize})
+              <a href={full.downloadUrl} className="btn btn-secondary">
+                Download Full Offline DMG ({full.dmgSize})
               </a>
               <div className="code-panel">
                 <figure>
@@ -160,7 +173,7 @@ export default function DownloadPage() {
                     <CopyButton text={fullShaCmd} />
                   </figcaption>
                   <pre role="region" aria-labelledby="dl-sha-full" tabIndex={0}>
-                    <code>{`${fullShaCmd}\n# ${SITE_CONFIG.editions.full.sha256}`}</code>
+                    <code>{full.sha256 ? `${fullShaCmd}\n# ${full.sha256}` : fullShaCmd}</code>
                   </pre>
                 </figure>
               </div>
@@ -210,8 +223,12 @@ export default function DownloadPage() {
             <span className="stat-label">macOS 26+ on-device</span>
           </div>
           <div className="stat-card">
-            <span className="stat-value">~{SITE_CONFIG.editions.slim.appSize}</span>
-            <span className="stat-label">Slim · ~{SITE_CONFIG.editions.full.appSize} Full</span>
+            <span className="stat-value">{slim.dmgSize}</span>
+            <span className="stat-label">
+              {slim.appSize && full.appSize
+                ? `Slim DMG · ${full.dmgSize} Full DMG`
+                : `Slim · ${full.dmgSize} Full`}
+            </span>
           </div>
         </div>
       </section>

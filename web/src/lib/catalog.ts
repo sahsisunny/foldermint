@@ -40,6 +40,7 @@ export function getPackBySlug(slug: string): WebPack | undefined {
 
 export function getFeaturedPacks(): WebPack[] {
   const preferred = [
+    "folder-types",
     "minimal",
     "gradient",
     "leather",

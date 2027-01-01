@@ -7,8 +7,8 @@ set -euo pipefail
 #   ./scripts/build_release.sh [--arch universal|arm64|x86_64] [--edition slim|full|both]
 #
 # Editions:
-#   slim  -> dist/FolderMint-<version>.dmg       (Minimal pack bundled; 27 packs downloadable on demand)
-#   full  -> dist/FolderMint-<version>-Full.dmg  (All 28 packs / 320 icons bundled offline)
+#   slim  -> dist/FolderMint-<version>.dmg       (Minimal + Folder Types bundled; 27 packs downloadable on demand)
+#   full  -> dist/FolderMint-<version>-Full.dmg  (All 29 packs / 370 icons bundled offline)
 #   both  -> builds both DMGs in a single Xcode compile (default)
 #
 # Optional environment variables for Apple Developer ID signing & notarization:
@@ -192,7 +192,7 @@ FULL_BYTES=""
 FULL_APP_SIZE=""
 if [[ "$EDITION" == "full" || "$EDITION" == "both" ]]; then
     echo ""
-    echo "==> [Full] Preparing offline bundle with all 28 icon packs from git ref '${FULL_PACKS_REF}'"
+    echo "==> [Full] Preparing offline bundle combining '${FULL_PACKS_REF}' remote packs with current working tree packs & catalog"
     FULL_APP="$BUILD_ROOT/Full/${APP_NAME}.app"
     FULL_ARCHIVE_DIR="$BUILD_ROOT/FullPacks"
     mkdir -p "$(dirname "$FULL_APP")" "$FULL_ARCHIVE_DIR"
@@ -205,18 +205,30 @@ if [[ "$EDITION" == "full" || "$EDITION" == "both" ]]; then
     rm -rf "$APP_ICONPACKS_DST"
     cp -R "$FULL_ICONPACKS_SRC" "$APP_ICONPACKS_DST"
 
-    # Keep any updated cover images from the current working tree.
-    if [[ -d "$ROOT_DIR/FolderMint/Resources/IconPacks/Covers" ]]; then
-        cp -f "$ROOT_DIR/FolderMint/Resources/IconPacks/Covers/"*.webp "$APP_ICONPACKS_DST/Covers/"
-    fi
+    # Overlay all bundled pack directories & updated covers from the current working tree (e.g. FolderTypes, Minimal, Covers).
+    for entry in "$ROOT_DIR/FolderMint/Resources/IconPacks/"*; do
+        name="$(basename "$entry")"
+        if [[ -d "$entry" && "$name" != "Previews" ]]; then
+            mkdir -p "$APP_ICONPACKS_DST/$name"
+            cp -Rf "$entry/"* "$APP_ICONPACKS_DST/$name/"
+        fi
+    done
 
-    # Write catalog.json from the full packs ref marking all packs as bundled for 100% offline use and verify every icon exists.
-    python3 - "$APP_ICONPACKS_DST/catalog.json" "$APP_ICONPACKS_DST/catalog.json" "$FULL_APP/Contents/Resources" <<'PY'
+    # Keep packs-v1 catalog as path reference for remote pack folders, then overlay working tree catalog (includes FolderTypes & tags).
+    PACKS_V1_CATALOG="$FULL_ARCHIVE_DIR/packs-v1-catalog.json"
+    cp -f "$FULL_ICONPACKS_SRC/catalog.json" "$PACKS_V1_CATALOG"
+    cp -f "$ROOT_DIR/FolderMint/Resources/IconPacks/catalog.json" "$APP_ICONPACKS_DST/catalog.json"
+
+    python3 - "$PACKS_V1_CATALOG" "$APP_ICONPACKS_DST/catalog.json" "$FULL_APP/Contents/Resources" <<'PY'
 import json, os, sys
 
-src_catalog, dst_catalog, res_root = sys.argv[1:]
-with open(src_catalog, "r", encoding="utf-8") as f:
+v1_catalog, dst_catalog, res_root = sys.argv[1:]
+with open(v1_catalog, "r", encoding="utf-8") as f:
+    v1_manifest = json.load(f)
+with open(dst_catalog, "r", encoding="utf-8") as f:
     manifest = json.load(f)
+
+v1_paths = {ic["id"]: ic["imagePath"] for ic in v1_manifest["icons"]}
 
 for pack in manifest["packs"]:
     pack["isBundled"] = True
@@ -225,16 +237,21 @@ for pack in manifest["packs"]:
 
 missing = []
 for icon in manifest["icons"]:
-    icon["previewImagePath"] = icon["imagePath"]
-    full_path = os.path.join(res_root, icon["imagePath"])
+    candidate = icon["imagePath"]
+    full_path = os.path.join(res_root, candidate)
+    if not os.path.isfile(full_path) and icon["id"] in v1_paths:
+        candidate = v1_paths[icon["id"]]
+        full_path = os.path.join(res_root, candidate)
+    icon["imagePath"] = candidate
+    icon["previewImagePath"] = candidate
     if not os.path.isfile(full_path):
-        missing.append(icon["imagePath"])
+        missing.append(f"{icon['id']}: {candidate}")
 
 if missing:
     raise SystemExit(f"Missing {len(missing)} full pack asset(s), e.g.: {missing[:5]}")
 
 with open(dst_catalog, "w", encoding="utf-8") as f:
-    json.dump(manifest, f, indent=2)
+    json.dump(manifest, f, indent=2, ensure_ascii=False)
     f.write("\n")
 
 print(f"    Verified {len(manifest['packs'])} bundled packs and {len(manifest['icons'])} offline icons.")

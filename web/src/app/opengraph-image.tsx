@@ -1,9 +1,10 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
+import { getLatestRelease } from "@/lib/releases";
 import { SITE_CONFIG } from "@/lib/site";
 
-export const alt = "FolderMint — Make every folder yours. 320 lossless macOS folder icons, free and open source.";
+export const alt = `FolderMint — Make every folder yours. ${SITE_CONFIG.totalIcons} lossless macOS folder icons, free and open source.`;
 export const size = {
   width: 1200,
   height: 630,
@@ -11,9 +12,10 @@ export const size = {
 export const contentType = "image/png";
 
 export default async function OpenGraphImage() {
-  const iconBuffer = await readFile(
-    path.join(process.cwd(), "public/images/foldermint-icon.png")
-  );
+  const [iconBuffer, release] = await Promise.all([
+    readFile(path.join(process.cwd(), "public/images/foldermint-icon.png")),
+    getLatestRelease(),
+  ]);
   const iconDataUrl = `data:image/png;base64,${iconBuffer.toString("base64")}`;
 
   return new ImageResponse(
@@ -49,7 +51,7 @@ export default async function OpenGraphImage() {
               marginBottom: 22,
             }}
           >
-            {`Free & Open Source · macOS 14+ · v${SITE_CONFIG.version}`}
+            {`Free & Open Source · macOS 14+ · v${release.version}`}
           </div>
           <div
             style={{
@@ -70,7 +72,7 @@ export default async function OpenGraphImage() {
               marginBottom: 34,
             }}
           >
-            {`${SITE_CONFIG.tagline} 320 lossless icons, Custom Icon Studio & on-device Apple Intelligence.`}
+            {`${SITE_CONFIG.tagline} ${SITE_CONFIG.totalIcons} lossless icons, Bulk AI Sort & Custom Icon Studio.`}
           </div>
           <div style={{ display: "flex", gap: 16 }}>
             <div
@@ -83,7 +85,7 @@ export default async function OpenGraphImage() {
                 color: "#ecfdf5",
               }}
             >
-              28 Icon Packs
+              {`${SITE_CONFIG.totalPacks} Icon Packs`}
             </div>
             <div
               style={{

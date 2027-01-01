@@ -7,16 +7,16 @@ import { SITE_CONFIG } from "@/lib/site";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "All 28 macOS Folder Icon Packs",
+  title: `All ${SITE_CONFIG.totalPacks} macOS Folder Icon Packs`,
   description:
-    "Browse all 28 free macOS folder icon packs included in FolderMint — 320 lossless 1024×1024 icons spanning Minimal, Gradient, Leather, Denim, Developer, Festivals, Space, Nature, and more.",
+    `Browse all ${SITE_CONFIG.totalPacks} free macOS folder icon packs included in FolderMint — ${SITE_CONFIG.totalIcons} lossless 1024×1024 icons spanning Folder Types, Minimal, Gradient, Leather, Denim, Developer, Festivals, Space, Nature, and more.`,
   alternates: {
     canonical: "/packs",
   },
   openGraph: {
-    title: "All 28 macOS Folder Icon Packs — FolderMint",
+    title: `All ${SITE_CONFIG.totalPacks} macOS Folder Icon Packs — FolderMint`,
     description:
-      "320 lossless, transparent 1024×1024 folder icons included free in FolderMint for macOS 14+.",
+      `${SITE_CONFIG.totalIcons} lossless, transparent 1024×1024 folder icons included free in FolderMint for macOS 14+.`,
     url: `${SITE_CONFIG.siteUrl}/packs`,
   },
 };

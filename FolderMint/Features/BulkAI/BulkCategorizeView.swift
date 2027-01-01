@@ -956,7 +956,7 @@ struct BulkCategorizeView: View {
 
                             Button {
                                 withAnimation(.spring(response: 0.26, dampingFraction: 0.78)) {
-                                    session.cycleRelatedIcon(for: item.id, appState: appState)
+                                    _ = session.cycleRelatedIcon(for: item.id, appState: appState)
                                 }
                             } label: {
                                 Image(systemName: "arrow.triangle.2.circlepath")
@@ -1052,7 +1052,7 @@ struct BulkCategorizeView: View {
 
             Button {
                 withAnimation(.spring(response: 0.26, dampingFraction: 0.78)) {
-                    session.cycleRelatedIcon(for: item.id, appState: appState)
+                    _ = session.cycleRelatedIcon(for: item.id, appState: appState)
                 }
             } label: {
                 Image(systemName: "arrow.triangle.2.circlepath")

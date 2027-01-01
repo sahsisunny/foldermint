@@ -970,7 +970,7 @@ struct BulkCategorizeView: View {
                             .buttonStyle(.plain)
                             .help("Quickly pick a different related icon")
                         }
-                        .background(Capsule(style: .continuous).fill(Color.black.opacity(0.74)))
+                        .background(Capsule(style: .continuous).fill(Color(white: 0.0, opacity: 0.74)))
                         .transition(.opacity.combined(with: .scale(scale: 0.92)))
                     }
                 }
@@ -1021,6 +1021,9 @@ struct BulkCategorizeView: View {
         let libIcon = libIconID.flatMap { appState.iconRecord(for: $0) }
         let needsPackDownload = libIcon.map { appState.needsDownload(for: $0) } ?? false
 
+        let isHighlighted = item.isSelected && item.snapshot.isValid
+        let rowFill: Color = isHighlighted ? Color.primary.opacity(0.032) : Color.clear
+        let rowStroke: Color = Color.primary.opacity(isHighlighted ? 0.08 : 0.035)
         return HStack(spacing: 14) {
             Toggle(
                 "",
@@ -1110,11 +1113,11 @@ struct BulkCategorizeView: View {
         .padding(.vertical, 10)
         .background(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .fill(item.isSelected && item.snapshot.isValid ? Color.primary.opacity(0.032) : Color.clear)
+                .fill(rowFill)
         )
         .overlay(
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .strokeBorder(Color.primary.opacity(item.isSelected && item.snapshot.isValid ? 0.08 : 0.035), lineWidth: 1)
+                .strokeBorder(rowStroke, lineWidth: 1)
         )
     }
 

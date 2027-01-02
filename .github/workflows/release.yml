@@ -58,7 +58,7 @@ jobs:
             CODE_SIGN_IDENTITY='-' \
             CODE_SIGNING_ALLOWED=YES
 
-      - name: Build ad-hoc signed DMG, checksum & update manifest
+      - name: Build ad-hoc signed DMG, update zip, checksums & manifest
         env:
           GITHUB_REPO: ${{ github.repository }}
         run: |
@@ -80,4 +80,6 @@ jobs:
           files: |
             dist/*.dmg
             dist/*.dmg.sha256
+            dist/*.zip
+            dist/*.zip.sha256
             dist/update-manifest.json

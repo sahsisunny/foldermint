@@ -13,6 +13,9 @@ export async function GET() {
       notes: release.notes,
       downloadURL: slim.downloadUrl,
       sha256: slim.sha256,
+      ...(slim.zipUrl ? { zipURL: slim.zipUrl } : {}),
+      ...(slim.zipSha256 ? { zipSHA256: slim.zipSha256 } : {}),
+      ...(slim.zipSizeBytes ? { zipSizeBytes: slim.zipSizeBytes } : {}),
       source: release.isLive ? "github-releases" : "fallback",
       editions: {
         slim: {
@@ -21,6 +24,10 @@ export async function GET() {
           sha256: slim.sha256,
           size: slim.dmgSize,
           ...(slim.sizeBytes ? { sizeBytes: slim.sizeBytes } : {}),
+          ...(slim.zipFileName ? { zipFileName: slim.zipFileName } : {}),
+          ...(slim.zipUrl ? { zipURL: slim.zipUrl } : {}),
+          ...(slim.zipSha256 ? { zipSHA256: slim.zipSha256 } : {}),
+          ...(slim.zipSizeBytes ? { zipSizeBytes: slim.zipSizeBytes } : {}),
         },
         full: {
           fileName: full.fileName,
@@ -28,6 +35,10 @@ export async function GET() {
           sha256: full.sha256,
           size: full.dmgSize,
           ...(full.sizeBytes ? { sizeBytes: full.sizeBytes } : {}),
+          ...(full.zipFileName ? { zipFileName: full.zipFileName } : {}),
+          ...(full.zipUrl ? { zipURL: full.zipUrl } : {}),
+          ...(full.zipSha256 ? { zipSHA256: full.zipSha256 } : {}),
+          ...(full.zipSizeBytes ? { zipSizeBytes: full.zipSizeBytes } : {}),
         },
       },
     },

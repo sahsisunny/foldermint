@@ -82,10 +82,16 @@ MANIFEST_PATH="$DIST_DIR/update-manifest.json"
 SLIM_DMG_NAME="${APP_NAME}-${VERSION}.dmg"
 SLIM_DMG_PATH="$DIST_DIR/$SLIM_DMG_NAME"
 SLIM_SHA_PATH="$SLIM_DMG_PATH.sha256"
+SLIM_ZIP_NAME="${APP_NAME}-${VERSION}.zip"
+SLIM_ZIP_PATH="$DIST_DIR/$SLIM_ZIP_NAME"
+SLIM_ZIP_SHA_PATH="$SLIM_ZIP_PATH.sha256"
 
 FULL_DMG_NAME="${APP_NAME}-${VERSION}-Full.dmg"
 FULL_DMG_PATH="$DIST_DIR/$FULL_DMG_NAME"
 FULL_SHA_PATH="$FULL_DMG_PATH.sha256"
+FULL_ZIP_NAME="${APP_NAME}-${VERSION}-Full.zip"
+FULL_ZIP_PATH="$DIST_DIR/$FULL_ZIP_NAME"
+FULL_ZIP_SHA_PATH="$FULL_ZIP_PATH.sha256"
 
 mkdir -p "$DIST_DIR"
 
@@ -160,16 +166,43 @@ sign_and_notarize_dmg() {
     fi
 }
 
+package_and_notarize_app_zip() {
+    local app_path="$1"
+    local zip_path="$2"
+    rm -f "$zip_path" "$zip_path.sha256"
+    ditto -c -k --sequesterRsrc --keepParent "$app_path" "$zip_path"
+    if [[ -n "${DEVELOPER_ID_IDENTITY:-}" && -n "${APPLE_ID:-}" && -n "${APPLE_TEAM_ID:-}" && -n "${APPLE_APP_SPECIFIC_PASSWORD:-}" ]]; then
+        echo "==> Submitting $(basename "$zip_path") for Apple notarization"
+        xcrun notarytool submit "$zip_path" \
+            --apple-id "$APPLE_ID" \
+            --team-id "$APPLE_TEAM_ID" \
+            --password "$APPLE_APP_SPECIFIC_PASSWORD" \
+            --wait
+        echo "==> Stapling notarization ticket to $(basename "$app_path") and re-archiving zip"
+        xcrun stapler staple "$app_path"
+        rm -f "$zip_path"
+        ditto -c -k --sequesterRsrc --keepParent "$app_path" "$zip_path"
+    fi
+}
+
 chmod +x "$ROOT_DIR/scripts/package_dmg.sh"
 
 SLIM_SHA=""
 SLIM_BYTES=""
+SLIM_ZIP_SHA=""
+SLIM_ZIP_BYTES=""
 SLIM_APP_SIZE=""
 if [[ "$EDITION" == "slim" || "$EDITION" == "both" ]]; then
     echo ""
     echo "==> [Slim] Verifying code signature and bundle integrity"
     sign_app "$BUILT_APP"
     SLIM_APP_SIZE="$(du -sh "$BUILT_APP" | awk '{print $1}')"
+
+    echo "==> [Slim] Creating in-app update zip at $SLIM_ZIP_PATH"
+    package_and_notarize_app_zip "$BUILT_APP" "$SLIM_ZIP_PATH"
+    SLIM_ZIP_SHA="$(shasum -a 256 "$SLIM_ZIP_PATH" | awk '{print $1}')"
+    SLIM_ZIP_BYTES="$(stat -f%z "$SLIM_ZIP_PATH")"
+    echo "${SLIM_ZIP_SHA}  ${SLIM_ZIP_NAME}" > "$SLIM_ZIP_SHA_PATH"
 
     echo "==> [Slim] Creating styled DMG at $SLIM_DMG_PATH"
     rm -f "$SLIM_DMG_PATH" "$SLIM_SHA_PATH"
@@ -184,11 +217,13 @@ if [[ "$EDITION" == "slim" || "$EDITION" == "both" ]]; then
     SLIM_SHA="$(shasum -a 256 "$SLIM_DMG_PATH" | awk '{print $1}')"
     SLIM_BYTES="$(stat -f%z "$SLIM_DMG_PATH")"
     echo "${SLIM_SHA}  ${SLIM_DMG_NAME}" > "$SLIM_SHA_PATH"
-    echo "==> [Slim] Done: $SLIM_DMG_NAME ($(du -sh "$SLIM_DMG_PATH" | awk '{print $1}'), app: $SLIM_APP_SIZE)"
+    echo "==> [Slim] Done: $SLIM_DMG_NAME ($(du -sh "$SLIM_DMG_PATH" | awk '{print $1}')), $SLIM_ZIP_NAME ($(du -sh "$SLIM_ZIP_PATH" | awk '{print $1}'), app: $SLIM_APP_SIZE)"
 fi
 
 FULL_SHA=""
 FULL_BYTES=""
+FULL_ZIP_SHA=""
+FULL_ZIP_BYTES=""
 FULL_APP_SIZE=""
 if [[ "$EDITION" == "full" || "$EDITION" == "both" ]]; then
     echo ""
@@ -261,6 +296,12 @@ PY
     sign_app "$FULL_APP"
     FULL_APP_SIZE="$(du -sh "$FULL_APP" | awk '{print $1}')"
 
+    echo "==> [Full] Creating in-app update zip at $FULL_ZIP_PATH"
+    package_and_notarize_app_zip "$FULL_APP" "$FULL_ZIP_PATH"
+    FULL_ZIP_SHA="$(shasum -a 256 "$FULL_ZIP_PATH" | awk '{print $1}')"
+    FULL_ZIP_BYTES="$(stat -f%z "$FULL_ZIP_PATH")"
+    echo "${FULL_ZIP_SHA}  ${FULL_ZIP_NAME}" > "$FULL_ZIP_SHA_PATH"
+
     echo "==> [Full] Creating styled DMG at $FULL_DMG_PATH"
     rm -f "$FULL_DMG_PATH" "$FULL_SHA_PATH"
     "$ROOT_DIR/scripts/package_dmg.sh" \
@@ -274,22 +315,38 @@ PY
     FULL_SHA="$(shasum -a 256 "$FULL_DMG_PATH" | awk '{print $1}')"
     FULL_BYTES="$(stat -f%z "$FULL_DMG_PATH")"
     echo "${FULL_SHA}  ${FULL_DMG_NAME}" > "$FULL_SHA_PATH"
-    echo "==> [Full] Done: $FULL_DMG_NAME ($(du -sh "$FULL_DMG_PATH" | awk '{print $1}'), app: $FULL_APP_SIZE)"
+    echo "==> [Full] Done: $FULL_DMG_NAME ($(du -sh "$FULL_DMG_PATH" | awk '{print $1}')), $FULL_ZIP_NAME ($(du -sh "$FULL_ZIP_PATH" | awk '{print $1}'), app: $FULL_APP_SIZE)"
 fi
 
 rm -f "$MANIFEST_PATH"
 NOTES="${RELEASE_NOTES:-FolderMint v${VERSION} — see CHANGELOG.md for details.}"
 PRIMARY_URL="https://github.com/${GITHUB_REPO}/releases/download/v${VERSION}/${SLIM_DMG_NAME}"
 PRIMARY_SHA="$SLIM_SHA"
+PRIMARY_ZIP_URL="https://github.com/${GITHUB_REPO}/releases/download/v${VERSION}/${SLIM_ZIP_NAME}"
+PRIMARY_ZIP_SHA="$SLIM_ZIP_SHA"
+PRIMARY_ZIP_BYTES="$SLIM_ZIP_BYTES"
 if [[ -z "$PRIMARY_SHA" ]]; then
     PRIMARY_URL="https://github.com/${GITHUB_REPO}/releases/download/v${VERSION}/${FULL_DMG_NAME}"
     PRIMARY_SHA="$FULL_SHA"
+    PRIMARY_ZIP_URL="https://github.com/${GITHUB_REPO}/releases/download/v${VERSION}/${FULL_ZIP_NAME}"
+    PRIMARY_ZIP_SHA="$FULL_ZIP_SHA"
+    PRIMARY_ZIP_BYTES="$FULL_ZIP_BYTES"
 fi
 
-python3 - "$VERSION" "$NOTES" "$GITHUB_REPO" "$PRIMARY_URL" "$PRIMARY_SHA" "$SLIM_DMG_NAME" "$SLIM_SHA" "$SLIM_BYTES" "$FULL_DMG_NAME" "$FULL_SHA" "$FULL_BYTES" "$MANIFEST_PATH" <<'PY'
+python3 - "$VERSION" "$NOTES" "$GITHUB_REPO" "$PRIMARY_URL" "$PRIMARY_SHA" "$PRIMARY_ZIP_URL" "$PRIMARY_ZIP_SHA" "$PRIMARY_ZIP_BYTES" "$SLIM_DMG_NAME" "$SLIM_SHA" "$SLIM_BYTES" "$SLIM_ZIP_NAME" "$SLIM_ZIP_SHA" "$SLIM_ZIP_BYTES" "$FULL_DMG_NAME" "$FULL_SHA" "$FULL_BYTES" "$FULL_ZIP_NAME" "$FULL_ZIP_SHA" "$FULL_ZIP_BYTES" "$MANIFEST_PATH" <<'PY'
 import json, sys
 
-version, notes, repo, primary_url, primary_sha, slim_name, slim_sha, slim_bytes, full_name, full_sha, full_bytes, out_path = sys.argv[1:]
+(
+    version, notes, repo,
+    primary_url, primary_sha,
+    primary_zip_url, primary_zip_sha, primary_zip_bytes,
+    slim_name, slim_sha, slim_bytes,
+    slim_zip_name, slim_zip_sha, slim_zip_bytes,
+    full_name, full_sha, full_bytes,
+    full_zip_name, full_zip_sha, full_zip_bytes,
+    out_path,
+) = sys.argv[1:]
+
 editions = {}
 if slim_sha:
     editions["slim"] = {
@@ -297,6 +354,10 @@ if slim_sha:
         "downloadURL": f"https://github.com/{repo}/releases/download/v{version}/{slim_name}",
         "sha256": slim_sha,
         "sizeBytes": int(slim_bytes),
+        "zipFileName": slim_zip_name,
+        "zipURL": f"https://github.com/{repo}/releases/download/v{version}/{slim_zip_name}",
+        "zipSHA256": slim_zip_sha,
+        "zipSizeBytes": int(slim_zip_bytes),
     }
 if full_sha:
     editions["full"] = {
@@ -304,6 +365,10 @@ if full_sha:
         "downloadURL": f"https://github.com/{repo}/releases/download/v{version}/{full_name}",
         "sha256": full_sha,
         "sizeBytes": int(full_bytes),
+        "zipFileName": full_zip_name,
+        "zipURL": f"https://github.com/{repo}/releases/download/v{version}/{full_zip_name}",
+        "zipSHA256": full_zip_sha,
+        "zipSizeBytes": int(full_zip_bytes),
     }
 
 manifest = {
@@ -311,6 +376,9 @@ manifest = {
     "notes": notes,
     "downloadURL": primary_url,
     "sha256": primary_sha,
+    "zipURL": primary_zip_url,
+    "zipSHA256": primary_zip_sha,
+    "zipSizeBytes": int(primary_zip_bytes),
     "editions": editions,
 }
 with open(out_path, "w", encoding="utf-8") as f:
@@ -320,6 +388,6 @@ PY
 
 echo ""
 echo "==> Release build complete"
-[[ -f "$SLIM_DMG_PATH" ]] && ls -lh "$SLIM_DMG_PATH" "$SLIM_SHA_PATH" && echo "    Slim SHA-256: $SLIM_SHA (app: $SLIM_APP_SIZE)"
-[[ -f "$FULL_DMG_PATH" ]] && ls -lh "$FULL_DMG_PATH" "$FULL_SHA_PATH" && echo "    Full SHA-256: $FULL_SHA (app: $FULL_APP_SIZE)"
+[[ -f "$SLIM_DMG_PATH" ]] && ls -lh "$SLIM_DMG_PATH" "$SLIM_SHA_PATH" "$SLIM_ZIP_PATH" "$SLIM_ZIP_SHA_PATH" && echo "    Slim DMG SHA-256: $SLIM_SHA | Zip SHA-256: $SLIM_ZIP_SHA (app: $SLIM_APP_SIZE)"
+[[ -f "$FULL_DMG_PATH" ]] && ls -lh "$FULL_DMG_PATH" "$FULL_SHA_PATH" "$FULL_ZIP_PATH" "$FULL_ZIP_SHA_PATH" && echo "    Full DMG SHA-256: $FULL_SHA | Zip SHA-256: $FULL_ZIP_SHA (app: $FULL_APP_SIZE)"
 ls -lh "$MANIFEST_PATH"

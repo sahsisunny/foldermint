@@ -3,6 +3,15 @@
 All notable changes to **FolderMint** are documented in this file.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2027-01-02
+
+### Added
+- **In-app `.zip` self-updating** — **About → Software Updates** now downloads the edition-matching `.zip` archive (`Slim` or `Full Offline`), verifies its SHA-256 checksum, extracts with `ditto`, validates bundle ID, version, and code signature (plus Team ID when Developer ID signed), swaps the `.app` with rollback protection, and relaunches automatically. DMG links remain available for first-time installs and fallback.
+- Release pipeline (`scripts/build_release.sh`, `.github/workflows/release.yml`) and website manifest endpoint (`/update-manifest.json`) now publish per-edition `.zip` archives, `.sha256` checksums, and `zipURL`/`zipSHA256`/`zipSizeBytes` metadata alongside DMGs.
+
+### Fixed
+- **Bulk AI Sort Step 3 `Done` button** now navigates directly to **My Folders** instead of closing back to whichever sidebar section was open beforehand (such as **About**), and removed the duplicate **Open My Folders** button.
+
 ## [1.1.0] - 2027-01-01
 
 ### Added

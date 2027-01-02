@@ -515,10 +515,39 @@ struct CatalogManifest: Codable, Sendable {
     let icons: [IconDTO]
 }
 
+enum UpdateEdition: String, Codable, Sendable {
+    case slim
+    case full
+}
+
+struct UpdatePayload: Equatable, Sendable {
+    let version: String
+    let notes: String
+    let edition: UpdateEdition
+    let dmgURL: URL?
+    let zipURL: URL?
+    let zipSHA256: String?
+    let zipSizeBytes: Int64?
+
+    /// True only when an HTTPS zip archive and a valid 64-hex SHA-256 checksum are both present.
+    var supportsInAppUpdate: Bool {
+        guard let zipURL, zipURL.scheme?.lowercased() == "https",
+              let zipSHA256, zipSHA256.count == 64,
+              zipSHA256.allSatisfy({ $0.isHexDigit }) else {
+            return false
+        }
+        return true
+    }
+
+    var fallbackDownloadURL: URL? {
+        dmgURL ?? zipURL
+    }
+}
+
 struct UpdateCheckResult: Sendable {
     enum State: Sendable {
         case upToDate(currentVersion: String)
-        case updateAvailable(version: String, notes: String, downloadURL: URL)
+        case updateAvailable(UpdatePayload)
         case notConfigured
         case failed(String)
     }

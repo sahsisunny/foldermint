@@ -167,46 +167,187 @@ struct AboutView: View {
                             }
                         }
                         .studioGlassButton()
-                        .disabled(appState.updateManager.isChecking)
+                        .disabled(appState.updateManager.isChecking || appState.updateManager.installState.isBusy)
                     }
                 }
                 .padding(.vertical, 2)
 
-                if case .updateAvailable(let version, let notes, let url) = appState.updateManager.lastResult?.state {
-                    HStack(alignment: .top, spacing: 12) {
-                        Image(systemName: "sparkles")
-                            .font(.system(size: 13, weight: .semibold))
-                            .foregroundStyle(Color.accentColor)
-                            .padding(.top, 1)
-
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text("What’s new in v\(version)")
-                                .font(.caption.weight(.semibold))
-                            Text(notes)
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-
-                        Spacer(minLength: 12)
-
-                        Link(destination: url) {
-                            Label("Download Update", systemImage: "arrow.down.circle.fill")
-                                .font(.caption.weight(.semibold))
-                        }
-                        .studioGlassProminentButton()
-                    }
-                    .padding(12)
-                    .background(
-                        RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .fill(Color.accentColor.opacity(0.08))
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .strokeBorder(Color.accentColor.opacity(0.22), lineWidth: 1)
-                    )
+                if case .updateAvailable(let payload) = appState.updateManager.lastResult?.state {
+                    updateAvailableBanner(for: payload)
                 }
             }
+        }
+    }
+
+    private func updateAvailableBanner(for payload: UpdatePayload) -> some View {
+        let installState = appState.updateManager.installState
+        let editionLabel = payload.edition == .full ? "Full Offline" : "Slim"
+        let zipSizeLabel = payload.zipSizeBytes.flatMap { $0 > 0 ? ByteCountFormatter.string(fromByteCount: $0, countStyle: .file) : nil }
+
+        return VStack(alignment: .leading, spacing: 10) {
+            HStack(alignment: .top, spacing: 12) {
+                Image(systemName: "sparkles")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(Color.accentColor)
+                    .padding(.top, 1)
+
+                VStack(alignment: .leading, spacing: 4) {
+                    HStack(spacing: 6) {
+                        Text("What’s new in v\(payload.version)")
+                            .font(.caption.weight(.semibold))
+                        PillBadge(
+                            text: zipSizeLabel.map { "\(editionLabel) · \($0)" } ?? editionLabel,
+                            symbol: payload.supportsInAppUpdate ? "shippingbox.fill" : "arrow.down.circle",
+                            tint: .accentColor
+                        )
+                    }
+                    Text(payload.notes)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
+                Spacer(minLength: 12)
+
+                updateBannerActions(for: payload, installState: installState)
+            }
+
+            switch installState {
+            case .downloading(let progress, let received, let total):
+                VStack(alignment: .leading, spacing: 4) {
+                    if let progress {
+                        ProgressView(value: progress)
+                            .progressViewStyle(.linear)
+                    } else {
+                        ProgressView()
+                            .progressViewStyle(.linear)
+                    }
+                    HStack {
+                        Text(total > 0
+                            ? "Downloading update… \(ByteCountFormatter.string(fromByteCount: received, countStyle: .file)) / \(ByteCountFormatter.string(fromByteCount: total, countStyle: .file))"
+                            : "Downloading update… \(ByteCountFormatter.string(fromByteCount: received, countStyle: .file))")
+                            .font(.caption2.monospacedDigit())
+                            .foregroundStyle(.secondary)
+                        Spacer()
+                        if let progress {
+                            Text("\(Int((progress * 100).rounded()))%")
+                                .font(.caption2.monospacedDigit().weight(.semibold))
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+
+            case .verifying:
+                updateStatusRow(text: "Verifying SHA-256 checksum…")
+
+            case .extracting:
+                updateStatusRow(text: "Extracting FolderMint.app…")
+
+            case .installing:
+                updateStatusRow(text: "Installing & restarting FolderMint…")
+
+            case .failed(let message):
+                HStack(alignment: .top, spacing: 8) {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .font(.caption)
+                        .foregroundStyle(.orange)
+                        .padding(.top, 1)
+                    Text(message)
+                        .font(.caption)
+                        .foregroundStyle(.primary)
+                        .fixedSize(horizontal: false, vertical: true)
+                    Spacer(minLength: 8)
+                }
+                .padding(8)
+                .background(
+                    RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .fill(Color.orange.opacity(0.10))
+                )
+
+            case .idle:
+                EmptyView()
+            }
+        }
+        .padding(12)
+        .background(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .fill(Color.accentColor.opacity(0.08))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .strokeBorder(Color.accentColor.opacity(0.22), lineWidth: 1)
+        )
+    }
+
+    @ViewBuilder
+    private func updateBannerActions(for payload: UpdatePayload, installState: UpdateInstallState) -> some View {
+        switch installState {
+        case .downloading:
+            Button("Cancel") {
+                appState.updateManager.cancelInAppUpdate()
+            }
+            .studioGlassButton()
+
+        case .verifying, .extracting, .installing:
+            EmptyView()
+
+        case .failed:
+            HStack(spacing: 8) {
+                if payload.supportsInAppUpdate {
+                    Button {
+                        appState.updateManager.startInAppUpdate()
+                    } label: {
+                        Label("Retry", systemImage: "arrow.clockwise")
+                            .font(.caption.weight(.semibold))
+                    }
+                    .studioGlassProminentButton()
+                }
+                if let dmgURL = payload.dmgURL {
+                    Link(destination: dmgURL) {
+                        Label("Download DMG", systemImage: "arrow.down.circle")
+                            .font(.caption.weight(.medium))
+                    }
+                    .studioGlassButton()
+                }
+            }
+
+        case .idle:
+            HStack(spacing: 8) {
+                if payload.supportsInAppUpdate {
+                    if let dmgURL = payload.dmgURL {
+                        Link(destination: dmgURL) {
+                            Text("DMG")
+                                .font(.caption.weight(.medium))
+                        }
+                        .studioGlassButton()
+                        .help("Download the DMG installer manually instead")
+                    }
+                    Button {
+                        appState.updateManager.startInAppUpdate()
+                    } label: {
+                        Label("Update & Restart", systemImage: "arrow.down.circle.fill")
+                            .font(.caption.weight(.semibold))
+                    }
+                    .studioGlassProminentButton()
+                } else if let fallbackURL = payload.fallbackDownloadURL {
+                    Link(destination: fallbackURL) {
+                        Label("Download Update", systemImage: "arrow.down.circle.fill")
+                            .font(.caption.weight(.semibold))
+                    }
+                    .studioGlassProminentButton()
+                }
+            }
+        }
+    }
+
+    private func updateStatusRow(text: String) -> some View {
+        HStack(spacing: 8) {
+            ProgressView()
+                .controlSize(.small)
+            Text(text)
+                .font(.caption.weight(.medium))
+                .foregroundStyle(.secondary)
+            Spacer()
         }
     }
 
@@ -218,8 +359,10 @@ struct AboutView: View {
         switch result.state {
         case .upToDate(let version):
             return "You’re running the latest version (v\(version)). Checked at \(checkedTime)."
-        case .updateAvailable(let version, _, _):
-            return "Version \(version) is ready to download. Checked at \(checkedTime)."
+        case .updateAvailable(let payload):
+            return payload.supportsInAppUpdate
+                ? "Version \(payload.version) is ready to install automatically in-app. Checked at \(checkedTime)."
+                : "Version \(payload.version) is ready to download. Checked at \(checkedTime)."
         case .notConfigured:
             return "Update feed isn’t configured in this build yet."
         case .failed(let message):
@@ -232,8 +375,8 @@ struct AboutView: View {
         switch result.state {
         case .upToDate:
             return ("Up to date", "checkmark.circle.fill", .green)
-        case .updateAvailable(let version, _, _):
-            return ("v\(version)", "arrow.down.circle.fill", .accentColor)
+        case .updateAvailable(let payload):
+            return ("v\(payload.version)", "arrow.down.circle.fill", .accentColor)
         case .notConfigured:
             return ("Local build", "wrench.and.screwdriver.fill", .secondary)
         case .failed:

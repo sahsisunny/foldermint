@@ -9,6 +9,10 @@ export interface ReleaseEditionInfo {
   sizeBytes: number | null;
   sha256: string;
   downloadUrl: string;
+  zipFileName: string | null;
+  zipUrl: string | null;
+  zipSha256: string | null;
+  zipSizeBytes: number | null;
 }
 
 export interface ReleaseInfo {
@@ -56,14 +60,28 @@ interface GitHubRelease {
   assets: GitHubAsset[];
 }
 
+interface ManifestEditionPayload {
+  fileName?: string;
+  downloadURL?: string;
+  sha256?: string;
+  sizeBytes?: number;
+  zipFileName?: string;
+  zipURL?: string;
+  zipSHA256?: string;
+  zipSizeBytes?: number;
+}
+
 interface ManifestPayload {
   version?: string;
   notes?: string;
   downloadURL?: string;
   sha256?: string;
+  zipURL?: string;
+  zipSHA256?: string;
+  zipSizeBytes?: number;
   editions?: {
-    slim?: { fileName?: string; downloadURL?: string; sha256?: string; sizeBytes?: number };
-    full?: { fileName?: string; downloadURL?: string; sha256?: string; sizeBytes?: number };
+    slim?: ManifestEditionPayload;
+    full?: ManifestEditionPayload;
   };
 }
 
@@ -259,6 +277,10 @@ function fallbackRelease(): ReleaseInfo {
         sizeBytes: null,
         sha256: slim.sha256,
         downloadUrl: slim.downloadUrl,
+        zipFileName: null,
+        zipUrl: null,
+        zipSha256: null,
+        zipSizeBytes: null,
       },
       full: {
         label: full.label,
@@ -269,6 +291,10 @@ function fallbackRelease(): ReleaseInfo {
         sizeBytes: null,
         sha256: full.sha256,
         downloadUrl: full.downloadUrl,
+        zipFileName: null,
+        zipUrl: null,
+        zipSha256: null,
+        zipSizeBytes: null,
       },
     },
   };
@@ -302,16 +328,30 @@ export async function getLatestRelease(): Promise<ReleaseInfo> {
   const fullDmg = assets.find(
     (a) => a.name.toLowerCase().endsWith(".dmg") && a.name.toLowerCase().includes("-full")
   );
+  const slimZip = assets.find(
+    (a) => a.name.toLowerCase().endsWith(".zip") && !a.name.toLowerCase().includes("-full")
+  );
+  const fullZip = assets.find(
+    (a) => a.name.toLowerCase().endsWith(".zip") && a.name.toLowerCase().includes("-full")
+  );
 
   const slimShaAsset = slimDmg ? assets.find((a) => a.name === `${slimDmg.name}.sha256`) : undefined;
   const fullShaAsset = fullDmg ? assets.find((a) => a.name === `${fullDmg.name}.sha256`) : undefined;
+  const slimZipShaAsset = slimZip ? assets.find((a) => a.name === `${slimZip.name}.sha256`) : undefined;
+  const fullZipShaAsset = fullZip ? assets.find((a) => a.name === `${fullZip.name}.sha256`) : undefined;
 
-  const [slimShaText, fullShaText] = await Promise.all([
+  const [slimShaText, fullShaText, slimZipShaText, fullZipShaText] = await Promise.all([
     !manifest?.editions?.slim?.sha256 && !extractDigestSha256(slimDmg?.digest) && slimShaAsset && isSafeHttpsUrl(slimShaAsset.browser_download_url)
       ? fetchText(slimShaAsset.browser_download_url)
       : Promise.resolve(null),
     !manifest?.editions?.full?.sha256 && !extractDigestSha256(fullDmg?.digest) && fullShaAsset && isSafeHttpsUrl(fullShaAsset.browser_download_url)
       ? fetchText(fullShaAsset.browser_download_url)
+      : Promise.resolve(null),
+    !manifest?.editions?.slim?.zipSHA256 && !manifest?.zipSHA256 && !extractDigestSha256(slimZip?.digest) && slimZipShaAsset && isSafeHttpsUrl(slimZipShaAsset.browser_download_url)
+      ? fetchText(slimZipShaAsset.browser_download_url)
+      : Promise.resolve(null),
+    !manifest?.editions?.full?.zipSHA256 && !extractDigestSha256(fullZip?.digest) && fullZipShaAsset && isSafeHttpsUrl(fullZipShaAsset.browser_download_url)
+      ? fetchText(fullZipShaAsset.browser_download_url)
       : Promise.resolve(null),
   ]);
 
@@ -333,8 +373,24 @@ export async function getLatestRelease(): Promise<ReleaseInfo> {
         ? fallback.editions.full.downloadUrl
         : `${latest.html_url}`;
 
+  const slimZipUrl = isSafeHttpsUrl(manifest?.editions?.slim?.zipURL)
+    ? manifest.editions.slim.zipURL
+    : isSafeHttpsUrl(manifest?.zipURL)
+      ? manifest.zipURL
+      : isSafeHttpsUrl(slimZip?.browser_download_url)
+        ? slimZip.browser_download_url
+        : null;
+
+  const fullZipUrl = isSafeHttpsUrl(manifest?.editions?.full?.zipURL)
+    ? manifest.editions.full.zipURL
+    : isSafeHttpsUrl(fullZip?.browser_download_url)
+      ? fullZip.browser_download_url
+      : null;
+
   const slimBytes = manifest?.editions?.slim?.sizeBytes ?? slimDmg?.size ?? null;
   const fullBytes = manifest?.editions?.full?.sizeBytes ?? fullDmg?.size ?? null;
+  const slimZipBytes = manifest?.editions?.slim?.zipSizeBytes ?? manifest?.zipSizeBytes ?? slimZip?.size ?? null;
+  const fullZipBytes = manifest?.editions?.full?.zipSizeBytes ?? fullZip?.size ?? null;
 
   const slimSha =
     manifest?.editions?.slim?.sha256 ||
@@ -348,10 +404,27 @@ export async function getLatestRelease(): Promise<ReleaseInfo> {
     (fullShaText ? parseSha256File(fullShaText) : null) ||
     (sameAsFallbackVersion ? fallback.editions.full.sha256 : "");
 
+  const slimZipSha =
+    manifest?.editions?.slim?.zipSHA256 ||
+    manifest?.zipSHA256 ||
+    extractDigestSha256(slimZip?.digest) ||
+    (slimZipShaText ? parseSha256File(slimZipShaText) : null) ||
+    null;
+
+  const fullZipSha =
+    manifest?.editions?.full?.zipSHA256 ||
+    extractDigestSha256(fullZip?.digest) ||
+    (fullZipShaText ? parseSha256File(fullZipShaText) : null) ||
+    null;
+
   const slimFileName =
     manifest?.editions?.slim?.fileName || slimDmg?.name || `FolderMint-${version}.dmg`;
   const fullFileName =
     manifest?.editions?.full?.fileName || fullDmg?.name || `FolderMint-${version}-Full.dmg`;
+  const slimZipFileName =
+    manifest?.editions?.slim?.zipFileName || slimZip?.name || (slimZipUrl ? `FolderMint-${version}.zip` : null);
+  const fullZipFileName =
+    manifest?.editions?.full?.zipFileName || fullZip?.name || (fullZipUrl ? `FolderMint-${version}-Full.zip` : null);
 
   return {
     version,
@@ -373,6 +446,10 @@ export async function getLatestRelease(): Promise<ReleaseInfo> {
         sizeBytes: slimBytes,
         sha256: slimSha,
         downloadUrl: slimDownload,
+        zipFileName: slimZipFileName,
+        zipUrl: slimZipUrl,
+        zipSha256: slimZipSha,
+        zipSizeBytes: slimZipBytes,
       },
       full: {
         label: SITE_CONFIG.editions.full.label,
@@ -383,6 +460,10 @@ export async function getLatestRelease(): Promise<ReleaseInfo> {
         sizeBytes: fullBytes,
         sha256: fullSha,
         downloadUrl: fullDownload,
+        zipFileName: fullZipFileName,
+        zipUrl: fullZipUrl,
+        zipSha256: fullZipSha,
+        zipSizeBytes: fullZipBytes,
       },
     },
   };

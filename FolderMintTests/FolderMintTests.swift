@@ -774,4 +774,163 @@ final class FolderMintTests: XCTestCase {
         XCTAssertTrue(session.planItems.isEmpty)
         XCTAssertEqual(session.currentStep, 1)
     }
+
+    func testUpdateManifestResolvesEditionZipAndFallbackDMG() throws {
+        let slimSHA = String(repeating: "a", count: 64)
+        let fullSHA = String(repeating: "b", count: 64)
+        let dualJSON = """
+        {
+          "version": "1.2.0",
+          "notes": "In-app zip update.",
+          "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/v1.2.0/FolderMint-1.2.0.dmg",
+          "sha256": "\(slimSHA)",
+          "zipURL": "https://github.com/sahsisunny/foldermint/releases/download/v1.2.0/FolderMint-1.2.0.zip",
+          "zipSHA256": "\(slimSHA)",
+          "zipSizeBytes": 27000000,
+          "editions": {
+            "slim": {
+              "fileName": "FolderMint-1.2.0.dmg",
+              "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/v1.2.0/FolderMint-1.2.0.dmg",
+              "sha256": "\(slimSHA)",
+              "sizeBytes": 29000000,
+              "zipFileName": "FolderMint-1.2.0.zip",
+              "zipURL": "https://github.com/sahsisunny/foldermint/releases/download/v1.2.0/FolderMint-1.2.0.zip",
+              "zipSHA256": "\(slimSHA)",
+              "zipSizeBytes": 27000000
+            },
+            "full": {
+              "fileName": "FolderMint-1.2.0-Full.dmg",
+              "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/v1.2.0/FolderMint-1.2.0-Full.dmg",
+              "sha256": "\(fullSHA)",
+              "sizeBytes": 150000000,
+              "zipFileName": "FolderMint-1.2.0-Full.zip",
+              "zipURL": "https://github.com/sahsisunny/foldermint/releases/download/v1.2.0/FolderMint-1.2.0-Full.zip",
+              "zipSHA256": "\(fullSHA)",
+              "zipSizeBytes": 148000000
+            }
+          }
+        }
+        """
+        let dualManifest = try JSONDecoder().decode(UpdateManifest.self, from: Data(dualJSON.utf8))
+
+        let slimPayload = try XCTUnwrap(UpdateManager.resolveAvailableUpdate(from: dualManifest, currentVersion: "1.1.0", edition: .slim))
+        XCTAssertTrue(slimPayload.supportsInAppUpdate)
+        XCTAssertEqual(slimPayload.zipURL?.lastPathComponent, "FolderMint-1.2.0.zip")
+        XCTAssertEqual(slimPayload.zipSHA256, slimSHA)
+        XCTAssertEqual(slimPayload.zipSizeBytes, 27_000_000)
+
+        let fullPayload = try XCTUnwrap(UpdateManager.resolveAvailableUpdate(from: dualManifest, currentVersion: "1.1.0", edition: .full))
+        XCTAssertTrue(fullPayload.supportsInAppUpdate)
+        XCTAssertEqual(fullPayload.zipURL?.lastPathComponent, "FolderMint-1.2.0-Full.zip")
+        XCTAssertEqual(fullPayload.zipSHA256, fullSHA)
+        XCTAssertEqual(fullPayload.zipSizeBytes, 148_000_000)
+
+        // Same version returns nil (up to date).
+        XCTAssertNil(UpdateManager.resolveAvailableUpdate(from: dualManifest, currentVersion: "1.2.0", edition: .slim))
+
+        // Legacy manifest without zip fields still offers DMG fallback and disables in-app zip install.
+        let legacyJSON = """
+        {
+          "version": "1.2.0",
+          "notes": "Legacy manifest.",
+          "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/v1.2.0/FolderMint-1.2.0.dmg",
+          "sha256": "\(slimSHA)"
+        }
+        """
+        let legacyManifest = try JSONDecoder().decode(UpdateManifest.self, from: Data(legacyJSON.utf8))
+        let legacyPayload = try XCTUnwrap(UpdateManager.resolveAvailableUpdate(from: legacyManifest, currentVersion: "1.1.0", edition: .slim))
+        XCTAssertFalse(legacyPayload.supportsInAppUpdate)
+        XCTAssertEqual(legacyPayload.fallbackDownloadURL?.lastPathComponent, "FolderMint-1.2.0.dmg")
+
+        // Missing or invalid SHA-256 refuses in-app zip install.
+        let badSHAJSON = """
+        {
+          "version": "1.2.0",
+          "notes": "Missing checksum.",
+          "downloadURL": "https://github.com/sahsisunny/foldermint/releases/download/v1.2.0/FolderMint-1.2.0.dmg",
+          "zipURL": "https://github.com/sahsisunny/foldermint/releases/download/v1.2.0/FolderMint-1.2.0.zip",
+          "zipSHA256": "not-a-valid-sha"
+        }
+        """
+        let badSHAManifest = try JSONDecoder().decode(UpdateManifest.self, from: Data(badSHAJSON.utf8))
+        let badSHAPayload = try XCTUnwrap(UpdateManager.resolveAvailableUpdate(from: badSHAManifest, currentVersion: "1.1.0", edition: .slim))
+        XCTAssertFalse(badSHAPayload.supportsInAppUpdate)
+    }
+
+    func testUpdateEditionDetectionAndZipBundleValidation() throws {
+        let fm = FileManager.default
+
+        // Detect full vs slim from catalog.json.
+        let fullCatalogURL = tempRoot.appendingPathComponent("full-catalog.json")
+        let fullCatalog = """
+        { "version": 1, "packs": [{ "id": "p1", "name": "A", "description": "", "coverImagePath": "", "sortOrder": 1, "isBundled": true }], "icons": [] }
+        """
+        try Data(fullCatalog.utf8).write(to: fullCatalogURL)
+        XCTAssertEqual(UpdateManager.detectCurrentEdition(catalogURL: fullCatalogURL), .full)
+
+        let slimCatalogURL = tempRoot.appendingPathComponent("slim-catalog.json")
+        let slimCatalog = """
+        {
+          "version": 1,
+          "packs": [
+            { "id": "p1", "name": "A", "description": "", "coverImagePath": "", "sortOrder": 1, "isBundled": true },
+            { "id": "p2", "name": "B", "description": "", "coverImagePath": "", "sortOrder": 2, "isBundled": false }
+          ],
+          "icons": []
+        }
+        """
+        try Data(slimCatalog.utf8).write(to: slimCatalogURL)
+        XCTAssertEqual(UpdateManager.detectCurrentEdition(catalogURL: slimCatalogURL), .slim)
+
+        // Build a minimal fake FolderMint.app, zip with ditto, extract, and validate.
+        let srcRoot = tempRoot.appendingPathComponent("FakeRelease", isDirectory: true)
+        let fakeApp = srcRoot.appendingPathComponent("FolderMint.app", isDirectory: true)
+        let contentsDir = fakeApp.appendingPathComponent("Contents", isDirectory: true)
+        try fm.createDirectory(at: contentsDir, withIntermediateDirectories: true)
+
+        let plist: [String: Any] = [
+            "CFBundleIdentifier": "com.foldermint.app",
+            "CFBundleShortVersionString": "1.2.0",
+            "CFBundleName": "FolderMint",
+            "CFBundlePackageType": "APPL",
+        ]
+        let plistData = try PropertyListSerialization.data(fromPropertyList: plist, format: .xml, options: 0)
+        try plistData.write(to: contentsDir.appendingPathComponent("Info.plist"))
+
+        let zipURL = tempRoot.appendingPathComponent("FolderMint-1.2.0.zip")
+        let zipProc = Process()
+        zipProc.executableURL = URL(fileURLWithPath: "/usr/bin/ditto")
+        zipProc.arguments = ["-c", "-k", "--sequesterRsrc", "--keepParent", fakeApp.path, zipURL.path]
+        try zipProc.run()
+        zipProc.waitUntilExit()
+        XCTAssertEqual(zipProc.terminationStatus, 0)
+
+        let sha = try UpdateManager.computeFileSHA256(at: zipURL)
+        XCTAssertEqual(sha.count, 64)
+
+        let extractDir = tempRoot.appendingPathComponent("Extracted", isDirectory: true)
+        let extractedApp = try UpdateManager.extractAndLocateApp(zipURL: zipURL, into: extractDir)
+        XCTAssertEqual(extractedApp.lastPathComponent, "FolderMint.app")
+
+        XCTAssertNoThrow(try UpdateManager.validateExtractedApp(
+            at: extractedApp,
+            expectedBundleID: "com.foldermint.app",
+            expectedVersion: "1.2.0",
+            verifyCodeSignature: false
+        ))
+
+        XCTAssertThrowsError(try UpdateManager.validateExtractedApp(
+            at: extractedApp,
+            expectedBundleID: "com.other.app",
+            expectedVersion: "1.2.0",
+            verifyCodeSignature: false
+        ))
+
+        XCTAssertThrowsError(try UpdateManager.validateExtractedApp(
+            at: extractedApp,
+            expectedBundleID: "com.foldermint.app",
+            expectedVersion: "1.3.0",
+            verifyCodeSignature: false
+        ))
+    }
 }

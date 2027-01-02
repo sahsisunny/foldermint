@@ -1332,13 +1332,6 @@ struct BulkCategorizeView: View {
                 statusTint: .green
             ) {
                 HStack(spacing: 10) {
-                    Button("Open My Folders") {
-                        appState.selectedSection = .myFolders
-                        closeView()
-                    }
-                    .studioGlassButton()
-                    .controlSize(.large)
-
                     Button("Sort Another Folder") {
                         animateResults = false
                         session.resetForAnotherFolder()
@@ -1347,6 +1340,7 @@ struct BulkCategorizeView: View {
                     .controlSize(.large)
 
                     Button("Done") {
+                        appState.selectedSection = .myFolders
                         closeView()
                     }
                     .studioGlassProminentButton()

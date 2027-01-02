@@ -15,10 +15,10 @@ This guide covers cutting a production **FolderMint** release locally or through
    ./scripts/build_release.sh
    ```
 4. **Verify artifacts in `dist/`**:
-   - `FolderMint-<version>.dmg` (Slim Edition — Minimal + Folder Types bundled; 27 packs downloadable on demand)
-   - `FolderMint-<version>.dmg.sha256`
-   - `FolderMint-<version>-Full.dmg` (Full Offline Edition — all 29 packs / 370 icons bundled offline)
-   - `FolderMint-<version>-Full.dmg.sha256`
+   - `FolderMint-<version>.dmg` + `.sha256` (Slim Edition installer — Minimal + Folder Types bundled; 27 packs downloadable on demand)
+   - `FolderMint-<version>.zip` + `.sha256` (Slim Edition in-app auto-update archive)
+   - `FolderMint-<version>-Full.dmg` + `.sha256` (Full Offline Edition installer — all 29 packs / 370 icons bundled offline)
+   - `FolderMint-<version>-Full.zip` + `.sha256` (Full Offline Edition in-app auto-update archive)
    - `update-manifest.json`
    - Mount both DMGs, drag `FolderMint.app` to a test folder, confirm launch, check icon appearance, and test applying/restoring a folder icon.
 5. **Commit, tag, and push**:
@@ -54,4 +54,4 @@ When `DEVELOPER_ID_IDENTITY` is present, `scripts/build_release.sh` automaticall
    static let repositoryURL = URL(string: "https://github.com/<owner>/<repo>")
    static let updateFeedURL = URL(string: "https://github.com/<owner>/<repo>/releases/latest/download/update-manifest.json")
    ```
-2. Every release automatically attaches an updated `update-manifest.json` matching `UpdateManager`'s schema (`version`, `notes`, `downloadURL`, `sha256`).
+2. Every release automatically attaches an updated `update-manifest.json` with both DMG links (`downloadURL`, `sha256`) for backwards compatibility and per-edition `.zip` update fields (`zipURL`, `zipSHA256`, `zipSizeBytes`) for in-app **Update & Restart**.
